@@ -78,7 +78,7 @@ def install_engine():
         report.append(f"- silnik: NeoForge {nf}")
         return ["bash", "run.sh", "nogui"]
     if ENGINE == "arclight":
-        hit = gh_asset("IzzelAliz/Arclight", r"arclight-neoforge-1\.21\.1.*\.jar$")
+        hit = gh_asset("IzzelAliz/Arclight", r"arclight-neoforge-1\.21\.1-.*\.jar$")
     else:
         hit = gh_asset("MohistMC/Youer", r"(?i)youer.*1\.21\.1.*\.jar$")
         if not hit:
