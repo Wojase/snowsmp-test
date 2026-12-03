@@ -1,0 +1,288 @@
+[13:12:36] [main/INFO] [cpw.mods.modlauncher.Launcher]: ModLauncher running: args [--launchTarget, forgeserver, --fml.neoForgeVersion, 21.1.268, --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430]
+[13:12:36] [main/INFO] [cpw.mods.modlauncher.Launcher]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[13:12:36] [main/INFO] [cpw.mods.modlauncher.Launcher]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure
+[13:12:36] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler]: ImmediateWindowProvider not loading because launch target is forgeserver
+[13:12:36] [main/INFO] [mixin]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/work/snowsmp-test/snowsmp-test/srv/libraries/net/fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/sponge-mixin-0.16.4+mixin.0.8.7.jar%23139!/ Service=ModLauncher Env=SERVER
+[13:12:37] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator]: Found 11 dependencies adding them to mods collection
+[13:12:38] [main/INFO] [mixin]: Compatibility level set to JAVA_21
+[13:12:38] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler]: Launching target 'forgeserver' with arguments []
+[13:12:38] [main/WARN] [mixin]: Reference map 'kuma_api.refmap.json' for kuma_api.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:38] [main/WARN] [mixin]: Reference map '${refmap_target}refmap.json' for ferritecore.predicates.mixin.json could not be read. If this is a development environment you can ignore this message
+[13:12:38] [main/WARN] [mixin]: Reference map '${refmap_target}refmap.json' for ferritecore.fastmap.mixin.json could not be read. If this is a development environment you can ignore this message
+[13:12:38] [main/WARN] [mixin]: Reference map '${refmap_target}refmap.json' for ferritecore.mrl.mixin.json could not be read. If this is a development environment you can ignore this message
+[13:12:38] [main/WARN] [mixin]: Reference map '${refmap_target}refmap.json' for ferritecore.dedupmultipart.mixin.json could not be read. If this is a development environment you can ignore this message
+[13:12:38] [main/WARN] [mixin]: Reference map '${refmap_target}refmap.json' for ferritecore.blockstatecache.mixin.json could not be read. If this is a development environment you can ignore this message
+[13:12:38] [main/WARN] [mixin]: Reference map '${refmap_target}refmap.json' for ferritecore.dedupbakedquad.mixin.json could not be read. If this is a development environment you can ignore this message
+[13:12:38] [main/WARN] [mixin]: Reference map '${refmap_target}refmap.json' for ferritecore.threaddetec.mixin.json could not be read. If this is a development environment you can ignore this message
+[13:12:38] [main/WARN] [mixin]: Reference map '${refmap_target}refmap.json' for ferritecore.modelsides.mixin.json could not be read. If this is a development environment you can ignore this message
+[13:12:38] [main/WARN] [mixin]: Reference map '${refmap_target}refmap.json' for ferritecore.datacomponents.mixin.json could not be read. If this is a development environment you can ignore this message
+[13:12:38] [main/WARN] [mixin]: Reference map '${refmap_target}refmap.json' for ferritecore.accessors.mixin.json could not be read. If this is a development environment you can ignore this message
+[13:12:38] [main/WARN] [mixin]: Reference map 'balm.refmap.json' for balm.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:38] [main/WARN] [mixin]: Reference map 'ponder.refmap.json' for ponder-common.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:38] [main/WARN] [mixin]: Reference map 'waystones.refmap.json' for waystones.mixins.json could not be read. If this is a development environment you can ignore this message
+[13:12:39] [main/WARN] [mixin]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval)
+[13:12:40] [main/INFO] [MixinExtras|Service]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[13:12:41] [main/INFO] [io.papermc.paper.plugin.PluginInitializerManager]: Initializing plugins...
+[13:12:41] [Paper Plugin Remapper Thread - 0/INFO] [io.papermc.paper.pluginremap.ReobfServer]: Remapping server...
+[13:12:48] [Paper Plugin Remapper Thread - 0/INFO] [io.papermc.paper.pluginremap.ReobfServer]: Done remapping server in 6597ms.
+[13:12:48] [Paper Plugin Remapper Thread - 3/INFO] [io.papermc.paper.pluginremap.PluginRemapper]: Remapping plugin 'plugins/worldedit-bukkit-7.3.9.jar'..."
+[13:12:48] [Paper Plugin Remapper Thread - 2/INFO] [io.papermc.paper.pluginremap.PluginRemapper]: Remapping plugin 'plugins/TAB v6.2.1 - Paper 1.20.5 - 1.21.4.jar'..."
+[13:12:49] [Paper Plugin Remapper Thread - 3/INFO] [io.papermc.paper.pluginremap.PluginRemapper]: Done remapping plugin 'plugins/worldedit-bukkit-7.3.9.jar' in 1227ms.
+[13:12:49] [Paper Plugin Remapper Thread - 2/INFO] [io.papermc.paper.pluginremap.PluginRemapper]: Done remapping plugin 'plugins/TAB v6.2.1 - Paper 1.20.5 - 1.21.4.jar' in 1479ms.
+[13:12:50] [main/INFO] [io.papermc.paper.plugin.PluginInitializerManager]: Initialized 2 plugins
+[13:12:50] [main/INFO] [io.papermc.paper.plugin.PluginInitializerManager]: Bukkit plugins (2):
+ - TAB (6.2.1)
+ - WorldEdit (7.3.9+6959-7adf70b)
+[13:12:55] [modloading-worker-0/INFO] [CodecUI]: Codec construction mixins inactive (Codec, MapCodec, RecordCodecBuilder) - expected on NeoForge; using reflective schema inference (numeric ranges recovered, optional-field defaults not).
+[13:12:55] [modloading-worker-0/INFO] [Moonlight]: Sending changed configs to client
+[13:12:55] [modloading-worker-0/INFO] [Moonlight]: Sending changed configs to client
+[13:12:56] [modloading-worker-0/INFO] [com.simibubi.create.Create]: Create 6.0.10 initializing! Commit hash: ac0c444d9828da3453ae8cc65338e8de063286fb
+[13:12:56] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[13:12:56] [modloading-worker-0/INFO] [Moonlight]: Sending changed configs to client
+[13:12:56] [modloading-worker-0/INFO] [net.blay09.mods.balm.neoforge.config.NeoForgeBalmConfig]: Registering config for waystones:common (COMMON) with 37 properties.
+[13:12:56] [modloading-worker-0/INFO] [com.mohistmc.youer.Youer]: EventDispatcherRegistry initialized
+[13:12:56] [modloading-worker-0/WARN] [Supplementaries]: Dye color white produced diffuse color -1 (white), this should never happen
+[13:12:58] [modloading-sync-worker/INFO] [Moonlight]: Initialized block sets in 9ms
+[13:13:00] [modloading-sync-worker/INFO] [Moonlight]: Sending changed configs to client
+[13:13:00] [modloading-sync-worker/INFO] [Moonlight]: Sending changed configs to client
+[13:13:00] [modloading-sync-worker/INFO] [Moonlight]: Sending changed configs to client
+[13:13:00] [modloading-worker-0/INFO] [voicechat]: [voicechat] Compatibility version 20
+[13:13:00] [modloading-worker-0/INFO] [voicechat]: [voicechat] Loading plugins
+[13:13:00] [modloading-worker-0/INFO] [voicechat]: [voicechat] Loaded 0 plugin(s)
+[13:13:00] [modloading-worker-0/INFO] [voicechat]: [voicechat] Initializing plugins
+[13:13:00] [modloading-worker-0/INFO] [voicechat]: [voicechat] Initialized 0 plugin(s)
+[13:13:00] [modloading-sync-worker/INFO] [Moonlight]: Initialized color sets in 14ms
+[13:13:00] [modloading-sync-worker/INFO] [Supplementaries]: Finished mod setup in: [4, 0, 0, 0, 0, 0] ms
+[13:13:00] [main/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[13:13:00] [main/INFO] [com.simibubi.create.Create]: Created 157 recipes which will be injected into the game
+[13:13:00] [main/INFO] [com.simibubi.create.Create]: Created 0 tags which will be injected into the game
+[13:13:00] [main/INFO]: Found new data pack file/bukkit, loading it automatically
+[13:13:00] [main/INFO]: Found new data pack file/snowsmp, loading it automatically
+[13:13:00] [main/INFO]: Found new data pack snowyspirit:generated_pack, loading it automatically
+[13:13:00] [main/INFO]: Found new data pack supplementaries:generated_pack, loading it automatically
+[13:13:00] [main/INFO]: Found new data pack create:dynamic_data, loading it automatically
+[13:13:00] [main/INFO] [Moonlight]: Resource cache state for SERVER_DATA: needs regeneration
+[13:13:00] [main/INFO] [Moonlight]: Cleared cache pack resources at /home/runner/work/snowsmp-test/snowsmp-test/srv/dynamic-data-pack-cache/snowyspirit-generated_pack in 657.1 μs
+[13:13:00] [main/INFO] [Moonlight]: Cleared cache pack resources at /home/runner/work/snowsmp-test/snowsmp-test/srv/dynamic-data-pack-cache/supplementaries-generated_pack in 18.77 μs
+[13:13:00] [main/INFO] [Moonlight]: Starting runtime resource generation for pack type SERVER_DATA with generators [snowyspirit:generated_pack, supplementaries:generated_pack]
+[13:13:00] [main/INFO] [Moonlight]: Regenerating Dynamic SERVER_DATA Resources Provider [snowyspirit:generated_pack], requested by strategy CACHED_FOLDER
+[13:13:00] [main/INFO] [Moonlight]: Generated runtime SERVER_DATA for pack snowyspirit:generated_pack in 37.50 ms
+[13:13:00] [main/INFO] [Moonlight]: Populated search tree for pack at /home/runner/work/snowsmp-test/snowsmp-test/srv/dynamic-data-pack-cache/snowyspirit-generated_pack in 1.229 ms
+[13:13:00] [main/INFO] [Moonlight]: Regenerating Dynamic SERVER_DATA Resources Provider [supplementaries:generated_pack], requested by strategy CACHED_FOLDER
+[13:13:00] [pool-9-thread-1/INFO] [Supplementaries]: Generated 10 sign post recipes
+[13:13:00] [main/INFO] [Moonlight]: Generated runtime SERVER_DATA for pack supplementaries:generated_pack in 13.17 ms
+[13:13:00] [main/INFO] [Moonlight]: Populated search tree for pack at /home/runner/work/snowsmp-test/snowsmp-test/srv/dynamic-data-pack-cache/supplementaries-generated_pack in 610.2 μs
+[13:13:00] [main/INFO] [Moonlight]: Finished runtime resources generation for 2 packs in a total of 57.05 ms 
+[13:13:01] [main/INFO]: No existing world data, creating new world
+[13:13:01] [main/ERROR]: No key layers in MapLike[{}]
+[13:13:02] [main/INFO]: Loaded 3621 recipes
+[13:13:03] [main/INFO]: Loaded 3202 advancements
+[13:13:03] [main/INFO] [Moonlight]: Applied 17 data villager trades
+[13:13:03] [main/INFO] [Moonlight]: Failed to load custom color set definition {"id":"quark:rune","colors":{"default":"quark:blank_rune"},"replace":false}. Ignoring
+[13:13:03] [main/INFO] [Moonlight]: Failed to load custom color set definition {"id":"quark:shard","colors":{"default":"quark:clear_shard"},"replace":false}. Ignoring
+[13:13:03] [main/INFO] [Supplementaries]: Loaded 36 flute songs
+[13:13:04] [main/INFO] [Supplementaries]: Registering custom dispenser behaviors
+[13:13:04] [Server thread/INFO]: Starting minecraft server version 1.21.1
+[13:13:04] [Server thread/INFO]: Loading properties
+[13:13:04] [Server thread/INFO]: This server is running Youer version 1.21.1-0aa81759 (2026-12-03T08:52:32Z) (Implementing API version 1.21.1-R0.1-SNAPSHOT, NeoForge version 21.1.268)
+[13:13:05] [Server thread/INFO] [Bukkit]: Server Ping Player Sample Count: 12
+[13:13:05] [Server thread/INFO] [Bukkit]: Using 4 threads for Netty based IO
+[13:13:07] [Server thread/WARN] [Pufferfish]: SIMD operations are available for your server, but are not configured!
+[13:13:07] [Server thread/WARN] [Pufferfish]: To enable additional optimizations, add "--add-modules=jdk.incubator.vector" to your startup flags, BEFORE the "-jar".
+[13:13:07] [Server thread/WARN] [Pufferfish]: If you have already added this flag, then SIMD operations are not supported on your JVM or CPU.
+[13:13:07] [Server thread/WARN] [Pufferfish]: Debug: Java: 21.0.13.1, test run: true
+[13:13:07] [Server thread/INFO]: Default game type: SURVIVAL
+[13:13:07] [Server thread/INFO]: Generating keypair
+[13:13:07] [Server thread/INFO]: Starting Minecraft server on *:25565
+[13:13:07] [Server thread/INFO]: Using epoll channel type
+[13:13:07] [Server thread/INFO]: Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+[13:13:07] [Server thread/INFO]: Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
+[13:13:07] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[13:13:07] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[13:13:07] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[13:13:07] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[13:13:08] [Server thread/INFO] [TAB]: Loading server plugin TAB v6.2.1
+[13:13:08] [Server thread/INFO] [WorldEdit]: Loading server plugin WorldEdit v7.3.9+6959-7adf70b
+[13:13:09] [Server thread/INFO]: Got request to register class com.sk89q.worldedit.bukkit.BukkitServerInterface with WorldEdit [com.sk89q.worldedit.extension.platform.PlatformManager@63ed78fe]
+[13:13:09] [Server thread/INFO] [WorldEdit]: Default configuration file written: config.yml
+[13:13:09] [Server thread/INFO] [WorldEdit]: Enabling WorldEdit v7.3.9+6959-7adf70b
+[13:13:09] [Server thread/INFO]: Registering commands with com.sk89q.worldedit.bukkit.BukkitServerInterface
+[13:13:10] [Server thread/INFO]: WEPIF: Updated config file
+[13:13:10] [Server thread/INFO]: WEPIF: Using the Bukkit Permissions API.
+[13:13:10] [Server thread/INFO]: -Dworldedit.bukkit.adapter used to add com.sk89q.worldedit.bukkit.adapter.impl.v1_21.PaperweightAdapter to the list of available Bukkit adapters
+[13:13:10] [Server thread/WARN]: Failed to load the Bukkit adapter class 'com.sk89q.worldedit.bukkit.adapter.impl.v1_21.PaperweightAdapter'
+java.lang.VerifyError: Expecting a stackmap frame at branch target 138
+Exception Details:
+  Location:
+    com/sk89q/worldedit/bukkit/adapter/impl/v1_21/PaperweightAdapter$1.load(Lnet/minecraft/world/level/block/state/properties/Property;)Lcom/sk89q/worldedit/registry/state/Property; @116: ifeq
+  Reason:
+    Expected stackmap frame at this location.
+  Bytecode:
+    0000000: 2bc1 001b 9900 16bb 001d 592b b600 232b
+    0000010: b600 27b8 002d b700 30b0 2bc1 0032 9900
+    0000020: 27bb 0034 592b b600 232b b600 27b9 003a
+    0000030: 0100 ba00 4b00 00b9 0051 0200 b900 5501
+    0000040: 00b7 0056 b02b c100 5899 0027 bb00 5a59
+    0000050: 2bb6 0023 2bb6 0027 b900 3a01 00ba 005f
+    0000060: 0000 b900 5102 00b9 0055 0100 b700 60b0
+    0000070: 2bc1 0062 9900 16bb 0064 592b b600 232b
+    0000080: b600 27b8 002d b700 65b0 2bb8 006a c000
+    0000090: 6cb0                                   
+  Stackmap Table:
+    same_frame(@26)
+    same_frame(@69)
+    same_frame(@112)
+
+	at worldedit-bukkit-7.3.9.jar/com.sk89q.worldedit.bukkit.adapter.impl.v1_21.PaperweightAdapter.<clinit>(PaperweightAdapter.java:583) ~[?:?]
+	at java.base/java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.base/java.lang.Class.forName(Class.java:536) ~[?:?]
+	at java.base/java.lang.Class.forName(Class.java:515) ~[?:?]
+	at TRANSFORMER/neoforge@21.1.268/com.mohistmc.youer.bukkit.remapping.ReflectionHandler_1.redirectClassForName(ReflectionHandler.java:225) ~[neoforge-21.1.268-universal.jar%23254!/:1.21.1]
+	at TRANSFORMER/neoforge@21.1.268/com.mohistmc.youer.bukkit.remapping.ReflectionHandler_1.redirectClassForName(ReflectionHandler.java:219) ~[neoforge-21.1.268-universal.jar%23254!/:1.21.1]
+	at worldedit-bukkit-7.3.9.jar/com.sk89q.worldedit.bukkit.adapter.BukkitImplLoader.loadAdapter(BukkitImplLoader.java:156) ~[?:?]
+	at worldedit-bukkit-7.3.9.jar/com.sk89q.worldedit.bukkit.WorldEditPlugin.loadAdapter(WorldEditPlugin.java:293) ~[?:?]
+	at worldedit-bukkit-7.3.9.jar/com.sk89q.worldedit.bukkit.WorldEditPlugin.setupPreWorldData(WorldEditPlugin.java:194) ~[?:?]
+	at worldedit-bukkit-7.3.9.jar/com.sk89q.worldedit.bukkit.WorldEditPlugin.onEnable(WorldEditPlugin.java:175) ~[?:?]
+	at TRANSFORMER/neoforge@21.1.268/org.bukkit.plugin.java.JavaPlugin.setEnabled(JavaPlugin.java:293) ~[neoforge-21.1.268-universal.jar%23254!/:1.21.1]
+	at TRANSFORMER/neoforge@21.1.268/io.papermc.paper.plugin.manager.PaperPluginInstanceManager.enablePlugin(PaperPluginInstanceManager.java:202) ~[neoforge-21.1.268-universal.jar%23254!/:1.21.1]
+	at TRANSFORMER/neoforge@21.1.268/io.papermc.paper.plugin.manager.PaperPluginManagerImpl.enablePlugin(PaperPluginManagerImpl.java:108) ~[neoforge-21.1.268-universal.jar%23254!/:1.21.1]
+	at TRANSFORMER/neoforge@21.1.268/org.bukkit.plugin.SimplePluginManager.enablePlugin(SimplePluginManager.java:524) ~[neoforge-21.1.268-universal.jar%23254!/:1.21.1]
+	at TRANSFORMER/neoforge@21.1.268/org.bukkit.craftbukkit.CraftServer.enablePlugin(CraftServer.java:679) ~[neoforge-21.1.268-universal.jar%23254!/:1.21.1]
+	at TRANSFORMER/neoforge@21.1.268/org.bukkit.craftbukkit.CraftServer.enablePlugins(CraftServer.java:627) ~[neoforge-21.1.268-universal.jar%23254!/:1.21.1]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:259) ~[server-1.21.1-20240808.144430-srg.jar%23253!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1064) ~[server-1.21.1-20240808.144430-srg.jar%23253!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:349) ~[server-1.21.1-20240808.144430-srg.jar%23253!/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+[13:13:10] [Server thread/WARN]: Failed to load the Bukkit adapter class 'com.sk89q.worldedit.bukkit.adapter.impl.v1_21.PaperweightAdapter'
+java.lang.NoClassDefFoundError: Could not initialize class com.sk89q.worldedit.bukkit.adapter.impl.v1_21.PaperweightAdapter
+	at java.base/java.lang.Class.forName0(Native Method) ~[?:?]
+	at java.base/java.lang.Class.forName(Class.java:536) ~[?:?]
+	at java.base/java.lang.Class.forName(Class.java:515) ~[?:?]
+	at TRANSFORMER/neoforge@21.1.268/com.mohistmc.youer.bukkit.remapping.ReflectionHandler_1.redirectClassForName(ReflectionHandler.java:225) ~[neoforge-21.1.268-universal.jar%23254!/:1.21.1]
+	at TRANSFORMER/neoforge@21.1.268/com.mohistmc.youer.bukkit.remapping.ReflectionHandler_1.redirectClassForName(ReflectionHandler.java:219) ~[neoforge-21.1.268-universal.jar%23254!/:1.21.1]
+	at worldedit-bukkit-7.3.9.jar/com.sk89q.worldedit.bukkit.adapter.BukkitImplLoader.loadAdapter(BukkitImplLoader.java:156) ~[?:?]
+	at worldedit-bukkit-7.3.9.jar/com.sk89q.worldedit.bukkit.WorldEditPlugin.loadAdapter(WorldEditPlugin.java:293) ~[?:?]
+	at worldedit-bukkit-7.3.9.jar/com.sk89q.worldedit.bukkit.WorldEditPlugin.setupPreWorldData(WorldEditPlugin.java:194) ~[?:?]
+	at worldedit-bukkit-7.3.9.jar/com.sk89q.worldedit.bukkit.WorldEditPlugin.onEnable(WorldEditPlugin.java:175) ~[?:?]
+	at TRANSFORMER/neoforge@21.1.268/org.bukkit.plugin.java.JavaPlugin.setEnabled(JavaPlugin.java:293) ~[neoforge-21.1.268-universal.jar%23254!/:1.21.1]
+	at TRANSFORMER/neoforge@21.1.268/io.papermc.paper.plugin.manager.PaperPluginInstanceManager.enablePlugin(PaperPluginInstanceManager.java:202) ~[neoforge-21.1.268-universal.jar%23254!/:1.21.1]
+	at TRANSFORMER/neoforge@21.1.268/io.papermc.paper.plugin.manager.PaperPluginManagerImpl.enablePlugin(PaperPluginManagerImpl.java:108) ~[neoforge-21.1.268-universal.jar%23254!/:1.21.1]
+	at TRANSFORMER/neoforge@21.1.268/org.bukkit.plugin.SimplePluginManager.enablePlugin(SimplePluginManager.java:524) ~[neoforge-21.1.268-universal.jar%23254!/:1.21.1]
+	at TRANSFORMER/neoforge@21.1.268/org.bukkit.craftbukkit.CraftServer.enablePlugin(CraftServer.java:679) ~[neoforge-21.1.268-universal.jar%23254!/:1.21.1]
+	at TRANSFORMER/neoforge@21.1.268/org.bukkit.craftbukkit.CraftServer.enablePlugins(CraftServer.java:627) ~[neoforge-21.1.268-universal.jar%23254!/:1.21.1]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.DedicatedServer.initServer(DedicatedServer.java:259) ~[server-1.21.1-20240808.144430-srg.jar%23253!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1064) ~[server-1.21.1-20240808.144430-srg.jar%23253!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:349) ~[server-1.21.1-20240808.144430-srg.jar%23253!/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.VerifyError: Expecting a stackmap frame at branch target 138
+Exception Details:
+  Location:
+    com/sk89q/worldedit/bukkit/adapter/impl/v1_21/PaperweightAdapter$1.load(Lnet/minecraft/world/level/block/state/properties/Property;)Lcom/sk89q/worldedit/registry/state/Property; @116: ifeq
+  Reason:
+    Expected stackmap frame at this location.
+  Bytecode:
+    0000000: 2bc1 001b 9900 16bb 001d 592b b600 232b
+    0000010: b600 27b8 002d b700 30b0 2bc1 0032 9900
+    0000020: 27bb 0034 592b b600 232b b600 27b9 003a
+    0000030: 0100 ba00 4b00 00b9 0051 0200 b900 5501
+    0000040: 00b7 0056 b02b c100 5899 0027 bb00 5a59
+    0000050: 2bb6 0023 2bb6 0027 b900 3a01 00ba 005f
+    0000060: 0000 b900 5102 00b9 0055 0100 b700 60b0
+    0000070: 2bc1 0062 9900 16bb 0064 592b b600 232b
+    0000080: b600 27b8 002d b700 65b0 2bb8 006a c000
+    0000090: 6cb0                                   
+  Stackmap Table:
+    same_frame(@26)
+    same_frame(@69)
+    same_frame(@112)
+ [in thread "Server thread"]
+	at worldedit-bukkit-7.3.9.jar/com.sk89q.worldedit.bukkit.adapter.impl.v1_21.PaperweightAdapter.<clinit>(PaperweightAdapter.java:583) ~[?:?]
+	... 19 more
+[13:13:10] [Server thread/INFO] [Bukkit]: [STDOUT] [com.mohistmc.youer.bukkit.remapping.ReobfTiny] ReobfTiny: reading META-INF/mappings/reobf.tiny from cpw.mods.modlauncher.TransformingClassLoader@1dc72380
+[13:13:11] [Server thread/INFO] [Bukkit]: [STDOUT] [com.mohistmc.youer.bukkit.remapping.ReobfTiny] ReobfTiny: loaded 27589 field names and 26737 method names (14773 rows no plugin can key) of 6811 classes, 4901 class names differ from the runtime (0 ambiguous, 0 ambiguous fields)
+[13:13:11] [Server thread/WARN]: 
+**********************************************
+** This WorldEdit version does not fully support your version of Bukkit.
+**
+** When working with blocks or undoing, chests will be empty, signs
+** will be blank, and so on. There will be no support for entity
+** and block property-related functions.
+**
+** Please see https://worldedit.enginehub.org/en/latest/faq/#bukkit-adapters
+**********************************************
+
+[13:13:11] [Server thread/WARN]: Editing without a Bukkit adapter has been enabled. You will not receive support for any issues that arise as a result.
+[13:13:12] [Server thread/INFO] [WorldEdit]: ====================================================
+[13:13:12] [Server thread/INFO] [WorldEdit]:  WorldEdit works better if you use Paper 
+[13:13:12] [Server thread/INFO] [WorldEdit]:  as your server software. 
+[13:13:12] [Server thread/INFO] [WorldEdit]: ====================================================
+[13:13:12] [Server thread/INFO]: Preparing level "world"
+[13:13:12] [Server thread/INFO] [TAB]: Enabling TAB v6.2.1
+[13:13:12] [Server thread/INFO] [com.destroystokyo.paper.console.TerminalConsoleCommandSender]: [TAB] Found NMS implementation: me.neznamy.tab.platforms.bukkit.paper_1_20_5.NMSImplementationProvider
+[13:13:13] [Server thread/INFO] [com.destroystokyo.paper.console.TerminalConsoleCommandSender]: [TAB] Enabled in 471ms
+[13:13:13] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[13:13:13] [Worker-Main-1/INFO]: Preparing spawn area: 2%
+[13:13:14] [Worker-Main-3/INFO]: Preparing spawn area: 12%
+[13:13:14] [Server thread/INFO]: Time elapsed: 668 ms
+[13:13:14] [Server thread/INFO]: Done preparing level "world" (2.140s)
+[13:13:14] [Server thread/INFO]: Starting remote control listener
+[13:13:14] [Server thread/INFO]: Thread RCON Listener started
+[13:13:14] [Server thread/INFO]: RCON running on 0.0.0.0:25575
+[13:13:14] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI]: Successfully initialized permission handler neoforge:default_handler
+[13:13:14] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI]: Forwarding neoforge permission[neoforge:default_handler] to bukkit[youer:permission]
+[13:13:14] [Server thread/WARN] [voicechat]: [voicechat] Running in offline mode - Voice chat encryption is not secure!
+[13:13:14] [VoiceChatServerThread/INFO] [voicechat]: [voicechat] Voice chat server started at port 24454
+[13:13:14] [Server thread/INFO]: Running delayed init tasks
+[13:13:14] [Server thread/INFO]: Done (34.249s)! For help, type "help"
+[13:13:16] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[13:13:16] [RCON Client /127.0.0.1 #2/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[13:13:36] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[13:13:36] [RCON Client /127.0.0.1 #3/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[13:13:36] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[13:13:36] [RCON Client /127.0.0.1 #4/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[13:13:36] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[13:13:36] [RCON Client /127.0.0.1 #5/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[13:13:36] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[13:13:36] [RCON Client /127.0.0.1 #6/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[13:13:36] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[13:13:36] [Server thread/INFO] [com.destroystokyo.paper.console.TerminalConsoleCommandSender]: [TAB] TAB v6.2.1
+[13:13:36] [Server thread/INFO] [com.destroystokyo.paper.console.TerminalConsoleCommandSender]: [TAB]                                                                                 
+[13:13:36] [Server thread/INFO] [com.destroystokyo.paper.console.TerminalConsoleCommandSender]: [TAB]  >> /tab reload
+[13:13:36] [Server thread/INFO] [com.destroystokyo.paper.console.TerminalConsoleCommandSender]: [TAB]       - Reloads plugin and config
+[13:13:36] [Server thread/INFO] [com.destroystokyo.paper.console.TerminalConsoleCommandSender]: [TAB]  >> /tab group/player <name> <property> <value...>
+[13:13:36] [Server thread/INFO] [com.destroystokyo.paper.console.TerminalConsoleCommandSender]: [TAB]       - Do /tab group/player to show properties
+[13:13:36] [Server thread/INFO] [com.destroystokyo.paper.console.TerminalConsoleCommandSender]: [TAB]  >> /tab parse <player> <placeholder> 
+[13:13:36] [Server thread/INFO] [com.destroystokyo.paper.console.TerminalConsoleCommandSender]: [TAB]       - Test if a placeholder works
+[13:13:36] [Server thread/INFO] [com.destroystokyo.paper.console.TerminalConsoleCommandSender]: [TAB]  >> /tab dump <player>
+[13:13:36] [Server thread/INFO] [com.destroystokyo.paper.console.TerminalConsoleCommandSender]: [TAB]       - Dumps information about player and server
+[13:13:36] [Server thread/INFO] [com.destroystokyo.paper.console.TerminalConsoleCommandSender]: [TAB]  >> /tab cpu
+[13:13:36] [Server thread/INFO] [com.destroystokyo.paper.console.TerminalConsoleCommandSender]: [TAB]       - shows CPU usage of the plugin
+[13:13:36] [Server thread/INFO] [com.destroystokyo.paper.console.TerminalConsoleCommandSender]: [TAB]  >> /tab group/player <name> remove
+[13:13:36] [Server thread/INFO] [com.destroystokyo.paper.console.TerminalConsoleCommandSender]: [TAB]       - Clears all data about player/group
+[13:13:36] [Server thread/INFO] [com.destroystokyo.paper.console.TerminalConsoleCommandSender]: [TAB]                                                                                 
+[13:13:36] [RCON Client /127.0.0.1 #7/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[13:13:36] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[13:13:36] [RCON Client /127.0.0.1 #8/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[13:13:36] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[13:13:36] [RCON Client /127.0.0.1 #9/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[13:13:36] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[13:13:36] [RCON Client /127.0.0.1 #10/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[13:13:36] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[13:13:36] [RCON Client /127.0.0.1 #11/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[13:13:36] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[13:13:36] [Server thread/INFO]: [Rcon: Stopping the server]
+[13:13:36] [RCON Client /127.0.0.1 #12/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[13:13:36] [Server thread/INFO]: Stopping server
+[13:13:36] [Server thread/INFO] [WorldEdit]: Disabling WorldEdit v7.3.9+6959-7adf70b
+[13:13:36] [Server thread/INFO]: Unregistering com.sk89q.worldedit.bukkit.BukkitServerInterface from WorldEdit
+[13:13:36] [Server thread/INFO] [TAB]: Disabling TAB v6.2.1
+[13:13:36] [Server thread/INFO] [com.destroystokyo.paper.console.TerminalConsoleCommandSender]: [TAB] Disabled in 1ms
+[13:13:36] [Server thread/INFO]: Saving players
+[13:13:36] [Server thread/INFO]: Saving worlds
+[13:13:36] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[13:13:36] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world/DIM1]'/minecraft:the_end
+[13:13:36] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world/DIM-1]'/minecraft:the_nether
+[13:13:36] [Server thread/INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[13:13:36] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:13:36] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:13:36] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
