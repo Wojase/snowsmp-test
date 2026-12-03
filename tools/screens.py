@@ -69,11 +69,11 @@ def main():
         time.sleep(60)
         for c in ("worldborder set 1000", "time set noon", "weather clear", "gamemode spectator SnowBot"):
             rcon(c)
-        shots = {"spawn": "0 120 0 0 20", "z_gory": "0 250 0 0 90", "arena": "-170 120 170 0 35"}
+        shots = {"spawn": "0 120 0 0 20", "z_gory": "0 160 0 0 90", "arena": "-170 120 170 0 35"}
         for name, where in shots.items():
             rcon("tp SnowBot " + where)
             time.sleep(30)
-            subprocess.run(["import", "-window", "root", f"screens/{name}.png"], check=True)
+            subprocess.run(["import", "-window", "root", "-trim", f"screens/{name}.png"], check=True)
             print("screen:", name)
     finally:
         try:
