@@ -1,0 +1,53 @@
+[03Dec2026 13:13:01.567] [main/INFO] [Arclight/]: 
+
+       ___           ___     __   /\
+      /   | ________/ (_)__ / /  / /
+     / /| |/ __/ __/ / / _ / _ \/__/
+    / ___ / / / /_/ / / / / // / /
+   /_/  |/_/  \__/_/_/\_ /_//_/ /
+                     /__/     \/
+
+    运行版本 诸王 / arclight-1.21.1-1.0.1-8ec9529
+    构建日期 2025-07-16 16:25:33
+
+[03Dec2026 13:13:01.604] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, arclightserver, --fml.neoForgeVersion, 21.1.192, --fml.fmlVersion, 4.0.41, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430, nogui]
+[03Dec2026 13:13:01.604] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[03Dec2026 13:13:01.606] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure
+[03Dec2026 13:13:01.729] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is arclightserver
+[03Dec2026 13:13:01.776] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/work/snowsmp-test/snowsmp-test/srv/libraries/net/fabricmc/sponge-mixin/0.15.2+mixin.0.8.7/sponge-mixin-0.15.2+mixin.0.8.7.jar%23105!/ Service=ModLauncher Env=SERVER
+[03Dec2026 13:13:02.535] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 10 dependencies adding them to mods collection
+[03Dec2026 13:13:02.538] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Arclight Mod 1.0.1+8ec9529 (arclight)
+		Balm 21.0.67 (balm)
+		CodecUI 1.21.1-1.4.13 (codecui)
+		Create 6.0.10 (create)
+		Farmer's Delight 1.3.4 (farmersdelight)
+		Ferrite Core 7.0.3 (ferritecore)
+		Flywheel 1.0.6 (flywheel)
+		KumaAPI 21.0.8 (kuma_api)
+		Lithium 0.15.4+mc1.21.1 (lithium)
+		Minecraft 1.21.1 (minecraft)
+		Moonlight Lib 1.21.1-3.9.2 (moonlight)
+		NeoForge 21.1.192 (neoforge)
+		Ponder 1.0.82+mc1.21.1 (ponder)
+		Sable Companion 1.6.0 (sablecompanion)
+		Simple Voice Chat 1.21.1-2.6.22 (voicechat)
+		SnowSMP 0.1.0 (snowsmp)
+		Snowy Spirit 1.21.1-3.2.2 (snowyspirit)
+		Sophisticated Backpacks 3.26.23 (sophisticatedbackpacks)
+		Sophisticated Core 1.5.44 (sophisticatedcore)
+		Supplementaries 1.21.1-4.1.4 (supplementaries)
+		Waystones 21.1.47 (waystones)
+[03Dec2026 13:13:02.606] [main/ERROR] [net.neoforged.fml.loading.ModSorter/LOADING]: Missing or unsupported mandatory dependencies:
+	Mod ID: 'neoforge', Requested by: 'sophisticatedbackpacks', Expected range: '[21.1.229,)', Actual version: '21.1.192'
+	Mod ID: 'neoforge', Requested by: 'supplementaries', Expected range: '[21.1.247,]', Actual version: '21.1.192'
+	Mod ID: 'neoforge', Requested by: 'create', Expected range: '[21.1.219,)', Actual version: '21.1.192'
+	Mod ID: 'neoforge', Requested by: 'ferritecore', Expected range: '[21.1.218,)', Actual version: '21.1.192'
+	Mod ID: 'neoforge', Requested by: 'ponder', Expected range: '[21.1.206,)', Actual version: '21.1.192'
+	Mod ID: 'neoforge', Requested by: 'sophisticatedcore', Expected range: '[21.1.229,)', Actual version: '21.1.192'
+	Mod ID: 'neoforge', Requested by: 'farmersdelight', Expected range: '[21.1.219,)', Actual version: '21.1.192'
+[03Dec2026 13:13:03.126] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'arclightserver' with arguments [nogui]
+[03Dec2026 13:13:04.459] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
