@@ -9,7 +9,7 @@ neoForge {
         client {
             client()
             gameDirectory = project.file('run-client')
-            programArguments.addAll('--width', '1280', '--height', '720', '--username', 'SnowBot', '--quickPlayMultiplayer', '127.0.0.1:25565')
+            programArguments.addAll('--width', '1920', '--height', '1080', '--username', 'SnowBot', '--quickPlayMultiplayer', '127.0.0.1:25565')
         }
         server {
             server()

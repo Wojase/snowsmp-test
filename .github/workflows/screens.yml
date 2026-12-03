@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         wariant: [alpy, fiordy, dolina]
-    timeout-minutes: 45
+    timeout-minutes: 60
     permissions:
       contents: write
     steps:
@@ -24,7 +24,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.14' }
       - run: sudo apt-get update && sudo apt-get install -y xvfb imagemagick libgl1-mesa-dri xdotool && pip install numpy pillow
-      - run: xvfb-run -a -s "-screen 0 1280x720x24" python3 tools/screens.py
+      - run: xvfb-run -a -s "-screen 0 1920x1080x24" python3 tools/screens.py
         env: { LIBGL_ALWAYS_SOFTWARE: '1', WARIANT: '${{ matrix.wariant }}' }
       - name: Logi przy bledzie
         if: failure()

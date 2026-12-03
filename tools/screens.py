@@ -1,11 +1,42 @@
 """Test w CI: serwer + klient SnowBot na wirtualnym ekranie, screeny do folderu screens/."""
-import os, shutil, socket, struct, subprocess, sys, time, zipfile, json, urllib.request
+import math, os, shutil, socket, struct, subprocess, sys, time, zipfile, json, urllib.request
 
 CLIENT_ONLY = ("sodium", "iris", "xaero")
 VARIANT = os.environ.get("WARIANT", "alpy")
 FLAT = ('{"biome"\\:"minecraft\\:frozen_ocean","layers"\\:[{"block"\\:"minecraft\\:bedrock","height"\\:1},'
         '{"block"\\:"minecraft\\:stone","height"\\:104},{"block"\\:"minecraft\\:water","height"\\:22}]}')
 PASSWORD = "ci-only"
+
+def look(cam, target):
+    dx, dy, dz = (t - c for t, c in zip(target, cam))
+    yaw = -math.degrees(math.atan2(dx, dz))
+    pitch = -math.degrees(math.atan2(dy, math.hypot(dx, dz)))
+    return f"{cam[0]} {cam[1]} {cam[2]} {yaw:.1f} {pitch:.1f}"
+
+
+SHOTS = [
+    ("01_wioska_z_lotu", (62, 112, 82), (0, 72, -5), "dzien"),
+    ("02_choinka", (15, 73, 17), (0, 88, 0), "dzien"),
+    ("03_ulica_do_mikolaja", (0, 75, -16), (0, 80, -78), "dzien"),
+    ("04_domy_z_bliska", (-2, 74, -36), (-16, 75, -45), "dzien"),
+    ("05_dom_mikolaja", (14, 80, -52), (0, 84, -78), "dzien"),
+    ("06_karczma", (36, 75, 2), (28, 76, -16), "dzien"),
+    ("07_wioska_noc", (-55, 100, 70), (0, 72, 0), "noc"),
+    ("08_ulica_noc", (2, 74, 70), (0, 76, 20), "noc"),
+    ("09_wioska_snieg", (-24, 80, 30), (0, 78, 0), "snieg"),
+    ("10_jarmark", (32, 92, 222), (0, 70, 190), "dzien"),
+    ("11_jarmark_noc", (14, 73, 176), (-5, 74, 198), "noc"),
+    ("12_arena", (-125, 104, 245), (-170, 70, 200), "dzien"),
+    ("13_arena_srodek", (-170, 73, 214), (-170, 78, 176), "dzien"),
+    ("14_stacja", (14, 77, 236), (-4, 73, 246), "dzien"),
+    ("15_tunel_i_gora", (50, 98, -205), (0, 80, -250), "dzien"),
+    ("16_fabryka", (232, 92, -130), (200, 78, -168), "dzien"),
+    ("17_gora", (60, 105, -160), (0, 150, -300), "dzien"),
+    ("18_jezioro_lodowisko", (92, 80, 40), (130, 64, 64), "zachod"),
+    ("19_panorama_zachod", (190, 160, 190), (0, 72, 0), "zachod"),
+    ("20_panorama_noc", (-180, 150, -150), (0, 72, 0), "noc"),
+]
+
 
 def prepare():
     for d in ("run-server/mods", "run-client/mods", "screens"):
@@ -26,7 +57,7 @@ def prepare():
         f"rcon.password={PASSWORD}\nrcon.port=25575\nview-distance=16\nspawn-protection=0\n"
         f"level-type=minecraft\\:flat\ngenerator-settings={FLAT}\ngenerate-structures=false\n")
     open("run-client/options.txt", "w").write(
-        "onboardAccessibility:false\nskipMultiplayerWarning:true\nrenderDistance:16\nchatVisibility:2\nfov:0.0\n"
+        "onboardAccessibility:false\nskipMultiplayerWarning:true\nrenderDistance:16\nchatVisibility:2\nfov:0.15\ngraphicsMode:1\nrenderClouds:\"false\"\nentityShadows:true\n"
         "pauseOnLostFocus:false\ntutorialStep:none\n")
 
 def recv(sock, n):
@@ -73,22 +104,18 @@ def main():
                                   stdout=open("screens/client.log", "w"), stderr=subprocess.STDOUT)
         wait(lambda: "SnowBot" in rcon("list"), "klient", client)
         time.sleep(60)
-        for c in ("time set noon", "weather clear", "gamerule doDaylightCycle false", "gamemode spectator SnowBot"):
+        for c in ("weather clear", "gamerule doDaylightCycle false", "gamerule doWeatherCycle false",
+                  "gamemode spectator SnowBot"):
             rcon(c)
-        shots = {
-            "01_wioska_z_lotu": "0 130 90 180 35", "02_choinka": "14 76 20 145 -8", "03_ulica": "-62 73 0 -90 3",
-            "04_domki": "-40 76 4 180 10", "05_dom_mikolaja": "0 76 -34 180 3", "06_wioska_noc": "30 90 42 143 25",
-            "07_jarmark": "0 86 226 180 30", "08_arena": "-170 108 248 180 38", "09_arena_srodek": "-170 73 218 180 5",
-            "10_stacja": "20 78 232 51 14", "11_tory": "258 92 130 -20 20", "12_fabryka": "200 98 -120 180 25",
-            "13_gora": "0 115 -90 180 -8", "14_jezioro": "90 95 70 -90 22", "15_panorama": "150 150 150 135 32",
-        }
         subprocess.run("xdotool search --name Minecraft windowfocus --sync key F1", shell=True)
-        time.sleep(30)
-        for name, where in shots.items():
-            rcon("time set " + ("midnight" if name.endswith("noc") else "noon"))
-            rcon("tp SnowBot " + where)
-            time.sleep(25)
-            subprocess.run(["import", "-window", "root", "-trim", f"screens/{name}.png"], check=True)
+        win = subprocess.run("xdotool search --onlyvisible --name Minecraft | head -1", shell=True,
+                             capture_output=True, text=True).stdout.strip()
+        for name, cam, target, when in SHOTS:
+            rcon("time set " + {"dzien": "1500", "zachod": "12600", "noc": "18000", "snieg": "3000"}[when])
+            rcon("weather " + ("rain" if when == "snieg" else "clear"))
+            rcon("tp SnowBot " + look(cam, target))
+            time.sleep(28)
+            subprocess.run(["import", "-window", win or "root", f"screens/{name}.png"], check=True)
             print("screen:", name)
     finally:
         try:
