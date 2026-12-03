@@ -1,0 +1,25 @@
+name: screeny
+on:
+  workflow_dispatch:
+    inputs:
+      eula:
+        description: 'Akceptuje EULA Minecrafta (https://aka.ms/MinecraftEULA)'
+        type: boolean
+        default: false
+jobs:
+  screeny:
+    if: inputs.eula
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14' }
+      - run: sudo apt-get update && sudo apt-get install -y xvfb imagemagick libgl1-mesa-dri
+      - run: xvfb-run -a -s "-screen 0 1280x720x24" python3 tools/screens.py
+        env: { LIBGL_ALWAYS_SOFTWARE: '1' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screeny, path: screens/ }

@@ -1,0 +1,90 @@
+"""Test w CI: serwer + klient SnowBot na wirtualnym ekranie, screeny do folderu screens/."""
+import os, shutil, socket, struct, subprocess, sys, time, zipfile, json, urllib.request
+
+CLIENT_ONLY = ("sodium", "iris", "xaero")
+PASSWORD = "ci-only"
+
+def prepare():
+    for d in ("run-server/mods", "run-client/mods", "screens"):
+        os.makedirs(d, exist_ok=True)
+    subprocess.run([sys.executable, "tools/mrpack.py"], check=True)
+    index = json.loads(zipfile.ZipFile("SnowSMP.mrpack").read("modrinth.index.json"))
+    for f in index["files"]:
+        name = f["path"].split("/")[-1]
+        if name.lower().startswith(CLIENT_ONLY):
+            continue
+        urllib.request.urlretrieve(f["downloads"][0].replace(" ", "%20"), "run-server/mods/" + name)
+        shutil.copy("run-server/mods/" + name, "run-client/mods/" + name)
+    open("run-server/eula.txt", "w").write("eula=true\n")
+    open("run-server/server.properties", "w").write(
+        "online-mode=false\nserver-ip=127.0.0.1\nenable-rcon=true\n"
+        f"rcon.password={PASSWORD}\nrcon.port=25575\nview-distance=8\nspawn-protection=0\n")
+    open("run-client/options.txt", "w").write(
+        "onboardAccessibility:false\nskipMultiplayerWarning:true\nrenderDistance:8\n"
+        "pauseOnLostFocus:false\ntutorialStep:none\n")
+
+def recv(sock, n):
+    data = b""
+    while len(data) < n:
+        chunk = sock.recv(n - len(data))
+        if not chunk:
+            raise ConnectionError("rcon zamkniety")
+        data += chunk
+    return data
+
+def packet(sock, kind, body):
+    payload = struct.pack("<ii", 1, kind) + body.encode() + b"\0\0"
+    sock.sendall(struct.pack("<i", len(payload)) + payload)
+    size = struct.unpack("<i", recv(sock, 4))[0]
+    return recv(sock, size)[8:-2].decode(errors="replace")
+
+def rcon(command):
+    with socket.create_connection(("127.0.0.1", 25575), timeout=30) as s:
+        packet(s, 3, PASSWORD)
+        return packet(s, 2, command)
+
+def wait(check, what, proc, limit=900):
+    end = time.time() + limit
+    while time.time() < end:
+        if proc.poll() is not None:
+            sys.exit(f"{what}: proces sie zakonczyl, zobacz logi")
+        try:
+            if check():
+                return
+        except OSError:
+            pass
+        time.sleep(5)
+    sys.exit(f"{what}: za dlugo, zobacz logi")
+
+def main():
+    prepare()
+    server = subprocess.Popen(["gradle", "runServer", "--no-daemon"],
+                              stdout=open("screens/server.log", "w"), stderr=subprocess.STDOUT)
+    client = None
+    try:
+        wait(lambda: rcon("list") is not None, "serwer", server)
+        client = subprocess.Popen(["gradle", "runClient", "--no-daemon"],
+                                  stdout=open("screens/client.log", "w"), stderr=subprocess.STDOUT)
+        wait(lambda: "SnowBot" in rcon("list"), "klient", client)
+        time.sleep(60)
+        for c in ("worldborder set 1000", "time set noon", "weather clear", "gamemode spectator SnowBot"):
+            rcon(c)
+        shots = {"spawn": "0 120 0 0 20", "z_gory": "0 250 0 0 90", "arena": "-170 120 170 0 35"}
+        for name, where in shots.items():
+            rcon("tp SnowBot " + where)
+            time.sleep(30)
+            subprocess.run(["import", "-window", "root", f"screens/{name}.png"], check=True)
+            print("screen:", name)
+    finally:
+        try:
+            rcon("stop")
+        except OSError:
+            pass
+        for p in (client, server):
+            if p:
+                try:
+                    p.wait(timeout=60 if p is server else 5)
+                except subprocess.TimeoutExpired:
+                    p.kill()
+
+main()
