@@ -1,0 +1,195 @@
+[03Dec2026 13:12:48.688] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.neoForgeVersion, 21.1.268, --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430, nogui]
+[03Dec2026 13:12:48.691] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[03Dec2026 13:12:48.692] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure
+[03Dec2026 13:12:48.903] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[03Dec2026 13:12:48.967] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/work/snowsmp-test/snowsmp-test/srv/libraries/net/fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/sponge-mixin-0.16.4+mixin.0.8.7.jar%2373!/ Service=ModLauncher Env=SERVER
+[03Dec2026 13:12:49.332] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "server-1.21.1-20240808.144430-srg.jar" [locator: production server provider +net.neoforged:neoforge:21.1.268:server]
+[03Dec2026 13:12:49.355] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.268-universal.jar" [locator: PathBasedLocator[name=neoforge, paths=[libraries/net/neoforged/neoforge/21.1.268/neoforge-21.1.268-universal.jar]], reader: mod manifest]
+[03Dec2026 13:12:49.364] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "balm-neoforge-1.21.1-21.0.67.jar" [locator: {mods folder locator at /home/runner/work/snowsmp-test/snowsmp-test/srv/mods}, reader: mod manifest]
+[03Dec2026 13:12:49.379] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "create-1.21.1-6.0.10.jar" [locator: {mods folder locator at /home/runner/work/snowsmp-test/snowsmp-test/srv/mods}, reader: mod manifest]
+[03Dec2026 13:12:49.384] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "FarmersDelight-1.21.1-1.3.4.jar" [locator: {mods folder locator at /home/runner/work/snowsmp-test/snowsmp-test/srv/mods}, reader: mod manifest]
+[03Dec2026 13:12:49.396] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "ferritecore-7.0.3-neoforge.jar" [locator: {mods folder locator at /home/runner/work/snowsmp-test/snowsmp-test/srv/mods}, reader: mod manifest]
+[03Dec2026 13:12:49.399] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "lithium-neoforge-0.15.4+mc1.21.1.jar" [locator: {mods folder locator at /home/runner/work/snowsmp-test/snowsmp-test/srv/mods}, reader: mod manifest]
+[03Dec2026 13:12:49.402] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "moonlight-1.21.1-3.9.2-neoforge.jar" [locator: {mods folder locator at /home/runner/work/snowsmp-test/snowsmp-test/srv/mods}, reader: mod manifest]
+[03Dec2026 13:12:49.404] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "snowsmp-0.1.0.jar" [locator: {mods folder locator at /home/runner/work/snowsmp-test/snowsmp-test/srv/mods}, reader: mod manifest]
+[03Dec2026 13:12:49.408] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "snowyspirit-1.21.1-3.2.2-neoforge.jar" [locator: {mods folder locator at /home/runner/work/snowsmp-test/snowsmp-test/srv/mods}, reader: mod manifest]
+[03Dec2026 13:12:49.411] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sophisticatedbackpacks-1.21.1-3.26.23.2263.jar" [locator: {mods folder locator at /home/runner/work/snowsmp-test/snowsmp-test/srv/mods}, reader: mod manifest]
+[03Dec2026 13:12:49.415] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sophisticatedcore-1.21.1-1.5.44.2506.jar" [locator: {mods folder locator at /home/runner/work/snowsmp-test/snowsmp-test/srv/mods}, reader: mod manifest]
+[03Dec2026 13:12:49.423] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "supplementaries-1.21.1-4.1.4-neoforge.jar" [locator: {mods folder locator at /home/runner/work/snowsmp-test/snowsmp-test/srv/mods}, reader: mod manifest]
+[03Dec2026 13:12:49.426] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "tablist-neoforge-1.21.1-1.7.jar" [locator: {mods folder locator at /home/runner/work/snowsmp-test/snowsmp-test/srv/mods}, reader: mod manifest]
+[03Dec2026 13:12:49.429] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "voicechat-neoforge-1.21.1-2.6.22.jar" [locator: {mods folder locator at /home/runner/work/snowsmp-test/snowsmp-test/srv/mods}, reader: mod manifest]
+[03Dec2026 13:12:49.432] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "waystones-neoforge-1.21.1-21.1.47.jar" [locator: {mods folder locator at /home/runner/work/snowsmp-test/snowsmp-test/srv/mods}, reader: mod manifest]
+[03Dec2026 13:12:49.436] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "worldedit-mod-7.3.8.jar" [locator: {mods folder locator at /home/runner/work/snowsmp-test/snowsmp-test/srv/mods}, reader: mod manifest]
+[03Dec2026 13:12:49.645] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 10 dependencies adding them to mods collection
+[03Dec2026 13:12:49.646] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinextras-neoforge-0.5.5.jar" [parent: neoforge-21.1.268-universal.jar, locator: jarinjar, reader: mod manifest]
+[03Dec2026 13:12:49.646] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "MixinSquared-0.3.9.jar" [parent: mixinsquared-forge-0.3.9.jar, locator: jarinjar]
+[03Dec2026 13:12:49.646] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "kuma-api-neoforge-21.0.8+1.21.jar" [parent: balm-neoforge-1.21.1-21.0.67.jar, locator: jarinjar, reader: mod manifest]
+[03Dec2026 13:12:49.646] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "Registrate-MC1.21-1.3.0+67.jar" [parent: create-1.21.1-6.0.10.jar, locator: jarinjar, reader: mod manifest]
+[03Dec2026 13:12:49.646] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sable-companion-common-1.21.1-1.6.0.jar" [parent: supplementaries-1.21.1-4.1.4-neoforge.jar, locator: jarinjar, reader: mod manifest]
+[03Dec2026 13:12:49.646] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "flywheel-neoforge-1.21.1-1.0.6.jar" [parent: create-1.21.1-6.0.10.jar, locator: jarinjar, reader: mod manifest]
+[03Dec2026 13:12:49.646] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "codecui-neoforge-1.21.1-1.4.13.jar" [parent: moonlight-1.21.1-3.9.2-neoforge.jar, locator: jarinjar, reader: mod manifest]
+[03Dec2026 13:12:49.647] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinsquared-forge-0.3.9.jar" [parent: supplementaries-1.21.1-4.1.4-neoforge.jar, locator: jarinjar, reader: mod manifest]
+[03Dec2026 13:12:49.647] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "ponder-neoforge-1.0.82+mc1.21.1.jar" [parent: create-1.21.1-6.0.10.jar, locator: jarinjar, reader: mod manifest]
+[03Dec2026 13:12:49.647] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "net.neoforged.neoforge-coremods-21.1.268.jar" [parent: neoforge-21.1.268-universal.jar, locator: jarinjar, reader: mod manifest]
+[03Dec2026 13:12:49.649] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Balm 21.0.67 (balm)
+		CodecUI 1.21.1-1.4.13 (codecui)
+		Create 6.0.10 (create)
+		Farmer's Delight 1.3.4 (farmersdelight)
+		Ferrite Core 7.0.3 (ferritecore)
+		Flywheel 1.0.6 (flywheel)
+		KumaAPI 21.0.8 (kuma_api)
+		Lithium 0.15.4+mc1.21.1 (lithium)
+		Minecraft 1.21.1 (minecraft)
+		Moonlight Lib 1.21.1-3.9.2 (moonlight)
+		NeoForge 21.1.268 (neoforge)
+		Ponder 1.0.82+mc1.21.1 (ponder)
+		Sable Companion 1.6.0 (sablecompanion)
+		Simple Voice Chat 1.21.1-2.6.22 (voicechat)
+		SnowSMP 0.1.0 (snowsmp)
+		Snowy Spirit 1.21.1-3.2.2 (snowyspirit)
+		Sophisticated Backpacks 3.26.23 (sophisticatedbackpacks)
+		Sophisticated Core 1.5.44 (sophisticatedcore)
+		Supplementaries 1.21.1-4.1.4 (supplementaries)
+		Tab List 1.7 (tablist)
+		Waystones 21.1.47 (waystones)
+		WorldEdit 7.3.8+6939-7d32b45 (worldedit)
+[03Dec2026 13:12:50.393] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[03Dec2026 13:12:50.551] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[03Dec2026 13:12:50.631] [main/WARN] [mixin/]: Reference map 'kuma_api.refmap.json' for kuma_api.mixins.json could not be read. If this is a development environment you can ignore this message
+[03Dec2026 13:12:50.638] [main/WARN] [mixin/]: Reference map 'worldedit-neoforge.mixins.refmap.json' for worldedit-neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[03Dec2026 13:12:50.661] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.predicates.mixin.json could not be read. If this is a development environment you can ignore this message
+[03Dec2026 13:12:50.662] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.fastmap.mixin.json could not be read. If this is a development environment you can ignore this message
+[03Dec2026 13:12:50.664] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.mrl.mixin.json could not be read. If this is a development environment you can ignore this message
+[03Dec2026 13:12:50.665] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.dedupmultipart.mixin.json could not be read. If this is a development environment you can ignore this message
+[03Dec2026 13:12:50.666] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.blockstatecache.mixin.json could not be read. If this is a development environment you can ignore this message
+[03Dec2026 13:12:50.666] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.dedupbakedquad.mixin.json could not be read. If this is a development environment you can ignore this message
+[03Dec2026 13:12:50.670] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.threaddetec.mixin.json could not be read. If this is a development environment you can ignore this message
+[03Dec2026 13:12:50.671] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.modelsides.mixin.json could not be read. If this is a development environment you can ignore this message
+[03Dec2026 13:12:50.671] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.datacomponents.mixin.json could not be read. If this is a development environment you can ignore this message
+[03Dec2026 13:12:50.673] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.accessors.mixin.json could not be read. If this is a development environment you can ignore this message
+[03Dec2026 13:12:50.674] [main/WARN] [mixin/]: Reference map 'balm.refmap.json' for balm.mixins.json could not be read. If this is a development environment you can ignore this message
+[03Dec2026 13:12:50.721] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching.suffocation' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.suffocation=false'.
+[03Dec2026 13:12:50.721] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching.block_support' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.block_support=false'.
+[03Dec2026 13:12:50.722] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching.block_touching' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.block_touching=false'.
+[03Dec2026 13:12:50.722] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching=false'.
+[03Dec2026 13:12:50.722] [main/INFO] [Lithium/]: Loaded configuration file for Lithium: 148 options available, 0 override(s) found
+[03Dec2026 13:12:50.749] [main/WARN] [mixin/]: Reference map 'ponder.refmap.json' for ponder-common.mixins.json could not be read. If this is a development environment you can ignore this message
+[03Dec2026 13:12:50.753] [main/WARN] [mixin/]: Reference map 'waystones.refmap.json' for waystones.mixins.json could not be read. If this is a development environment you can ignore this message
+[03Dec2026 13:12:52.397] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval)
+[03Dec2026 13:12:52.619] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[03Dec2026 13:13:00.090] [modloading-worker-0/INFO] [com.sennecools.tablist.Constants/]: TabList config loaded. Update interval: 500 ms
+[03Dec2026 13:13:00.161] [modloading-worker-0/INFO] [CodecUI/]: Codec construction mixins inactive (Codec, MapCodec, RecordCodecBuilder) - expected on NeoForge; using reflective schema inference (numeric ranges recovered, optional-field defaults not).
+[03Dec2026 13:13:00.170] [modloading-worker-0/INFO] [Moonlight/]: Sending changed configs to client
+[03Dec2026 13:13:00.188] [modloading-worker-0/INFO] [Moonlight/]: Sending changed configs to client
+[03Dec2026 13:13:00.428] [modloading-worker-0/INFO] [com.simibubi.create.Create/]: Create 6.0.10 initializing! Commit hash: ac0c444d9828da3453ae8cc65338e8de063286fb
+[03Dec2026 13:13:00.472] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[03Dec2026 13:13:00.548] [modloading-worker-0/INFO] [Moonlight/]: Sending changed configs to client
+[03Dec2026 13:13:00.596] [modloading-worker-0/INFO] [net.blay09.mods.balm.neoforge.config.NeoForgeBalmConfig/]: Registering config for waystones:common (COMMON) with 37 properties.
+[03Dec2026 13:13:00.910] [modloading-worker-0/WARN] [Supplementaries/]: Dye color white produced diffuse color -1 (white), this should never happen
+[03Dec2026 13:13:02.764] [modloading-sync-worker/INFO] [Moonlight/]: Initialized block sets in 10ms
+[03Dec2026 13:13:03.917] [modloading-sync-worker/INFO] [Moonlight/]: Sending changed configs to client
+[03Dec2026 13:13:03.918] [modloading-sync-worker/INFO] [Moonlight/]: Sending changed configs to client
+[03Dec2026 13:13:03.928] [modloading-sync-worker/INFO] [Moonlight/]: Sending changed configs to client
+[03Dec2026 13:13:03.963] [modloading-worker-0/INFO] [voicechat/]: [voicechat] Compatibility version 20
+[03Dec2026 13:13:03.999] [modloading-worker-0/INFO] [voicechat/]: [voicechat] Loading plugins
+[03Dec2026 13:13:04.005] [modloading-worker-0/INFO] [voicechat/]: [voicechat] Loaded 0 plugin(s)
+[03Dec2026 13:13:04.006] [modloading-worker-0/INFO] [voicechat/]: [voicechat] Initializing plugins
+[03Dec2026 13:13:04.006] [modloading-worker-0/INFO] [voicechat/]: [voicechat] Initialized 0 plugin(s)
+[03Dec2026 13:13:04.009] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [voicechat] Starting version check at https://update.maxhenkel.de/neoforge/voicechat
+[03Dec2026 13:13:04.327] [modloading-worker-0/INFO] [com.sk89q.worldedit.extension.platform.PlatformManager/]: Got request to register class com.sk89q.worldedit.neoforge.NeoForgePlatform with WorldEdit [com.sk89q.worldedit.extension.platform.PlatformManager@6bb99962]
+[03Dec2026 13:13:04.328] [modloading-worker-0/INFO] [com.sk89q.worldedit.neoforge.NeoForgeWorldEdit/]: WorldEdit for NeoForge (version 7.3.8+6939-7d32b45) is loaded
+[03Dec2026 13:13:04.351] [modloading-sync-worker/INFO] [Moonlight/]: Initialized color sets in 20ms
+[03Dec2026 13:13:04.378] [modloading-sync-worker/INFO] [Supplementaries/]: Finished mod setup in: [3, 0, 0, 0, 0, 0] ms
+[03Dec2026 13:13:04.543] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[03Dec2026 13:13:04.569] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/snowsmp-test/snowsmp-test/srv/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23132!/assets/.mcassetsroot' uses unexpected schema
+[03Dec2026 13:13:04.571] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/snowsmp-test/snowsmp-test/srv/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23132!/data/.mcassetsroot' uses unexpected schema
+[03Dec2026 13:13:04.670] [main/INFO] [com.simibubi.create.Create/]: Created 157 recipes which will be injected into the game
+[03Dec2026 13:13:04.678] [main/INFO] [com.simibubi.create.Create/]: Created 0 tags which will be injected into the game
+[03Dec2026 13:13:04.733] [main/INFO] [net.minecraft.server.MinecraftServer/]: Found new data pack file/snowsmp, loading it automatically
+[03Dec2026 13:13:04.733] [main/INFO] [net.minecraft.server.MinecraftServer/]: Found new data pack snowyspirit:generated_pack, loading it automatically
+[03Dec2026 13:13:04.733] [main/INFO] [net.minecraft.server.MinecraftServer/]: Found new data pack supplementaries:generated_pack, loading it automatically
+[03Dec2026 13:13:04.734] [main/INFO] [net.minecraft.server.MinecraftServer/]: Found new data pack create:dynamic_data, loading it automatically
+[03Dec2026 13:13:04.752] [main/INFO] [Moonlight/]: Resource cache state for SERVER_DATA: needs regeneration
+[03Dec2026 13:13:04.753] [main/INFO] [Moonlight/]: Cleared cache pack resources at /home/runner/work/snowsmp-test/snowsmp-test/srv/dynamic-data-pack-cache/snowyspirit-generated_pack in 645.4 μs
+[03Dec2026 13:13:04.754] [main/INFO] [Moonlight/]: Cleared cache pack resources at /home/runner/work/snowsmp-test/snowsmp-test/srv/dynamic-data-pack-cache/supplementaries-generated_pack in 16.19 μs
+[03Dec2026 13:13:04.754] [main/INFO] [Moonlight/]: Starting runtime resource generation for pack type SERVER_DATA with generators [snowyspirit:generated_pack, supplementaries:generated_pack]
+[03Dec2026 13:13:04.757] [main/INFO] [Moonlight/]: Regenerating Dynamic SERVER_DATA Resources Provider [snowyspirit:generated_pack], requested by strategy CACHED_FOLDER
+[03Dec2026 13:13:04.759] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [voicechat] Found status: OUTDATED Current: 1.21.1-2.6.22 Target: 1.21.1-2.6.27
+[03Dec2026 13:13:04.762] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [create] Starting version check at https://api.modrinth.com/updates/create/forge_updates.json?neoforge=only
+[03Dec2026 13:13:04.793] [main/INFO] [Moonlight/]: Generated runtime SERVER_DATA for pack snowyspirit:generated_pack in 36.63 ms
+[03Dec2026 13:13:04.800] [main/INFO] [Moonlight/]: Populated search tree for pack at /home/runner/work/snowsmp-test/snowsmp-test/srv/dynamic-data-pack-cache/snowyspirit-generated_pack in 1.676 ms
+[03Dec2026 13:13:04.801] [main/INFO] [Moonlight/]: Regenerating Dynamic SERVER_DATA Resources Provider [supplementaries:generated_pack], requested by strategy CACHED_FOLDER
+[03Dec2026 13:13:04.817] [pool-5-thread-1/INFO] [Supplementaries/]: Generated 10 sign post recipes
+[03Dec2026 13:13:04.827] [main/INFO] [Moonlight/]: Generated runtime SERVER_DATA for pack supplementaries:generated_pack in 24.56 ms
+[03Dec2026 13:13:04.828] [main/INFO] [Moonlight/]: Populated search tree for pack at /home/runner/work/snowsmp-test/snowsmp-test/srv/dynamic-data-pack-cache/supplementaries-generated_pack in 778.6 μs
+[03Dec2026 13:13:04.829] [main/INFO] [Moonlight/]: Finished runtime resources generation for 2 packs in a total of 74.16 ms 
+[03Dec2026 13:13:04.920] [NeoForge Version Check/INFO] [net.neoforged.fml.VersionChecker/]: [create] Found status: OUTDATED Current: 6.0.10 Target: 6.0.10+mc1.21.1
+[03Dec2026 13:13:05.424] [main/INFO] [net.minecraft.server.Main/]: No existing world data, creating new world
+[03Dec2026 13:13:05.431] [main/ERROR] [net.minecraft.server.dedicated.DedicatedServerProperties/]: No key layers in MapLike[{}]
+[03Dec2026 13:13:06.216] [Worker-Main-1/INFO] [com.sk89q.worldedit.extension.platform.PlatformCommandManager/]: Registering commands with com.sk89q.worldedit.neoforge.NeoForgePlatform
+[03Dec2026 13:13:06.905] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 3621 recipes
+[03Dec2026 13:13:07.171] [main/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 3202 advancements
+[03Dec2026 13:13:07.179] [main/INFO] [Moonlight/]: Applied 17 data villager trades
+[03Dec2026 13:13:07.183] [main/INFO] [Moonlight/]: Failed to load custom color set definition {"id":"quark:rune","colors":{"default":"quark:blank_rune"},"replace":false}. Ignoring
+[03Dec2026 13:13:07.184] [main/INFO] [Moonlight/]: Failed to load custom color set definition {"id":"quark:shard","colors":{"default":"quark:clear_shard"},"replace":false}. Ignoring
+[03Dec2026 13:13:07.200] [main/INFO] [Supplementaries/]: Loaded 36 flute songs
+[03Dec2026 13:13:08.226] [main/INFO] [Supplementaries/]: Registering custom dispenser behaviors
+[03Dec2026 13:13:08.366] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting minecraft server version 1.21.1
+[03Dec2026 13:13:08.367] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Loading properties
+[03Dec2026 13:13:08.367] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Default game type: SURVIVAL
+[03Dec2026 13:13:08.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[03Dec2026 13:13:08.475] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting Minecraft server on *:25565
+[03Dec2026 13:13:08.512] [Server thread/INFO] [net.minecraft.server.network.ServerConnectionListener/]: Using epoll channel type
+[03Dec2026 13:13:08.570] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[03Dec2026 13:13:08.570] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: The server will make no attempt to authenticate usernames. Beware.
+[03Dec2026 13:13:08.570] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[03Dec2026 13:13:08.570] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: To change this, set "online-mode" to "true" in the server.properties file.
+[03Dec2026 13:13:08.642] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Preparing level "world"
+[03Dec2026 13:13:09.238] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[03Dec2026 13:13:09.338] [Worker-Main-3/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[03Dec2026 13:13:09.709] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 471 ms
+[03Dec2026 13:13:09.709] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (1.125s)! For help, type "help"
+[03Dec2026 13:13:09.709] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting remote control listener
+[03Dec2026 13:13:09.711] [Server thread/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Listener started
+[03Dec2026 13:13:09.712] [Server thread/INFO] [net.minecraft.server.rcon.thread.RconThread/]: RCON running on 0.0.0.0:25575
+[03Dec2026 13:13:09.757] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[03Dec2026 13:13:11.826] [Server thread/WARN] [voicechat/]: [voicechat] Running in offline mode - Voice chat encryption is not secure!
+[03Dec2026 13:13:11.833] [VoiceChatServerThread/INFO] [voicechat/]: [voicechat] Voice chat server started at port 24454
+[03Dec2026 13:13:12.166] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[03Dec2026 13:13:12.169] [RCON Client /127.0.0.1 #2/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[03Dec2026 13:13:32.170] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[03Dec2026 13:13:32.170] [RCON Client /127.0.0.1 #3/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[03Dec2026 13:13:32.171] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[03Dec2026 13:13:32.172] [RCON Client /127.0.0.1 #4/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[03Dec2026 13:13:32.172] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[03Dec2026 13:13:32.173] [RCON Client /127.0.0.1 #5/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[03Dec2026 13:13:32.173] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[03Dec2026 13:13:32.235] [RCON Client /127.0.0.1 #6/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[03Dec2026 13:13:32.236] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[03Dec2026 13:13:32.236] [RCON Client /127.0.0.1 #7/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[03Dec2026 13:13:32.237] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[03Dec2026 13:13:32.237] [RCON Client /127.0.0.1 #8/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[03Dec2026 13:13:32.238] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[03Dec2026 13:13:32.238] [RCON Client /127.0.0.1 #9/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[03Dec2026 13:13:32.238] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[03Dec2026 13:13:32.239] [RCON Client /127.0.0.1 #10/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[03Dec2026 13:13:32.239] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[03Dec2026 13:13:32.242] [RCON Client /127.0.0.1 #11/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[03Dec2026 13:13:32.243] [RCON Listener #1/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Client /127.0.0.1 started
+[03Dec2026 13:13:32.243] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Rcon: Stopping the server]
+[03Dec2026 13:13:32.243] [RCON Client /127.0.0.1 #12/INFO] [net.minecraft.server.rcon.thread.RconClient/]: Thread RCON Client /127.0.0.1 shutting down
+[03Dec2026 13:13:32.301] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[03Dec2026 13:13:32.301] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[03Dec2026 13:13:32.302] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[03Dec2026 13:13:32.332] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[03Dec2026 13:13:32.349] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[03Dec2026 13:13:32.351] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[03Dec2026 13:13:32.356] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[03Dec2026 13:13:32.356] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[03Dec2026 13:13:32.356] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[03Dec2026 13:13:32.357] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[03Dec2026 13:13:32.365] [Server thread/INFO] [net.minecraft.server.rcon.thread.GenericThread/]: Thread RCON Listener stopped
