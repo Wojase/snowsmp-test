@@ -3,7 +3,7 @@ version = '0.1.0'
 group = 'pl.snowsmp'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 neoForge {
-    version = '21.1.219'
+    version = '21.1.268'
     mods { snowsmp { sourceSet sourceSets.main } }
     runs {
         client {
