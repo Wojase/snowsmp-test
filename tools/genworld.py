@@ -1033,8 +1033,8 @@ def metro_station(w, h, sx, sz, name, color):
 
 
 # ------------------------------------------------------------------ lochy
-DUNGEONS = [("wiedzma", -340, -120, 22), ("krampus", -310, 180, 30), ("piernik", 330, 170, 34),
-            ("balwan", 320, -230, 34), ("palac", -120, 360, 46)]
+DUNGEONS = [("wiedzma", -340, -120, 22), ("krampus", -310, 180, 30), ("piernik", 330, 170, 46),
+            ("balwan", 320, -230, 46), ("palac", -120, 360, 46)]
 SITES = {}
 
 
@@ -1910,6 +1910,9 @@ def preview(w, path_):
     dy, dx = np.gradient(top.astype(float))
     img *= np.clip(1 + (dx + dy) * 0.07, 0.65, 1.2)[..., None]
     Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).save(path_)
+
+
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "archi.py"), encoding="utf-8").read(), "archi.py", "exec"))
 
 
 def main(name, out):

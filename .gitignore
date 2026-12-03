@@ -4,3 +4,5 @@ build/
 run-client/
 run-server/
 screens-local/
+local.log
+local.err

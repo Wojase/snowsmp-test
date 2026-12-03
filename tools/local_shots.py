@@ -6,7 +6,7 @@ import argparse, ctypes, glob, json, math, os, shutil, socket, struct, subproces
 sys.path.insert(0, os.path.dirname(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
-GRADLE = os.environ.get("SNOW_GRADLE", r"C:\Users\wojas\Desktop\repos\snowsmp-tools\gradle-8.14\bin\gradle.bat")
+GRADLE = os.environ.get("SNOW_GRADLE") or shutil.which("gradle") or "gradle"
 JAVA21 = os.environ.get("SNOW_JAVA", r"C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot")
 PASSWORD = "local-only"
 OUT = "screens-local"
