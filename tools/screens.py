@@ -2,12 +2,17 @@
 import os, shutil, socket, struct, subprocess, sys, time, zipfile, json, urllib.request
 
 CLIENT_ONLY = ("sodium", "iris", "xaero")
+VARIANT = os.environ.get("WARIANT", "alpy")
+FLAT = ('{"biome"\\:"minecraft\\:frozen_ocean","layers"\\:[{"block"\\:"minecraft\\:bedrock","height"\\:1},'
+        '{"block"\\:"minecraft\\:stone","height"\\:104},{"block"\\:"minecraft\\:water","height"\\:22}]}')
 PASSWORD = "ci-only"
 
 def prepare():
     for d in ("run-server/mods", "run-client/mods", "screens"):
         os.makedirs(d, exist_ok=True)
     subprocess.run([sys.executable, "tools/mrpack.py"], check=True)
+    subprocess.run([sys.executable, "tools/genworld.py", VARIANT, "run-server/world"], check=True)
+    shutil.copy("run-server/world/podglad.png", "screens/mapa.png")
     index = json.loads(zipfile.ZipFile("SnowSMP.mrpack").read("modrinth.index.json"))
     for f in index["files"]:
         name = f["path"].split("/")[-1]
@@ -18,7 +23,8 @@ def prepare():
     open("run-server/eula.txt", "w").write("eula=true\n")
     open("run-server/server.properties", "w").write(
         "online-mode=false\nserver-ip=127.0.0.1\nenable-rcon=true\n"
-        f"rcon.password={PASSWORD}\nrcon.port=25575\nview-distance=8\nspawn-protection=0\n")
+        f"rcon.password={PASSWORD}\nrcon.port=25575\nview-distance=10\nspawn-protection=0\n"
+        f"level-type=minecraft\\:flat\ngenerator-settings={FLAT}\ngenerate-structures=false\n")
     open("run-client/options.txt", "w").write(
         "onboardAccessibility:false\nskipMultiplayerWarning:true\nrenderDistance:8\n"
         "pauseOnLostFocus:false\ntutorialStep:none\n")
@@ -67,10 +73,13 @@ def main():
                                   stdout=open("screens/client.log", "w"), stderr=subprocess.STDOUT)
         wait(lambda: "SnowBot" in rcon("list"), "klient", client)
         time.sleep(60)
-        for c in ("worldborder set 1000", "time set noon", "weather clear", "gamemode spectator SnowBot"):
+        for c in ("time set noon", "weather clear", "gamerule doDaylightCycle false", "gamemode spectator SnowBot"):
             rcon(c)
-        shots = {"spawn": "0 120 0 0 20", "z_gory": "0 160 0 0 90", "arena": "-170 120 170 0 35"}
+        shots = {"wioska": "0 95 55 180 24", "choinka": "14 76 20 145 -8", "wioska_noc": "30 88 40 143 25",
+                 "arena": "-170 105 245 180 36", "stacja": "20 80 232 38 18", "jarmark": "0 86 228 180 24",
+                 "fabryka": "200 96 -122 180 24", "gora": "0 115 -100 180 -5"}
         for name, where in shots.items():
+            rcon("time set " + ("midnight" if name.endswith("noc") else "noon"))
             rcon("tp SnowBot " + where)
             time.sleep(30)
             subprocess.run(["import", "-window", "root", "-trim", f"screens/{name}.png"], check=True)

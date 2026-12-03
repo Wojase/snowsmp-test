@@ -10,6 +10,10 @@ jobs:
   screeny:
     if: inputs.eula
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        wariant: [alpy, fiordy, dolina]
     timeout-minutes: 45
     permissions:
       contents: write
@@ -19,21 +23,21 @@ jobs:
         with: { distribution: temurin, java-version: '21' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.14' }
-      - run: sudo apt-get update && sudo apt-get install -y xvfb imagemagick libgl1-mesa-dri
+      - run: sudo apt-get update && sudo apt-get install -y xvfb imagemagick libgl1-mesa-dri && pip install numpy pillow
       - run: xvfb-run -a -s "-screen 0 1280x720x24" python3 tools/screens.py
-        env: { LIBGL_ALWAYS_SOFTWARE: '1' }
+        env: { LIBGL_ALWAYS_SOFTWARE: '1', WARIANT: '${{ matrix.wariant }}' }
       - name: Logi przy bledzie
         if: failure()
         run: |
           for f in screens/*.log; do echo "=== $f"; grep -nE 'ERROR|FATAL|Exception|Caused by|Missing|requires|FAILED|went wrong' "$f" | head -80; echo "--- koniec"; tail -n 60 "$f"; done
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: screeny, path: screens/ }
+        with: { name: 'screeny-${{ matrix.wariant }}', path: screens/ }
       - name: Zapisz screeny na galezi screeny-wyniki
         if: always()
         run: |
           mkdir /tmp/wyniki && cp -r screens/. /tmp/wyniki/ && cd /tmp/wyniki
-          git init -q -b screeny-wyniki
+          git init -q -b wyniki
           git add .
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "screeny z runu $GITHUB_RUN_ID"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" screeny-wyniki
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" wyniki:screeny-${{ matrix.wariant }}
