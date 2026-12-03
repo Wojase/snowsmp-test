@@ -23,10 +23,10 @@ def prepare():
     open("run-server/eula.txt", "w").write("eula=true\n")
     open("run-server/server.properties", "w").write(
         "online-mode=false\nserver-ip=127.0.0.1\nenable-rcon=true\n"
-        f"rcon.password={PASSWORD}\nrcon.port=25575\nview-distance=10\nspawn-protection=0\n"
+        f"rcon.password={PASSWORD}\nrcon.port=25575\nview-distance=16\nspawn-protection=0\n"
         f"level-type=minecraft\\:flat\ngenerator-settings={FLAT}\ngenerate-structures=false\n")
     open("run-client/options.txt", "w").write(
-        "onboardAccessibility:false\nskipMultiplayerWarning:true\nrenderDistance:8\n"
+        "onboardAccessibility:false\nskipMultiplayerWarning:true\nrenderDistance:16\nchatVisibility:2\nfov:0.0\n"
         "pauseOnLostFocus:false\ntutorialStep:none\n")
 
 def recv(sock, n):
@@ -75,13 +75,19 @@ def main():
         time.sleep(60)
         for c in ("time set noon", "weather clear", "gamerule doDaylightCycle false", "gamemode spectator SnowBot"):
             rcon(c)
-        shots = {"wioska": "0 95 55 180 24", "choinka": "14 76 20 145 -8", "wioska_noc": "30 88 40 143 25",
-                 "arena": "-170 105 245 180 36", "stacja": "20 80 232 38 18", "jarmark": "0 86 228 180 24",
-                 "fabryka": "200 96 -122 180 24", "gora": "0 115 -100 180 -5"}
+        shots = {
+            "01_wioska_z_lotu": "0 130 90 180 35", "02_choinka": "14 76 20 145 -8", "03_ulica": "-62 73 0 -90 3",
+            "04_domki": "-40 76 4 180 10", "05_dom_mikolaja": "0 76 -34 180 3", "06_wioska_noc": "30 90 42 143 25",
+            "07_jarmark": "0 86 226 180 30", "08_arena": "-170 108 248 180 38", "09_arena_srodek": "-170 73 218 180 5",
+            "10_stacja": "20 78 232 51 14", "11_tory": "258 92 130 -20 20", "12_fabryka": "200 98 -120 180 25",
+            "13_gora": "0 115 -90 180 -8", "14_jezioro": "90 95 70 -90 22", "15_panorama": "150 150 150 135 32",
+        }
+        subprocess.run("xdotool search --name Minecraft windowfocus --sync key F1", shell=True)
+        time.sleep(30)
         for name, where in shots.items():
             rcon("time set " + ("midnight" if name.endswith("noc") else "noon"))
             rcon("tp SnowBot " + where)
-            time.sleep(30)
+            time.sleep(25)
             subprocess.run(["import", "-window", "root", "-trim", f"screens/{name}.png"], check=True)
             print("screen:", name)
     finally:
