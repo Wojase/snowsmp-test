@@ -185,7 +185,7 @@ def main():
     log = open("log.txt", errors="replace").read()
     errors = [l for l in log.splitlines() if re.search(r"/ERROR\]|FATAL|Exception", l)]
     report.append(f"- linii z bledami w logu: {len(errors)}")
-    report += ["", "```"] + [e[:220] for e in errors[:40]] + ["```"]
+    report.extend(["", "```"] + [e[:220] for e in errors[:40]] + ["```"])
     finish(ok)
 
 

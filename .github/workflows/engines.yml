@@ -21,5 +21,5 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
       - if: always()
         run: |
-          mkdir -p wyniki && cd wyniki && git init -q -b w && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "silnik ${{ matrix.silnik }}"
+          mkdir -p wyniki && cp -f log.txt wyniki/ 2>/dev/null; cd wyniki && touch .keep && git init -q -b w && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "silnik ${{ matrix.silnik }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" w:silnik-${{ matrix.silnik }}
