@@ -69,6 +69,7 @@ def facing_to(dx, dz):
 class World:
     def __init__(self):
         self.a = np.zeros((H, N, N), np.uint16)   # [y, z, x]
+        self.be = {}
 
     def inside(self, x, y, z):
         return -HALF <= x < HALF and -HALF <= z < HALF and Y0 <= y < Y0 + H
@@ -136,7 +137,6 @@ def smooth(t):
 
 
 FLATS = [(0, -6, 88, 70), (-170, 200, 40, 69), (0, 190, 38, 69), (200, -165, 42, 70), (115, 62, 12, None)]
-STATIONS = [(0, -250), (0, 250), (-270, 0), (270, 0)]
 
 
 def terrain(v, rng):
@@ -159,8 +159,12 @@ def terrain(v, rng):
     for cx, cz, r, level in FLATS:
         if level:
             flatten(cx, cz, r, level)
-    for sx, sz in STATIONS:
-        flatten(sx, sz, 24, 70)
+    for sx, sz, _, _ in METRO:
+        px, pz = metro_pin(sx, sz)
+        flatten(sx + px * 32, sz + pz * 32, 12, 70, 25)
+    find_sites(h)
+    for _, (sx, sz, sy, sr) in SITES.items():
+        flatten(sx, sz, sr, sy, 25)
     lake = np.hypot((x - 170) / 1.35, z - 70) + 22 * noise(rng, 35)
     h = np.where(lake < 52, np.minimum(h, SEA - 4 + lake / 14), h)
     h = np.where((lake >= 52) & (lake < 70), np.minimum(h, SEA + 1 + (lake - 52) * 0.5), h)
@@ -850,85 +854,696 @@ def arena(w, rng):
     w.set(cx, y + 2, cz, B("bell", attachment="floor", facing="north", powered=F))
 
 
-# ------------------------------------------------------------------ kolej
-def railway(w, h):
-    X, Z, y = 270, 250, 71
+# ------------------------------------------------------------------ metro (pod ziemia)
+MY = 48
+METRO = [(0, -250, "Szczyt", "red"), (60, 250, "Jarmark", "lime"), (-270, 0, "Las", "orange"),
+         (270, 0, "Jezioro", "light_blue")]
+
+
+def metro_pin(sx, sz):
+    return (0, -int(np.sign(sz))) if abs(sz) == 250 else (-int(np.sign(sx)), 0)
+
+
+def loop_cells():
+    X, Z = 270, 250
     cells = [(x, -Z, "east_west") for x in range(-X + 1, X)]
     cells += [(X, -Z, "south_west")] + [(X, z, "north_south") for z in range(-Z + 1, Z)]
     cells += [(X, Z, "north_west")] + [(x, Z, "east_west") for x in range(X - 1, -X, -1)]
     cells += [(-X, Z, "north_east")] + [(-X, z, "north_south") for z in range(Z - 1, -Z, -1)]
     cells += [(-X, -Z, "south_east")]
-    for i, (x, z, shape) in enumerate(cells):
-        straight = shape in ("east_west", "north_south")
-        ax, az = (0, 1) if shape == "east_west" else (1, 0)
-        g = ground(h, x, z)
-        tunnel = g > y + 5
-        for k in range(-2, 3):
-            px, pz = x + ax * k, z + az * k
-            gk = ground(h, px, pz)
-            w.set(px, y - 1, pz, P("spruce_log", axis="x" if ax else "z") if k == 0 else
-                  P("tuff") if abs(k) == 1 else P("cobbled_deepslate"))
-            w.fill(px, y, pz, px, y + 5, pz, AIR)
-            if tunnel:
-                w.set(px, y + 6, pz, B("tuff_bricks"))
-                if abs(k) == 2:
-                    w.fill(px, y, pz, px, y + 5, pz, B("tuff_bricks"))
-            elif gk < y - 1:
-                w.fill(px, max(gk, 40), pz, px, y - 2, pz, B("stone_bricks")) if i % 10 == 0 and k in (-2, 2) else None
-                if abs(k) == 2:
-                    w.set(px, y, pz, B("spruce_fence"))
-                    w.set(px, y - 2, pz, B("stone_brick_stairs", **ST(facing_to(ax * k, az * k), "top")))
-        # portale tuneli
-        prev = ground(h, *cells[i - 1][:2]) > y + 5 if i else tunnel
-        if tunnel != prev:
-            POI.setdefault("portale", []).append([x, z, ax, az, int(tunnel)])
+    return cells
+
+
+def perps(shape):
+    if shape == "east_west":
+        return [(0, 1)]
+    if shape == "north_south":
+        return [(1, 0)]
+    return [(0, 1), (1, 0)]
+
+
+def metro_tunnel(w):
+    cells = loop_cells()
+    seal = B("deepslate")
+    soft = {AIR, B("water"), B("ice"), B("gravel"), B("dirt"), B("snow_block")}
+    for x, z, shape in cells:                                   # 1: szczelna obudowa
+        for ax, az in perps(shape):
+            for k in range(-4, 5):
+                px, pz = x + ax * k, z + az * k
+                for y in range(MY - 2, MY + 8):
+                    if (abs(k) == 4 or y in (MY - 2, MY + 7)) and w.get(px, y, pz) in soft:
+                        w.set(px, y, pz, seal)
+    for i, (x, z, shape) in enumerate(cells):                   # 2: wnetrze
+        for ax, az in perps(shape):
             for k in range(-3, 4):
                 px, pz = x + ax * k, z + az * k
-                w.fill(px, y - 1, pz, px, y + 8, pz, B("tuff_bricks"))
-                if abs(k) <= 2:
-                    w.fill(px, y, pz, px, y + 4 + (abs(k) < 2), pz, AIR)
-                w.set(px, y + 8, pz, B("chiseled_tuff_bricks"))
-            w.set(x, y + 7, z, B("copper_bulb", **BULB))
-        if tunnel and i % 8 == 0:
-            w.set(x, y + 5, z, B("copper_bulb", **BULB))
-        if straight and i % 8 == 0:
-            w.set(x, y - 1, z, P("redstone_block"))
-            w.set(x, y, z, P("powered_rail", shape=shape, powered=T, waterlogged=F))
+                w.set(px, MY - 1, pz, B("polished_deepslate" if k == 0 else "deepslate_tiles"))
+                w.set(px, MY + 6, pz, B("sea_lantern") if abs(k) <= 0 and i % 12 == 6 else B("tuff_bricks"))
+                if abs(k) == 3:
+                    w.fill(px, MY, pz, px, MY + 5, pz, B("deepslate_tiles"))
+                    w.set(px, MY + 2, pz, B("polished_deepslate"))
+                    if i % 12 == 0:
+                        w.set(px, MY + 3, pz, B("waxed_copper_bulb", **BULB))
+                else:
+                    w.fill(px, MY, pz, px, MY + 5, pz, AIR)
+                    if abs(k) == 2:
+                        w.set(px, MY, pz, B("deepslate_tile_slab", type="bottom", waterlogged=F))
+    POI.setdefault("ujecia", []).append(["30_metro_tunel", [100, MY + 3, -251], [140, MY + 2, -250], "dzien"])
+
+
+def metro_rails(w):
+    for i, (x, z, shape) in enumerate(loop_cells()):
+        if shape in ("east_west", "north_south") and i % 8 == 0:
+            w.set(x, MY - 1, z, B("redstone_block"))
+            w.set(x, MY, z, P("powered_rail", shape=shape, powered=T, waterlogged=F))
         else:
-            w.set(x, y, z, P("rail", shape=shape, waterlogged=F))
-        if not tunnel and i % 24 == 12 and ground(h, x + 3 * ax, z + 3 * az) <= y + 1:
-            lamppost(w, x + 3 * ax, y - 1, z + 3 * az, 3)
+            w.set(x, MY, z, P("rail", shape=shape, waterlogged=F))
 
 
+def S_sign(s, u, y, v, facing, lines):
+    x, z = s.pos(u, v)
+    s.set(u, y, v, "dark_oak_wall_sign", facing=facing, waterlogged=F)
+    msgs = [json.dumps({"text": t, "bold": i == 1}) for i, t in enumerate(lines)]
+    empty = [json.dumps({"text": ""})] * 4
+    s.w.be[(x, s.y + y, z)] = {"front_text": {"messages": msgs, "color": "white", "has_glowing_text": Byte(1)},
+                               "back_text": {"messages": empty, "color": "black", "has_glowing_text": Byte(0)},
+                               "is_waxed": Byte(1)}
 
-def station(w, sx, sz, rng):
-    inward = facing_to(-sx, -sz)
-    s = S(w, sx, 0, sz, R_OF[inward], 29, 1)
-    s.fill(0, 72, 3, 28, 80, 11, "air")
-    for u in range(0, 29):
-        for v in range(3, 10):
-            s.fill(u, 64, v, u, 70, v, "stone_bricks")
-            mat = "polished_tuff" if v == 3 else ("polished_andesite" if (u + v) % 2 else "stone_bricks")
-            s.set(u, 71, v, mat, clear=True)
-    for u in range(2, 28, 6):
-        s.fill(u, 72, 8, u, 75, 8, "stripped_spruce_log", axis="y")
-        for v in (5, 6, 7):
-            s.set(u, 75, v, "spruce_fence")
-    s.fill(-1, 76, 3, 29, 76, 9, "deepslate_tile_slab", type="bottom", waterlogged=F)
-    s.fill(-1, 76, 10, 29, 76, 10, "deepslate_tile_stairs", **ST("north"))
-    s.fill(-1, 76, 2, 29, 76, 2, "deepslate_tile_stairs", **ST("south"))
-    for u in range(1, 29, 3):
-        s.set(u, 75, 5, "lantern", **HANG)
-    for u0 in (3, 9, 15, 21):
-        bench(s, u0, 72, 9, "south", 3)
-    for u in (0, 28):
-        s.set(u, 72, 4, "spruce_fence"); s.set(u, 73, 4, "lantern", **STAND)
-    hx, hz = s.pos(14, 17)
-    house(w, hx, 71, hz, (R_OF[inward] + 2) % 4, 11, 7, PALETTES[0], rng, path=0)
-    for v in range(10, 13):
-        for u in (13, 14, 15):
-            s.set(u, 71, v, "polished_andesite", clear=True)
-            s.fill(u, 72, v, u, 76, v, "air")
+
+def S_chest(s, u, y, v, facing, loot):
+    x, z = s.pos(u, v)
+    s.set(u, y, v, "chest", facing=facing, type="single", waterlogged=F)
+    s.w.be[(x, s.y + y, z)] = {"LootTable": loot}
+
+
+M_LETTER = ["X...X", "XX.XX", "X.X.X", "X...X", "X...X"]
+
+
+def metro_station(w, h, sx, sz, name, color):
+    pin = metro_pin(sx, sz)
+    s = S(w, sx, 0, sz, R_OF[facing_to(*pin)])
+    Y = MY
+    s.fill(-23, Y - 2, -9, 23, Y + 11, 9, "deepslate")
+    s.fill(-22, Y - 1, -8, 22, Y - 1, 8, "polished_deepslate")
+    s.fill(-22, Y, -7, 22, Y + 9, 7, "air")
+    s.fill(-22, Y + 10, -8, 22, Y + 10, 8, "polished_deepslate")
+    for u in range(-21, 22, 3):
+        for v in (-5, 0, 5):
+            s.set(u, Y + 10, v, "sea_lantern")
+    for v in (-8, 8):
+        s.fill(-22, Y, v, 22, Y + 9, v, "calcite")
+        s.fill(-22, Y, v, 22, Y + 1, v, "polished_deepslate")
+        s.fill(-22, Y + 4, v, 22, Y + 4, v, color + "_concrete")
+        s.fill(-22, Y + 9, v, 22, Y + 9, v, "polished_deepslate")
+        s.fill(-22, Y + 9, v - int(np.sign(v)), 22, Y + 9, v - int(np.sign(v)), "polished_deepslate")
+    for sg in (-1, 1):
+        for v in range(2, 8):
+            for u in range(-22, 23):
+                b = "smooth_stone" if v == 2 else "yellow_terracotta" if v == 3 else \
+                    ("polished_andesite" if (u + v) % 2 else "smooth_stone")
+                s.set(u, Y, sg * v, b, clear=True)
+        for u in range(-16, 17, 8):
+            s.fill(u, Y + 1, sg * 5, u, Y + 8, sg * 5, "polished_deepslate")
+            s.set(u, Y + 9, sg * 5, "chiseled_tuff_bricks")
+            s.set(u, Y + 6, sg * 5, "waxed_copper_bulb", **BULB)
+        for u0 in (-14, -6, 2, 10):
+            bench(s, u0, Y + 1, sg * 7, "south" if sg > 0 else "north", 3)
+        for u in (-18, 0, 18):
+            S_sign(s, u, Y + 3, sg * 7, "north" if sg > 0 else "south", ["", "STACJA", name.upper(), "Metro SnowSMP"])
+        s.fill(-3, Y + 6, sg * 7, 3, Y + 7, sg * 7, color + "_concrete")
+    for u in (-22, 22):
+        s.fill(u, Y - 1, -8, u, Y + 10, 8, "polished_deepslate")
+        s.fill(u, Y, -3, u, Y + 6, 3, "chiseled_tuff_bricks")
+        s.fill(u, Y, -2, u, Y + 5, 2, "air")
+        s.fill(u, Y - 1, -2, u, Y - 1, 2, "deepslate_tiles")
+    # wyjscie: schody i pawilon
+    s.fill(-1, Y + 1, 8, 1, Y + 4, 8, "air")
+    L = 1
+    while True:
+        gx, gz = s.pos(0, 8 + L)
+        if Y + L >= ground(h, gx, gz) or L > 40:
+            break
+        L += 1
+    for i in range(1, L + 1):
+        v = 8 + i
+        s.fill(-2, Y + i - 2, v, 2, Y + i + 5, v, "deepslate")
+        s.fill(-2, Y + i, v, -2, Y + i + 4, v, "calcite"); s.fill(2, Y + i, v, 2, Y + i + 4, v, "calcite")
+        s.set(-2, Y + i, v, "polished_deepslate"); s.set(2, Y + i, v, "polished_deepslate")
+        s.fill(-1, Y + i, v, 1, Y + i, v, "polished_andesite_stairs", **ST("south"))
+        s.fill(-1, Y + i + 1, v, 1, Y + i + 4, v, "air")
+        s.fill(-1, Y + i + 5, v, 1, Y + i + 5, v, "polished_deepslate")
+        if i % 4 == 0:
+            s.set(-2, Y + i + 3, v, "waxed_copper_bulb", **BULB); s.set(2, Y + i + 3, v, "waxed_copper_bulb", **BULB)
+    top = Y + L
+    v0, v1 = 8 + L - 5, 8 + L + 5
+    s.fill(-5, top + 1, v0, 5, top + 14, v1 + 8, "air")
+    s.fill(-5, top - 3, v1 - 4, 5, top, v1 + 8, "polished_andesite", clear=True)
+    s.fill(-4, top - 1, v0, 4, top - 1, v1, "stone_bricks")
+    for i in range(max(1, L - 5), L + 1):                   # schody w pawilonie bez sufitu
+        s.fill(-1, Y + i + 1, 8 + i, 1, top + 5, 8 + i, "air")
+        s.fill(-2, Y + i + 1, 8 + i, -2, top, 8 + i, "polished_deepslate"); s.fill(2, Y + i + 1, 8 + i, 2, top, 8 + i, "polished_deepslate")
+        s.set(-2, top + 1, 8 + i, "iron_bars"); s.set(2, top + 1, 8 + i, "iron_bars")
+    for u in (-4, 4):
+        for v in range(v0, v1 + 1):
+            post = (v - v0) % 4 == 0 or v in (v0, v1)
+            s.fill(u, top + 1, v, u, top + 4, v, "waxed_cut_copper" if post else "glass_pane")
+    for u in range(-4, 5):
+        s.fill(u, top + 1, v0, u, top + 4, v0, "calcite")
+        if abs(u) >= 2:
+            s.fill(u, top + 1, v1, u, top + 4, v1, "waxed_cut_copper" if abs(u) == 4 else "glass_pane")
+    s.fill(-5, top + 5, v0 - 1, 5, top + 5, v1 + 1, "waxed_weathered_cut_copper_slab", type="bottom", waterlogged=F)
+    s.fill(-4, top + 5, v0, 4, top + 5, v1, "waxed_weathered_cut_copper")
+    s.set(0, top + 4, v1 - 3, "lantern", **HANG)
+    s.fill(-3, top + 6, v1, 3, top + 12, v1, "white_concrete")
+    for r_, row in enumerate(M_LETTER):
+        for c_, ch in enumerate(row):
+            if ch == "X":
+                s.set(c_ - 2, top + 11 - r_, v1, "red_concrete")
+    s.fill(-3, top + 6, v1 - 1, 3, top + 6, v1 - 1, "polished_deepslate")
+    for u in (-6, 6):
+        gx, gz = s.pos(u, v1 + 4)
+        lamppost(w, gx, top, gz, 3)
+    S_sign(s, 0, top + 3, v1 + 1, "south", ["", "METRO", name.upper(), ""])
+    s.set(0, top + 3, v1, "waxed_cut_copper")
+    POI.setdefault("pawilony", []).append(list(s.pos(0, v1 + 6)))
+    cam, tgt = s.pos(-19, -5), s.pos(10, 4)
+    POI.setdefault("ujecia", []).append([f"31_metro_{name.lower()}", [cam[0], Y + 6, cam[1]], [tgt[0], Y + 3, tgt[1]], "dzien"])
+    cam, tgt = s.pos(9, v1 + 16), s.pos(0, v1 - 2)
+    POI["ujecia"].append([f"32_wejscie_{name.lower()}", [cam[0], top + 7, cam[1]], [tgt[0], top + 5, tgt[1]], "dzien"])
+
+
+# ------------------------------------------------------------------ lochy
+DUNGEONS = [("wiedzma", -340, -120, 22), ("krampus", -310, 180, 30), ("piernik", 330, 170, 34),
+            ("balwan", 320, -230, 34), ("palac", -120, 360, 46)]
+SITES = {}
+
+
+def find_sites(h):
+    for name, x, z, r in DUNGEONS:
+        for _ in range(40):
+            g = h[z - r + HALF:z + r + HALF:3, x - r + HALF:x + r + HALF:3]
+            if g.min() > SEA + 4 and g.max() < 120:
+                break
+            x, z = int(x * 0.96), int(z * 0.96)
+        SITES[name] = (x, z, int(np.clip(np.median(g), SEA + 5, 105)), r)
+
+
+def chest_w(w, x, y, z, facing, loot):
+    w.set(x, y, z, B("chest", facing=facing, type="single", waterlogged=F))
+    w.be[(x, y, z)] = {"LootTable": loot}
+
+
+def boss_hall(s, u0, v0, W, D, Ht, m, rng):
+    s.fill(u0, -1, v0, u0 + W - 1, Ht + 1, v0 + D - 1, m["wall"])
+    s.fill(u0 + 1, 1, v0 + 1, u0 + W - 2, Ht, v0 + D - 2, "air")
+    for u in range(u0 + 1, u0 + W - 1):
+        for v in range(v0 + 1, v0 + D - 1):
+            s.set(u, 0, v, m["floor"][(u + v) % 2], clear=True)
+    for u in (u0 + 4, u0 + W - 5):
+        for v in range(v0 + 4, v0 + D - 3, 6):
+            s.fill(u, 1, v, u, Ht, v, m["pillar"], **({"axis": "y"} if "pillar" in m["pillar"] or "log" in m["pillar"] else {}))
+            s.set(u, Ht - 3, v + 1, m["light"], **m.get("light_p", {}))
+            s.set(u, Ht - 3, v - 1, m["light"], **m.get("light_p", {}))
+    cu = u0 + W // 2
+    for v in range(v0 + 6, v0 + D - 4, 8):
+        s.fill(cu, Ht - 2, v, cu, Ht, v, "chain", axis="y")
+        s.set(cu, Ht - 3, v, m["chand"])
+        for du, dv, f in ((1, 0, "east"), (-1, 0, "west"), (0, 1, "south"), (0, -1, "north")):
+            s.set(cu + du, Ht - 3, v + dv, "end_rod", facing=f)
+        s.set(cu, Ht - 4, v, "end_rod", facing="down")
+    for v in range(v0 + 5, v0 + D - 1):
+        for du in (-1, 0, 1):
+            s.set(cu + du, 1, v, m["carpet"])
+    s.fill(cu - 4, 1, v0 + 1, cu + 4, 1, v0 + 3, m["dais"])
+    s.fill(cu - 2, 2, v0 + 1, cu + 2, 2, v0 + 2, m["dais"])
+    s.set(cu, 3, v0 + 1, m["throne"], **ST("north"))
+    s.set(cu - 1, 3, v0 + 1, m["throne"], **ST("east")); s.set(cu + 1, 3, v0 + 1, m["throne"], **ST("west"))
+    s.fill(cu, 4, v0 + 1, cu, 6, v0 + 1, m["pillar"], **({"axis": "y"} if "pillar" in m["pillar"] or "log" in m["pillar"] else {}))
+    for k in (-4, 4):
+        s.set(cu + k, 2, v0 + 1, "lantern", **STAND)
+    for u in (u0 + 2, u0 + W - 3):
+        S_chest(s, u, 1, v0 + 1, "south", m["loot"])
+        S_chest(s, u, 1, v0 + 2, "south", m["loot"])
+    s.fill(cu - 1, 1, v0 + D - 1, cu + 1, 4, v0 + D - 1, "air")
+    for v in range(v0 + 3, v0 + D - 3, 6):
+        for u in (u0, u0 + W - 1):
+            s.fill(u, Ht - 5, v, u, Ht - 2, v, m["window"])
+    return cu
+
+
+def cyl(w, cx, cz, r, y1, y2, block, hollow=False):
+    for dx in range(-r - 1, r + 2):
+        for dz in range(-r - 1, r + 2):
+            d = math.hypot(dx, dz)
+            if d <= r + 0.4 and (not hollow or d > r - 1.1):
+                w.fill(cx + dx, y1, cz + dz, cx + dx, y2, cz + dz, block)
+
+
+def cone(w, cx, cz, r, y, block, tip):
+    k = 0
+    while r - k * 0.7 > 0.2:
+        rr = r - k * 0.7
+        for dx in range(-r - 1, r + 2):
+            for dz in range(-r - 1, r + 2):
+                if math.hypot(dx, dz) <= rr + 0.3:
+                    w.set(cx + dx, y + k, cz + dz, block)
+        k += 1
+    w.fill(cx, y + k, cz, cx, y + k + 2, cz, tip)
+    return y + k + 3
+
+
+def stripes(w, cx, cz, r, y1, y2, a, b):
+    for dx in range(-r - 1, r + 2):
+        for dz in range(-r - 1, r + 2):
+            d = math.hypot(dx, dz)
+            if r - 1.1 < d <= r + 0.4:
+                ang = int((math.degrees(math.atan2(dz, dx)) % 360) / 30)
+                for y in range(y1, y2 + 1):
+                    w.set(cx + dx, y, cz + dz, B(a if (y + ang) % 4 < 2 else b))
+
+
+CANDY = dict(court="white_concrete", wall="mud_bricks", trim="white_concrete", crenel="white_concrete",
+             tower=("red_concrete", "white_concrete"), roof="pink_concrete", spire="gold_block",
+             gate_post=("red_concrete", "white_concrete"))
+SNOWF = dict(court="snow_block", wall="snow_block", trim="packed_ice", crenel="blue_ice",
+             tower=("packed_ice", "snow_block"), roof="blue_ice", spire="sea_lantern",
+             gate_post=("blue_ice", "packed_ice"))
+
+
+def castle(w, name, m, rng, keep):
+    cx, cz, gy, _ = SITES[name]
+    face = facing_to(-cx, -cz)
+    N = 41
+    s = S(w, cx, gy, cz, R_OF[face], N, N)
+    s.fill(-8, 1, -8, N + 7, 34, N + 16, "air")
+    s.fill(-8, -6, -8, N + 7, 0, N + 16, "snow_block")
+    s.fill(0, 0, 0, N - 1, 0, N - 1, m["court"], clear=True)
+    for u in range(N):
+        for v in range(N):
+            e = min(u, v, N - 1 - u, N - 1 - v)
+            if e <= 1:
+                s.fill(u, -6, v, u, 10, v, m["wall"])
+                s.set(u, 10, v, m["trim"])
+                if e == 0 and (u + v) % 2 == 0:
+                    s.set(u, 11, v, m["crenel"])
+                if e == 0 and rng.random() < 0.3:
+                    s.fill(u, 9 - int(rng.integers(1, 3)), v, u, 9, v, m["trim"])
+            elif e == 2:
+                s.set(u, 9, v, m["wall"])
+    for (u, v) in ((3, 3), (N - 4, 3), (3, N - 4), (N - 4, N - 4)):
+        x, z = s.pos(u, v)
+        cyl(w, x, z, 5, gy - 6, gy + 18, B(m["wall"]))
+        stripes(w, x, z, 5, gy + 1, gy + 18, *m["tower"])
+        cyl(w, x, z, 4, gy + 1, gy + 18, AIR)
+        cyl(w, x, z, 4, gy + 12, gy + 12, B(m["court"]))
+        cyl(w, x, z, 6, gy + 19, gy + 19, B(m["trim"]))
+        cone(w, x, z, 6, gy + 20, B(m["roof"]), B(m["spire"]))
+        for k in range(0, 360, 90):
+            w.set(x + round(5 * math.cos(math.radians(k))), gy + 15, z + round(5 * math.sin(math.radians(k))), B("glass"))
+    s.fill(17, 1, N - 2, 23, 7, N - 1, "air")
+    s.fill(16, 8, N - 1, 24, 8, N - 1, m["trim"])
+    for u in (14, 26):
+        x, z = s.pos(u, N + 2)
+        stripes(w, x, z, 1, gy + 1, gy + 9, *m["gate_post"])
+        cyl(w, x, z, 1, gy + 10, gy + 10, B(m["spire"]))
+    for v in range(N, N + 14):
+        for u in range(18, 23):
+            s.set(u, 0, v, m["court"], clear=True)
+        if v % 3 == 0:
+            for u in (16, 24):
+                s.set(u, 1, v, ["red_stained_glass", "lime_stained_glass", "orange_stained_glass", "purple_stained_glass"][v % 4])
+    POI.setdefault("lochy", {})[name] = list(s.pos(20, 20)) + [gy]
+    cam, tgt = s.pos(34, N + 40), s.pos(20, 18)
+    POI.setdefault("ujecia", []).append([f"4x_{name}_zewnatrz", [cam[0], gy + 30, cam[1]], [tgt[0], gy + 8, tgt[1]], "dzien"])
+    return s
+
+
+def gingerbread(w, rng):
+    s = castle(w, "piernik", CANDY, rng, True)
+    m = dict(wall="mud_bricks", floor=("white_concrete", "pink_concrete"), pillar="red_concrete", light="lantern",
+             light_p=HANG, chand="glowstone", carpet="red_carpet", dais="white_concrete", throne="mud_brick_stairs",
+             loot="minecraft:chests/village/village_weaponsmith", window="orange_stained_glass")
+    cu = boss_hall(s, 9, 6, 23, 22, 10, m, rng)
+    s.fill(8, 11, 5, 32, 11, 28, "white_concrete")
+    for k in range(1, 5):
+        s.fill(8 + k, 11 + k, 5 + k, 32 - k, 11 + k, 28 - k, "white_concrete" if k % 2 else "pink_concrete")
+    for v in range(8, 26, 4):
+        s.set(10, 1, v, "cake", bites=0); s.set(30, 1, v, "cake", bites=0)
+    for u in range(4, 37, 3):                                  # bezy na dziedzincu
+        s.set(u, 1, 36, ["lime_stained_glass", "red_stained_glass", "yellow_stained_glass"][u % 3])
+    cam, tgt = s.pos(cu + 3, 22), s.pos(cu, 7)
+    POI["ujecia"].append(["4y_piernik_sala", [cam[0], s.y + 5, cam[1]], [tgt[0], s.y + 3, tgt[1]], "dzien"])
+
+
+def snow_fortress(w, rng):
+    s = castle(w, "balwan", SNOWF, rng, False)
+    cu = 20
+    for k in range(0, 360, 30):
+        x, z = s.pos(cu + round(13 * math.cos(math.radians(k))), 20 + round(13 * math.sin(math.radians(k))))
+        if k % 60 == 0:
+            w.fill(x, s.y + 1, z, x, s.y + 7, z, B("packed_ice")); w.set(x, s.y + 8, z, B("sea_lantern"))
+        else:
+            snowman(w, x, s.y, z, facing_to(*(np.subtract(s.pos(cu, 20), (x, z)))))
+    cx, cz = s.pos(cu, 20)
+    cyl(w, cx, cz, 5, s.y + 1, s.y + 1, B("blue_ice"))
+    cyl(w, cx, cz, 3, s.y + 2, s.y + 2, B("packed_ice"))
+    w.set(cx, s.y + 3, cz, B("lodestone"))
+    for u in (5, 35):
+        S_chest(s, u, 1, 6, "south", "minecraft:chests/igloo_chest")
+    cam, tgt = s.pos(28, 30), s.pos(20, 18)
+    POI["ujecia"].append(["4y_balwan_dziedziniec", [cam[0], s.y + 9, cam[1]], [tgt[0], s.y + 2, tgt[1]], "dzien"])
+
+
+def witch_tower(w, rng):
+    cx, cz, gy, _ = SITES["wiedzma"]
+    R, Ht = 7, 46
+    face = facing_to(-cx, -cz)
+    cyl(w, cx, cz, 17, gy + 1, gy + 50, AIR)
+    for dx in range(-17, 18):
+        for dz in range(-17, 18):
+            d = math.hypot(dx, dz)
+            if d <= 16.4:
+                w.set(cx + dx, gy, cz + dz, P("polished_tuff" if d < 9 or (dx + dz) % 3 else "tuff_bricks"))
+            if 15.6 < d <= 16.4:
+                gate = facing_to(dx, dz) == face and min(abs(dx), abs(dz)) <= 2
+                if not gate:
+                    w.fill(cx + dx, gy - 3, cz + dz, cx + dx, gy + 3, cz + dz, B("tuff_bricks"))
+                    w.set(cx + dx, gy + 4, cz + dz, B("tuff_brick_wall"))
+    cyl(w, cx, cz, R, gy - 6, gy + Ht, B("tuff_bricks"))
+    for y in range(gy + 1, gy + Ht + 1):
+        for dx in range(-R - 1, R + 2):
+            for dz in range(-R - 1, R + 2):
+                d = math.hypot(dx, dz)
+                if R - 1.1 < d <= R + 0.4:
+                    ang = math.degrees(math.atan2(dz, dx)) % 360
+                    if (y - gy) % 8 == 0:
+                        w.set(cx + dx, y, cz + dz, B("packed_ice"))
+                    elif (y - gy) % 8 in (4, 5, 6) and int(ang) % 45 < 9:
+                        w.set(cx + dx, y, cz + dz, B("light_blue_stained_glass"))
+                    elif (y - gy) % 8 == 7:
+                        w.set(cx + dx, y, cz + dz, B("polished_tuff"))
+    cyl(w, cx, cz, R - 1, gy + 1, gy + Ht, AIR)
+    cyl(w, cx, cz, R - 1, gy, gy, B("polished_tuff"))
+    steps = []
+    for t in range(0, 40):
+        a = math.radians(t * 14)
+        tx, tz = -math.sin(a), math.cos(a)
+        for rr in (4.6, 5.6):
+            px, pz = cx + round(rr * math.cos(a)), cz + round(rr * math.sin(a))
+            w.set(px, gy + 1 + t, pz, B("tuff_brick_stairs", **ST(facing_to(tx, tz))))
+            steps.append((px, pz))
+    for k in range(1, 6):
+        y = gy + 8 * k
+        for dx in range(-4, 5):
+            for dz in range(-4, 5):
+                if math.hypot(dx, dz) <= (4.2 if k < 5 else 6.2) and (cx + dx, cz + dz) not in steps[-4:]:
+                    w.set(cx + dx, y, cz + dz, B("spruce_planks" if k < 5 else "polished_tuff"))
+        w.set(cx, y - 1, cz, B("soul_lantern", **HANG))
+    floors = {1: "bookshelf", 2: "water_cauldron", 3: "amethyst_cluster", 4: "iron_bars"}
+    for k, item in floors.items():
+        y = gy + 8 * k + 1
+        for a in range(0, 360, 40):
+            px, pz = cx + round(3 * math.cos(math.radians(a))), cz + round(3 * math.sin(math.radians(a)))
+            if item == "water_cauldron":
+                w.set(px, y, pz, B(item, level=3) if a % 80 else B("brewing_stand", has_bottle_0=T, has_bottle_1=F, has_bottle_2=T))
+            elif item == "amethyst_cluster":
+                w.set(px, y, pz, B(item, facing="up", waterlogged=F))
+            elif item == "iron_bars":
+                w.fill(px, y, pz, px, y + 2, pz, B(item))
+            else:
+                w.fill(px, y, pz, px, y + 1, pz, B(item))
+        if k == 1:
+            w.set(cx, y, cz, B("enchanting_table"))
+        if k == 4:
+            chest_w(w, cx, y, cz, "south", "minecraft:chests/stronghold_library")
+    top = gy + 41
+    for a in range(0, 360, 30):
+        px, pz = cx + round(5 * math.cos(math.radians(a))), cz + round(5 * math.sin(math.radians(a)))
+        w.set(px, top, pz, B("purple_candle", candles=4, lit=T, waterlogged=F))
+    w.set(cx, top, cz, B("lodestone")); w.set(cx, top + 1, cz, B("purple_candle", candles=4, lit=T, waterlogged=F))
+    cyl(w, cx, cz, R + 1, gy + Ht + 1, gy + Ht + 1, B("polished_tuff"))
+    cone(w, cx, cz, R + 1, gy + Ht + 2, B("deepslate_tiles"), B("blue_ice"))
+    for k in range(0, 360, 90):
+        px, pz = cx + round((R - 1) * math.cos(math.radians(k))), cz + round((R - 1) * math.sin(math.radians(k)))
+        w.set(px, gy + Ht - 1, pz, B("soul_lantern", **HANG))
+    dx, dz = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0)}[face]
+    for k in (-1, 0, 1):
+        px, pz = cx + dx * R + dz * k, cz + dz * R + dx * k
+        w.fill(px, gy + 1, pz, px, gy + 4, pz, AIR)
+    POI.setdefault("lochy", {})["wiedzma"] = [cx, cz, top]
+    POI.setdefault("ujecia", []).append(["4x_wiedzma_zewnatrz", [cx + dx * 45 + dz * 20, gy + 32, cz + dz * 45 + dx * 20], [cx, gy + 26, cz], "zachod"])
+    POI["ujecia"].append(["4y_wiedzma_szczyt", [cx + 3, top + 3, cz + 3], [cx - 3, top, cz - 3], "noc"])
+
+
+DARK = dict(wall="deepslate_bricks", floor=("deepslate_tiles", "polished_blackstone"), pillar="polished_blackstone_bricks",
+            light="soul_lantern", light_p=HANG, chand="shroomlight", carpet="red_carpet", dais="polished_blackstone",
+            throne="blackstone_stairs", loot="minecraft:chests/ancient_city", window="iron_bars")
+
+
+def krampus_crypt(w, rng):
+    cx, cz, gy, _ = SITES["krampus"]
+    face = facing_to(-cx, -cz)
+    s = S(w, cx, gy, cz, R_OF[face], 25, 29)
+    s.fill(-6, 1, -6, 31, 18, 40, "air")
+    d = S(w, cx, gy - 15, cz, R_OF[face], 25, 29)
+    cu = boss_hall(d, 0, 0, 25, 29, 9, DARK, rng)
+    for u in range(1, 24):
+        for v in range(1, 28):
+            if rng.random() < 0.08:
+                d.set(u, 0, v, "sculk")
+    for u, v in ((6, 8), (18, 8), (6, 20), (18, 20)):
+        d.fill(u, 1, v, u, 3, v, "iron_bars"); d.set(u, 4, v, "polished_blackstone_bricks")
+        d.set(u, 1, v + 2, "soul_campfire", **CAMP)
+    # ruiny kaplicy
+    for u in range(4, 21):
+        for v in range(6, 27):
+            edge = u in (4, 20) or v in (6, 26)
+            s.set(u, 0, v, "deepslate_tiles" if rng.random() < 0.8 else "cobbled_deepslate")
+            if edge:
+                hgt = int(4 + 5 * abs(math.sin(u * 0.7 + v * 0.3))) if rng.random() < 0.85 else 0
+                for y in range(1, hgt + 1):
+                    s.set(u, y, v, "cracked_deepslate_bricks" if rng.random() < 0.3 else "deepslate_bricks")
+                if v in (6, 26) and u % 4 == 0 or u in (4, 20) and v % 4 == 0:
+                    s.fill(u, 3, v, u, 5, v, "iron_bars")
+    s.fill(11, 1, 26, 13, 5, 26, "air")
+    for v in range(8, 25, 4):
+        s.fill(6, 6, v, 18, 6, v, "dark_oak_log", axis="x")
+    for i in range(0, 15):                                      # schody do krypty
+        v = 22 - i
+        s.fill(11, -i - 1, v, 13, 3, v, "air")
+        s.fill(11, -i - 1, v, 13, -i - 1, v, "deepslate_brick_stairs", **ST("south"))
+        s.fill(10, -i - 1, v, 10, 2 - i, v, "deepslate_bricks"); s.fill(14, -i - 1, v, 14, 2 - i, v, "deepslate_bricks")
+        if i % 4 == 2:
+            s.set(10, 1 - i, v, "soul_lantern", **STAND)
+    for u in range(-2, 27, 3):                                  # cmentarz
+        for v in (30, 33, 36):
+            if rng.random() < 0.7:
+                s.set(u, 1, v, "deepslate_brick_wall"); s.set(u, 2, v, "chiseled_deepslate" if rng.random() < 0.5 else "deepslate_brick_wall")
+                s.set(u, 1, v + 1, "coarse_dirt")
+    for k in range(6):
+        x, z = s.pos(int(rng.integers(-5, 30)), int(rng.integers(-5, 40)))
+        gy2 = s.y
+        if w.get(x, gy2 + 1, z) == AIR:
+            w.fill(x, gy2 + 1, z, x, gy2 + 6, z, B("dark_oak_log", axis="y"))
+            for b in range(3):
+                bx, bz = rng.choice([-1, 1]), rng.choice([-1, 1])
+                w.set(x + bx, gy2 + 4 + b, z, B("dark_oak_log", axis="x")); w.set(x, gy2 + 5 + b, z + bz, B("dark_oak_log", axis="z"))
+    for u, v in ((2, 28), (22, 28), (2, 4), (22, 4)):
+        s.set(u, 1, v, "deepslate_brick_wall"); s.set(u, 2, v, "soul_lantern", **STAND)
+    POI.setdefault("lochy", {})["krampus"] = list(d.pos(cu, 4)) + [d.y + 1]
+    cam, tgt = s.pos(30, 46), s.pos(12, 14)
+    POI.setdefault("ujecia", []).append(["4x_krampus_zewnatrz", [cam[0], gy + 18, cam[1]], [tgt[0], gy + 3, tgt[1]], "zachod"])
+    cam, tgt = d.pos(cu + 4, 25), d.pos(cu, 2)
+    POI["ujecia"].append(["4y_krampus_krypta", [cam[0], d.y + 6, cam[1]], [tgt[0], d.y + 3, tgt[1]], "noc"])
+
+
+ICE = dict(wall="calcite", floor=("smooth_quartz", "polished_diorite"), pillar="quartz_pillar", light="sea_lantern",
+           chand="sea_lantern", carpet="blue_carpet", dais="smooth_quartz", throne="quartz_stairs",
+           loot="minecraft:chests/end_city_treasure", window="light_blue_stained_glass")
+
+
+def nutcracker(w, x, y, z):
+    for dx in (-1, 1):
+        w.fill(x + dx, y + 1, z, x + dx, y + 3, z, B("black_concrete"))
+    w.fill(x - 1, y + 4, z, x + 1, y + 7, z, B("red_concrete"))
+    w.fill(x - 1, y + 5, z, x + 1, y + 5, z, B("gold_block"))
+    for dx in (-2, 2):
+        w.fill(x + dx, y + 5, z, x + dx, y + 7, z, B("red_concrete"))
+    w.fill(x - 1, y + 8, z, x + 1, y + 9, z, B("smooth_sandstone"))
+    w.set(x, y + 8, z, B("white_concrete"))
+    w.fill(x - 1, y + 10, z, x + 1, y + 12, z, B("black_concrete"))
+    w.set(x, y + 13, z, B("gold_block"))
+
+
+def palace(w, rng):
+    cx, cz, gy, _ = SITES["palac"]
+    face = facing_to(-cx, -cz)
+    s = S(w, cx, gy, cz, R_OF[face], 61, 41)
+    s.fill(-6, 1, -6, 66, 44, 56, "air")
+    s.fill(-6, -6, -6, 66, 0, 56, "snow_block")
+    s.fill(0, -6, 0, 60, 2, 40, "calcite")
+    s.fill(0, 2, 0, 60, 2, 40, "smooth_quartz", clear=True)
+    for k, y in ((41, 1), (42, 0), (43, -1)):
+        s.fill(22, y + 1, k, 38, y + 1, k, "quartz_stairs", **ST("north"))
+    h = S(w, cx, gy + 2, cz, R_OF[face], 61, 41)
+    cu = boss_hall(h, 6, 4, 49, 27, 15, ICE, rng)
+    for u in range(6, 55, 4):
+        for v in (4, 30):
+            h.fill(u, 1, v, u, 15, v, "quartz_pillar", axis="y")
+    for v in range(4, 31, 4):
+        for u in (6, 54):
+            h.fill(u, 1, v, u, 15, v, "quartz_pillar", axis="y")
+    for u in range(6, 55):
+        for v in (4, 30):
+            h.set(u, 16, v, "gold_block" if u % 8 == 2 else "smooth_quartz")
+            h.set(u, 17, v, "smooth_quartz_slab", type="bottom", waterlogged=F) if u % 2 else None
+    for u in range(8, 54, 4):
+        for v in (4, 30):
+            h.fill(u + 1, 5, v, u + 2, 12, v, "light_blue_stained_glass")
+    for (u, v, r) in ((30, 17, 10), (12, 17, 5), (48, 17, 5)):
+        x, z = h.pos(u, v)
+        yb = h.y + 16
+        for dx in range(-r, r + 1):
+            for dy in range(0, r + 1):
+                for dz in range(-r, r + 1):
+                    dd = math.sqrt(dx * dx + dy * dy + dz * dz)
+                    if r - 1 < dd <= r:
+                        rib = (dx == 0 or dz == 0 or abs(dx) == abs(dz))
+                        w.set(x + dx, yb + dy, z + dz, B("gold_block" if rib and r > 6 else "blue_ice" if (dy + dx) % 3 else "packed_ice"))
+        w.fill(x, yb + r + 1, z, x, yb + r + 4, z, B("gold_block"))
+        w.set(x, yb + r + 5, z, B("sea_lantern"))
+    for (u, v) in ((3, 2), (57, 2), (3, 32), (57, 32)):
+        x, z = h.pos(u, v)
+        cyl(w, x, z, 3, h.y - 2, h.y + 22, B("calcite"))
+        for y in range(h.y + 4, h.y + 22, 6):
+            cyl(w, x, z, 3, y, y, B("smooth_quartz"))
+        cone(w, x, z, 4, h.y + 23, B("blue_ice"), B("gold_block"))
+    for u in (18, 42):
+        x, z = s.pos(u, 44)
+        nutcracker(w, x, gy - 1, z)
+    for v in range(46, 70, 6):
+        for u in (22, 38):
+            x, z = s.pos(u, v)
+            g = w.get(x, gy, z)
+            lamppost(w, x, gy, z, 4, "sea_lantern" if False else "lantern")
+    POI.setdefault("lochy", {})["palac"] = list(h.pos(cu, 6)) + [h.y + 1]
+    cam, tgt = s.pos(30, 95), s.pos(30, 20)
+    POI.setdefault("ujecia", []).append(["4x_palac_zewnatrz", [cam[0], gy + 30, cam[1]], [tgt[0], gy + 14, tgt[1]], "zachod"])
+    cam, tgt = h.pos(cu + 6, 28), h.pos(cu, 6)
+    POI["ujecia"].append(["4y_palac_sala", [cam[0], h.y + 9, cam[1]], [tgt[0], h.y + 4, tgt[1]], "noc"])
+
+
+def blob(w, cx, cy, cz, rx, ry, rz, floor_y, inner_floor, shell, rng):
+    for dx in range(-rx - 3, rx + 4):
+        for dy in range(-ry - 3, ry + 4):
+            for dz in range(-rz - 3, rz + 4):
+                d = (dx / rx) ** 2 + (dy / ry) ** 2 + (dz / rz) ** 2
+                x, y, z = cx + dx, cy + dy, cz + dz
+                if d < 1:
+                    if y > floor_y:
+                        w.set(x, y, z, AIR)
+                    elif y == floor_y:
+                        w.set(x, y, z, B(inner_floor[rng.integers(len(inner_floor))]))
+                elif d < 1.35 and w.get(x, y, z) != AIR:
+                    w.set(x, y, z, B(shell[rng.integers(len(shell))]))
+
+
+def yeti_cave(w, h, rng):
+    cz = -320
+    x = 0
+    while x < 220 and ground(h, x, cz) > 100:
+        x += 1
+    ey = ground(h, x, cz)
+    hx = x - 46
+    blob(w, hx, ey + 9, cz, 26, 13, 21, ey, ["packed_ice", "blue_ice", "snow_block", "packed_ice"],
+         ["packed_ice", "blue_ice", "calcite", "stone", "packed_ice", "snow_block"], rng)
+    for dz in range(-2, 3):
+        for xx in range(hx + 20, x + 4):
+            w.set(xx, ey, cz + dz, B("packed_ice"))
+            w.fill(xx, ey + 1, cz + dz, xx, ey + 5, cz + dz, AIR)
+            if abs(dz) == 2 or True:
+                w.set(xx, ey + 6, cz + dz, B("blue_ice" if (xx + dz) % 3 else "packed_ice"))
+        for xx in range(hx + 20, x + 4):
+            for side in (-3, 3):
+                w.fill(xx, ey, cz + side, xx, ey + 5, cz + side, B("packed_ice" if xx % 4 else "blue_ice"))
+            if xx % 6 == 0:
+                w.set(xx, ey + 4, cz + 2, B("soul_lantern", **HANG))
+    for dz in range(-5, 6):                                     # brama
+        for y in range(ey, ey + 10):
+            if abs(dz) >= 3 or y >= ey + 7:
+                w.set(x + 3, y, cz + dz, B("blue_ice" if (y + dz) % 2 else "packed_ice"))
+    w.set(x + 3, ey + 8, cz, B("sea_lantern"))
+    for dz in (-7, 7):
+        snowman(w, x + 6, ey, cz + dz, "east")
+    for k in range(10):                                         # kolumny i sople
+        a = math.radians(k * 36)
+        px, pz = hx + round(17 * math.cos(a)), cz + round(14 * math.sin(a))
+        w.fill(px, ey + 1, pz, px, ey + 24, pz, B("packed_ice"))
+    for _ in range(140):
+        px, pz = hx + int(rng.integers(-24, 25)), cz + int(rng.integers(-19, 20))
+        for y in range(ey + 22, ey + 8, -1):
+            if w.get(px, y + 1, pz) != AIR and w.get(px, y, pz) == AIR:
+                w.fill(px, y - int(rng.integers(0, 4)), pz, px, y, pz, B("packed_ice"))
+                break
+    cyl(w, hx, cz, 6, ey + 1, ey + 1, B("calcite"))
+    cyl(w, hx, cz, 4, ey + 1, ey + 1, B("blue_ice"))
+    w.set(hx, ey + 2, cz, B("lodestone"))
+    for _ in range(20):
+        px, pz = hx + int(rng.integers(-15, 16)), cz + int(rng.integers(-12, 13))
+        w.set(px, ey + 1, pz, B("bone_block", axis=str(rng.choice(["x", "z", "y"]))))
+    chest_w(w, hx - 20, ey + 1, cz, "east", "minecraft:chests/igloo_chest")
+    chest_w(w, hx - 20, ey + 1, cz + 2, "east", "minecraft:chests/simple_dungeon")
+    for k in range(0, 360, 45):
+        px, pz = hx + round(8 * math.cos(math.radians(k))), cz + round(8 * math.sin(math.radians(k)))
+        w.set(px, ey + 1, pz, B("sea_lantern"))
+    POI.setdefault("lochy", {})["yeti"] = [hx, cz, ey + 1]
+    POI.setdefault("ujecia", []).append(["4x_yeti_wejscie", [x + 30, ey + 10, cz + 18], [x, ey + 5, cz], "dzien"])
+    POI["ujecia"].append(["4y_yeti_jaskinia", [hx + 18, ey + 8, cz + 10], [hx, ey + 3, cz], "dzien"])
+
+
+def kraken_dome(w, rng):
+    cx, cz, cy, R = 170, 70, 48, 12
+    for dx in range(-R - 1, R + 2):
+        for dy in range(-R - 1, R + 2):
+            for dz in range(-R - 1, R + 2):
+                d = math.sqrt(dx * dx + dy * dy + dz * dz)
+                x, y, z = cx + dx, cy + dy, cz + dz
+                if d <= R - 1 and dy > -5:
+                    w.set(x, y, z, AIR)
+                elif d <= R - 1 and dy == -5:
+                    w.set(x, y, z, B("prismarine_bricks" if (dx + dz) % 2 else "dark_prismarine"))
+                elif R - 1 < d <= R:
+                    w.set(x, y, z, B("glass") if dy > 1 else B("sea_lantern") if dy == 1 and (dx + dz) % 3 == 0
+                          else B("prismarine_bricks" if (dx * dz) % 2 else "dark_prismarine"))
+    cyl(w, cx, cz, 4, cy - 5, cy - 5, B("water"))
+    cyl(w, cx, cz, 4, cy - 8, cy - 6, B("water"))
+    for k in range(0, 360, 30):
+        w.set(cx + round(5 * math.cos(math.radians(k))), cy - 5, cz + round(5 * math.sin(math.radians(k))), B("sea_lantern"))
+    tx = cx - 22                                                # szyb z powierzchni
+    for y in range(cy - 5, SEA + 5):
+        for dx in range(-2, 3):
+            for dz in range(-2, 3):
+                edge = abs(dx) == 2 or abs(dz) == 2
+                w.set(tx + dx, y, cz + dz, B("glass" if edge and y < SEA else "prismarine_bricks" if edge else "air"))
+        w.set(tx, y, cz - 1, B("ladder", facing="south", waterlogged=F))
+        w.set(tx, y, cz - 2, B("prismarine_bricks"))
+    for xx in range(tx, cx - R + 2):                            # korytarz do kopuly
+        for dz in range(-2, 3):
+            for y in range(cy - 5, cy):
+                edge = abs(dz) == 2 or y in (cy - 5, cy - 1)
+                w.set(xx, y, cz + dz, B("glass" if edge and y == cy - 1 else "prismarine_bricks" if edge else "air"))
+    w.fill(tx - 3, SEA + 1, cz - 3, tx + 3, SEA + 1, cz + 3, B("packed_ice"))
+    for dx, dz in ((-3, -3), (3, -3), (-3, 3), (3, 3)):
+        w.fill(tx + dx, SEA + 2, cz + dz, tx + dx, SEA + 5, cz + dz, B("prismarine_wall"))
+    w.fill(tx - 3, SEA + 6, cz - 3, tx + 3, SEA + 6, cz + 3, B("dark_prismarine_slab", type="bottom", waterlogged=F))
+    w.set(tx, SEA + 5, cz, B("sea_lantern"))
+    w.fill(tx, SEA + 1, cz - 1, tx, SEA + 4, cz - 1, B("ladder", facing="south", waterlogged=F))
+    w.fill(tx - 1, SEA + 2, cz + 3, tx + 1, SEA + 4, cz + 3, AIR)
+    chest_w(w, cx + 8, cy - 4, cz, "west", "minecraft:chests/underwater_ruin_big")
+    chest_w(w, cx - 8, cy - 4, cz + 3, "east", "minecraft:chests/buried_treasure")
+    POI.setdefault("lochy", {})["kraken"] = [cx, cz, cy - 4]
+    POI.setdefault("ujecia", []).append(["4x_kraken_wejscie", [tx + 16, SEA + 10, cz + 18], [tx, SEA + 3, cz], "zachod"])
+    POI["ujecia"].append(["4y_kraken_kopula", [cx - 7, cy + 1, cz - 7], [cx + 2, cy - 3, cz + 2], "dzien"])
 
 
 # ------------------------------------------------------------------ fabryka
@@ -1020,16 +1635,20 @@ def lake_side(w, h, rng):
 
 
 def paths_to_places(w, h, rng):
-    for (x1, z1), (x2, z2) in (((0, 69), (0, 160)), ((0, -84), (0, -235)), ((-69, 0), (-255, 0)),
-                               ((69, 0), (100, 30)), ((0, 222), (0, 236)), ((-30, 196), (-134, 200)),
-                               ((200, -145), (255, -30)), ((50, -40), (178, -150)), ((69, 0), (254, 0))):
-        steps = max(abs(x2 - x1), abs(z2 - z1))
+    routes = [((0, 69), (0, 160)), ((-30, 196), (-134, 200)), ((200, -145), (180, -80)), ((50, -40), (178, -150)),
+              ((0, -84), tuple(POI["pawilony"][0])), ((25, 205), tuple(POI["pawilony"][1])),
+              ((-69, 0), tuple(POI["pawilony"][2])), ((69, 0), tuple(POI["pawilony"][3]))]
+    for name, (x, z, y, r) in SITES.items():
+        dd = math.hypot(x, z)
+        routes.append(((int(x / dd * 80), int(z / dd * 80)), (int(x - np.sign(x) * (r + 6) * 0.7), int(z - np.sign(z) * (r + 6) * 0.7))))
+    for (x1, z1), (x2, z2) in routes:
+        steps = max(abs(x2 - x1), abs(z2 - z1), 1)
         for i in range(steps + 1):
             x, z = round(x1 + (x2 - x1) * i / steps), round(z1 + (z2 - z1) * i / steps)
             for dx in range(-1, 2):
                 for dz in range(-1, 2):
                     yy = ground(h, x + dx, z + dz)
-                    if yy > SEA and w.get(x + dx, yy, z + dz) in (B("snow_block"), B("dirt"), B("stone")):
+                    if yy > SEA and w.get(x + dx, yy, z + dz) in (B("snow_block"), B("dirt"), B("stone")) and w.get(x + dx, yy + 1, z + dz) == AIR:
                         r = rng.random()
                         w.set(x + dx, yy, z + dz, P("dirt_path") if r < 0.6 else P("coarse_dirt") if r < 0.85 else P("gravel"))
             if i % 16 == 8:
@@ -1053,16 +1672,18 @@ def nature(w, h, v, rng):
             continue
         if any(math.hypot(x - a, z - b) < r for a, b, r in KEEP):
             continue
-        if any(math.hypot(x - a, z - b) < 34 for a, b in STATIONS):
+        if any(math.hypot(x - a, z - b) < r + 8 for a, b, _, r in SITES.values()):
             continue
-        if abs(abs(x) - 270) < 8 or abs(abs(z) - 250) < 8 or abs(x) < 5 or abs(z) < 5:
+        if any(math.hypot(x - a, z - b) < 20 for a, b in POI.get("pawilony", [])):
+            continue
+        if abs(x) < 5 or abs(z) < 5:
             continue
         big = rng.random() < 0.12
         spruce(w, x, y, z, int(rng.integers(11, 17) if big else rng.integers(6, 12)), rng, big=big)
     for _ in range(260):                                       # glazy
         x, z = (int(c) for c in rng.integers(-440, 440, 2))
         y = ground(h, x, z)
-        if y <= SEA + 1 or any(math.hypot(x - a, z - b) < r for a, b, r in KEEP):
+        if y <= SEA + 1 or any(math.hypot(x - a, z - b) < r for a, b, r in KEEP) or any(math.hypot(x - a, z - b) < r + 8 for a, b, _, r in SITES.values()):
             continue
         mat = ["cobblestone", "mossy_cobblestone", "tuff", "andesite", "calcite", "stone"]
         rr = rng.integers(1, 3)
@@ -1183,6 +1804,7 @@ def pack(indices, bits):
 def be_id(name):
     n = name.split(":")[1]
     if n.endswith("_bed"): return "minecraft:bed"
+    if n.endswith("_sign"): return "minecraft:sign"
     if n.endswith("banner"): return "minecraft:banner"
     for k in ("campfire", "decorated_pot", "barrel", "bell", "chest", "furnace", "smoker"):
         if n == k or n.endswith("_" + k):
@@ -1225,8 +1847,10 @@ def chunk_nbt(w, h, lake, cx, cz, be_lut):
         sections.append({"Y": Byte(s + Y0 // 16), "block_states": states, "biomes": biomes})
         mask = be_lut[block] != ""
         for yy, zz, xx in zip(*np.nonzero(mask)):
-            bes.append({"id": str(be_lut[block[yy, zz, xx]]), "x": int(cx * 16 + xx),
-                        "y": int(Y0 + s * 16 + yy), "z": int(cz * 16 + zz), "keepPacked": Byte(0)})
+            pos = (int(cx * 16 + xx), int(Y0 + s * 16 + yy), int(cz * 16 + zz))
+            entry = {"id": str(be_lut[block[yy, zz, xx]]), "x": pos[0], "y": pos[1], "z": pos[2], "keepPacked": Byte(0)}
+            entry.update(w.be.get(pos, {}))
+            bes.append(entry)
     return {"DataVersion": 3955, "xPos": cx, "zPos": cz, "yPos": Y0 // 16, "Status": "minecraft:full",
             "LastUpdate": Long(0), "InhabitedTime": Long(0), "isLightOn": Byte(0),
             "sections": sections, "block_entities": bes}
@@ -1294,14 +1918,22 @@ def main(name, out):
     w = World()
     h, lake = terrain(v, rng)
     base(w, h, lake, rng)
-    railway(w, h)
-    for sx, sz in STATIONS:
-        station(w, sx, sz, rng)
+    metro_tunnel(w)
+    for sx, sz, sname, color in METRO:
+        metro_station(w, h, sx, sz, sname, color)
+    metro_rails(w)
     village(w, h, rng)
     market(w, rng)
     arena(w, rng)
     factory(w, rng)
     lake_side(w, h, rng)
+    yeti_cave(w, h, rng)
+    kraken_dome(w, rng)
+    witch_tower(w, rng)
+    krampus_crypt(w, rng)
+    gingerbread(w, rng)
+    snow_fortress(w, rng)
+    palace(w, rng)
     paths_to_places(w, h, rng)
     nature(w, h, v, rng)
     connect(w)

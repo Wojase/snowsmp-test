@@ -26,9 +26,8 @@ SHOTS = [
     ("09_wioska_snieg", (-8, 79, 38), (0, 80, 0), "snieg"),
     ("10_jarmark", (32, 92, 222), (0, 70, 190), "dzien"),
     ("11_jarmark_noc", (14, 73, 176), (-5, 74, 198), "noc"),
-    ("12_arena", (-118, 92, 252), (-170, 72, 200), "dzien"),
+    ("12_arena", (-128, 84, 240), (-170, 76, 200), "dzien"),
     ("13_arena_srodek", (-170, 73, 214), (-170, 78, 176), "dzien"),
-    ("14_stacja", (14, 77, 236), (-4, 73, 246), "dzien"),
     ("16_fabryka", (232, 92, -130), (200, 78, -168), "dzien"),
     ("17_gora", (60, 105, -160), (0, 150, -300), "dzien"),
     ("18_jezioro_lodowisko", (92, 80, 40), (130, 64, 64), "zachod"),
@@ -112,13 +111,7 @@ def main():
         poi = json.load(open("run-server/world/poi.json"))
         hgt = lambda x, z: poi["wysokosc"].get(f"{round(x / 4) * 4},{round(z / 4) * 4}", 70)
         shots = list(SHOTS)
-        for x, z, ax, az, entering in poi.get("portale", [])[:1]:
-            out = -1 if entering else 1          # strona poza tunelem
-            dx, dz = (az, ax) if ax == 0 else (az, ax)
-            along = (1, 0) if ax == 0 else (0, 1)
-            cx, cz = x + along[0] * out * 22 + 6, z + along[1] * out * 22 + 6
-            cy = max(hgt(cx, cz), 72) + 10
-            shots.append(("15_tunel", (cx, cy, cz), (x, 75, z), "dzien"))
+        shots += [tuple(u) for u in poi.get("ujecia", [])]
         for name, cam, target, when in sorted(shots):
             rcon("time set " + {"dzien": "1500", "zachod": "12600", "noc": "18000", "snieg": "3000"}[when])
             rcon("weather " + ("rain" if when == "snieg" else "clear"))
