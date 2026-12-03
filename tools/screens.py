@@ -20,16 +20,15 @@ SHOTS = [
     ("03_ulica_do_mikolaja", (0, 75, -16), (0, 80, -78), "dzien"),
     ("04_domy_z_bliska", (-2, 74, -36), (-16, 75, -45), "dzien"),
     ("05_dom_mikolaja", (14, 80, -52), (0, 84, -78), "dzien"),
-    ("06_karczma", (36, 75, 2), (28, 76, -16), "dzien"),
+    ("06_karczma", (31, 74, 4), (28, 76, -16), "dzien"),
     ("07_wioska_noc", (-55, 100, 70), (0, 72, 0), "noc"),
     ("08_ulica_noc", (2, 74, 70), (0, 76, 20), "noc"),
-    ("09_wioska_snieg", (-24, 80, 30), (0, 78, 0), "snieg"),
+    ("09_wioska_snieg", (-8, 79, 38), (0, 80, 0), "snieg"),
     ("10_jarmark", (32, 92, 222), (0, 70, 190), "dzien"),
     ("11_jarmark_noc", (14, 73, 176), (-5, 74, 198), "noc"),
-    ("12_arena", (-125, 104, 245), (-170, 70, 200), "dzien"),
+    ("12_arena", (-118, 92, 252), (-170, 72, 200), "dzien"),
     ("13_arena_srodek", (-170, 73, 214), (-170, 78, 176), "dzien"),
     ("14_stacja", (14, 77, 236), (-4, 73, 246), "dzien"),
-    ("15_tunel_i_gora", (50, 98, -205), (0, 80, -250), "dzien"),
     ("16_fabryka", (232, 92, -130), (200, 78, -168), "dzien"),
     ("17_gora", (60, 105, -160), (0, 150, -300), "dzien"),
     ("18_jezioro_lodowisko", (92, 80, 40), (130, 64, 64), "zachod"),
@@ -110,7 +109,17 @@ def main():
         subprocess.run("xdotool search --name Minecraft windowfocus --sync key F1", shell=True)
         win = subprocess.run("xdotool search --onlyvisible --name Minecraft | head -1", shell=True,
                              capture_output=True, text=True).stdout.strip()
-        for name, cam, target, when in SHOTS:
+        poi = json.load(open("run-server/world/poi.json"))
+        hgt = lambda x, z: poi["wysokosc"].get(f"{round(x / 4) * 4},{round(z / 4) * 4}", 70)
+        shots = list(SHOTS)
+        for x, z, ax, az, entering in poi.get("portale", [])[:1]:
+            out = -1 if entering else 1          # strona poza tunelem
+            dx, dz = (az, ax) if ax == 0 else (az, ax)
+            along = (1, 0) if ax == 0 else (0, 1)
+            cx, cz = x + along[0] * out * 22 + 6, z + along[1] * out * 22 + 6
+            cy = max(hgt(cx, cz), 72) + 10
+            shots.append(("15_tunel", (cx, cy, cz), (x, 75, z), "dzien"))
+        for name, cam, target, when in sorted(shots):
             rcon("time set " + {"dzien": "1500", "zachod": "12600", "noc": "18000", "snieg": "3000"}[when])
             rcon("weather " + ("rain" if when == "snieg" else "clear"))
             rcon("tp SnowBot " + look(cam, target))

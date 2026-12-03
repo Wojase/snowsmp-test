@@ -1,0 +1,25 @@
+name: silniki
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        silnik: [neoforge, youer, arclight]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14' }
+      - run: gradle build --no-daemon && pip install numpy pillow && python3 tools/mrpack.py
+      - run: python3 tools/engines.py ${{ matrix.silnik }}
+        env: { GH_TOKEN: '${{ github.token }}' }
+      - if: always()
+        run: |
+          mkdir -p wyniki && cd wyniki && git init -q -b w && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "silnik ${{ matrix.silnik }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" w:silnik-${{ matrix.silnik }}

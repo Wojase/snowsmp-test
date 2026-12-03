@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        wariant: [alpy, fiordy, dolina]
+        wariant: [alpy]
     timeout-minutes: 60
     permissions:
       contents: write

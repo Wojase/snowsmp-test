@@ -14,6 +14,7 @@ VARIANTS = {
 
 # ------------------------------------------------------------------ bloki
 PALETTE, IDS, CLEAR = [], {}, set()
+POI = {}
 
 
 def B(name, **props):
@@ -154,6 +155,7 @@ def terrain(v, rng):
     def flatten(cx, cz, r, level, blend=35):
         t = smooth((r + blend - np.hypot(x - cx, z - cz)) / blend)
         h[:] = h * (1 - t) + level * t
+    h = np.where(h > 140, 140 + 40 * np.tanh((h - 140) / 40), h)
     for cx, cz, r, level in FLATS:
         if level:
             flatten(cx, cz, r, level)
@@ -529,8 +531,9 @@ def house(w, cx, y, cz, r, W, D, pal, rng, storeys=1, snowy=False, tower=False, 
 
 
 def tavern_sign(s, u, y, v):
-    s.set(u, y, v, "spruce_fence")
-    s.set(u, y - 1, v, "chain", axis="y")
+    s.set(u, y, v - 1, "stripped_spruce_log", axis="z")
+    s.set(u, y, v, "spruce_fence"); s.set(u, y, v + 1, "spruce_fence")
+    s.set(u, y - 1, v + 1, "chain", axis="y")
 
 
 # ------------------------------------------------------------------ wioska
@@ -695,7 +698,7 @@ def village(w, h, rng):
                           yard=4 if gap >= 7 and not special else 0, path=gap)
                 if special == "karczma":
                     tavern_sign(s, W // 2 + 3, 4, D)
-                    s.set(W // 2 + 3, 2, D, "barrel", facing="up", open=F)
+                    s.set(W // 2 + 3, 2, D + 1, "barrel", facing="south", open=F)
                     for u in (1, 3, W - 2, W - 4):
                         s.set(u, 1, D + 2, "spruce_fence"); s.set(u, 2, D + 2, "lantern", **STAND)
                 if special == "warsztat":
@@ -804,12 +807,20 @@ def arena(w, rng):
                 w.fill(x, y - 3, z, x, y + 2 + t, z, seat_mat)
                 w.set(x, y + 3 + t, z, B("tuff_brick_stairs", **ST(facing_to(dx, dz))))
                 w.fill(x, y + 4 + t, z, x, y + 22, z, AIR)
-            elif d <= 32.5:                                   # mur zewnetrzny
-                w.fill(x, y - 3, z, x, y + 13, z, B("stone_bricks" if d < 31.5 else "tuff_bricks"))
-                if int(ang * 2) % 24 in (0, 1):
-                    w.fill(x, y + 14, z, x, y + 14, z, B("chiseled_tuff"))
-                if d >= 31.5 and int(ang) % 12 in (4, 5, 6, 7) and not gate:
-                    w.fill(x, y + 6, z, x, y + 9, z, B("copper_grate"))
+            elif d <= 32.5:                                   # mur zewnetrzny z arkadami
+                outer = d > 31.5
+                w.fill(x, y - 3, z, x, y + 13, z, B("tuff_bricks" if outer else "stone_bricks"))
+                seg = int(ang) % 12
+                if outer and not gate:
+                    if 3 <= seg <= 8:
+                        w.fill(x, y + 1, z, x, y + 4, z, AIR)          # luk parteru
+                        w.set(x, y + 5, z, B("chiseled_tuff_bricks" if seg in (5, 6) else "tuff_brick_slab", type="top", waterlogged=F)
+                              if seg not in (5, 6) else B("chiseled_tuff_bricks"))
+                        w.fill(x, y + 8, z, x, y + 10, z, B("waxed_copper_grate") if 4 <= seg <= 7 else B("tuff_bricks"))
+                    w.set(x, y + 6, z, B("polished_tuff"))
+                    w.set(x, y + 12, z, B("polished_tuff"))
+                if outer and int(ang * 2) % 6 < 3:
+                    w.set(x, y + 14, z, B("tuff_bricks"))              # blanki
                 w.fill(x, y + 15, z, x, y + 22, z, AIR)
             elif d <= 33.5 and int(ang) % 12 in (0, 1):       # przypory
                 w.fill(x, y - 3, z, x, y + 12, z, B("polished_tuff"))
@@ -870,6 +881,7 @@ def railway(w, h):
         # portale tuneli
         prev = ground(h, *cells[i - 1][:2]) > y + 5 if i else tunnel
         if tunnel != prev:
+            POI.setdefault("portale", []).append([x, z, ax, az, int(tunnel)])
             for k in range(-3, 4):
                 px, pz = x + ax * k, z + az * k
                 w.fill(px, y - 1, pz, px, y + 8, pz, B("tuff_bricks"))
@@ -1297,6 +1309,8 @@ def main(name, out):
     save(w, h, lake, out)
     datapack(out)
     preview(w, out + "/podglad.png")
+    POI["wysokosc"] = {f"{x},{z}": ground(h, x, z) for x in range(-500, 500, 4) for z in range(-500, 500, 4)}
+    json.dump(POI, open(out + "/poi.json", "w"))
     print("gotowe:", name, "blokow w palecie:", len(PALETTE))
 
 
