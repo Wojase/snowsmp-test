@@ -6,3 +6,4 @@ run-server/
 screens-local/
 local.log
 local.err
+__pycache__/
