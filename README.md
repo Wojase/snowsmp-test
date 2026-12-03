@@ -22,3 +22,16 @@ Zatrzymaj serwer (`stop`), potem `tar czf backup-$(date +%F).tar.gz -C /opt/snow
 
 ## Gracze
 Zaimportuj SnowSMP.mrpack (Dawn, Modrinth App, Prism). Potrzebny kupiony Minecraft Java.
+
+## Swiat (wyspa)
+`python3 tools/genworld.py alpy|fiordy|dolina world`
+
+```
+1. Zatrzymaj serwer. Jesli jest stary folder "world", zmien mu nazwe.
+2. Utworz pusty folder "world" w katalogu serwera i rozpakuj do niego zip (maja byc world/region i world/datapacks).
+3. Do server.properties dopisz (usun wczesniejsze linie o tych samych nazwach):
+level-type=minecraft\:flat
+generator-settings={"biome"\:"minecraft\:frozen_ocean","layers"\:[{"block"\:"minecraft\:bedrock","height"\:1},{"block"\:"minecraft\:stone","height"\:104},{"block"\:"minecraft\:water","height"\:22}]}
+generate-structures=false
+4. Uruchom serwer. Sprawdz border komenda: worldborder get (ma byc 1000).
+```
