@@ -1,0 +1,442 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts
+Loaded 131 artifacts from /home/runner/work/snowsmp-test/snowsmp-test/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+[1m*** Started working on [4mdownloadJson[0m[0m
+ [1m[92m✓[0m Completed [4mdownloadJson[0m in 0.01s
+[1m*** Started working on [4mdownloadClientMappings[0m[0m
+[1m*** Started working on [4mdownloadServer[0m[0m
+[1m*** Started working on [4mdownloadClient[0m[0m
+ [1m[92m✓[0m Completed [4mdownloadClient[0m in 0.03s
+ [1m[92m✓[0m Completed [4mdownloadServer[0m in 0.03s
+ [1m[92m✓[0m Completed [4mdownloadClientMappings[0m in 0.03s
+[1m*** Started working on [4mmergeMappings[0m[0m
+ [1m[92m♻[0m Used cache of [4mmergeMappings[0m in 0.00s
+[1m*** Started working on [4mstripClient[0m[0m
+ [1m[92m♻[0m Used cache of [4mstripClient[0m in 0.00s
+[1m*** Started working on [4mextractServer[0m[0m
+ [1m[92m♻[0m Used cache of [4mextractServer[0m in 0.00s
+[1m*** Started working on [4mstripServer[0m[0m
+ [1m[92m♻[0m Used cache of [4mstripServer[0m in 0.00s
+[1m*** Started working on [4mmerge[0m[0m
+ [1m[92m♻[0m Used cache of [4mmerge[0m in 0.00s
+[1m*** Started working on [4mrename[0m[0m
+ [1m[92m♻[0m Used cache of [4mrename[0m in 0.00s
+[1m*** Started working on [4mbinaryPatch[0m[0m
+ [1m[92m♻[0m Used cache of [4mbinaryPatch[0m in 0.00s
+[1m*** Started working on [4mcopyUnpatchedClasses[0m[0m
+ [1m[92m♻[0m Used cache of [4mcopyUnpatchedClasses[0m in 0.00s
+[1m*** Started working on [4mapplyDevTransforms[0m[0m
+ [1m[92m♻[0m Used cache of [4mapplyDevTransforms[0m in 0.00s
+[1m*** Started working on [4mbinaryWithNeoForge[0m[0m
+ [1m[92m✓[0m Completed [4mbinaryWithNeoForge[0m in 2.44s
+Total runtime: 3.14s
+
+
+> Task :compileJava
+> Task :processResources
+> Task :classes
+
+> Task :downloadAssets
+Loaded 131 artifacts from /home/runner/work/snowsmp-test/snowsmp-test/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 17
+Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/6f45ea829e0722691d5758ae0e330d6ad10f4734/17.json
+
+> Task :writeServerLegacyClasspath
+> Task :prepareServerRun
+
+> Task :runServer
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[12:21:34] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430, --nogui]
+[12:21:34] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[12:21:34] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1018-aws
+[12:21:34] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[12:21:34] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[12:21:34] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 10 dependencies adding them to mods collection
+[12:21:34] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Balm 21.0.67 (balm)
+		CodecUI 1.21.1-1.4.13 (codecui)
+		Create 6.0.10 (create)
+		Farmer's Delight 1.3.4 (farmersdelight)
+		Ferrite Core 7.0.3 (ferritecore)
+		Flywheel 1.0.6 (flywheel)
+		KumaAPI 21.0.8 (kuma_api)
+		Lithium 0.15.4+mc1.21.1 (lithium)
+		Minecraft 1.21.1 (minecraft)
+		Moonlight Lib 1.21.1-3.9.2 (moonlight)
+		NeoForge 21.1.268 (neoforge)
+		Ponder 1.0.82+mc1.21.1 (ponder)
+		Sable Companion 1.6.0 (sablecompanion)
+		Simple Voice Chat 1.21.1-2.6.22 (voicechat)
+		SnowSMP 0.1.0 (snowsmp)
+		Snowy Spirit 1.21.1-3.2.2 (snowyspirit)
+		Sophisticated Backpacks 3.26.23 (sophisticatedbackpacks)
+		Sophisticated Core 1.5.44 (sophisticatedcore)
+		Supplementaries 1.21.1-4.1.4 (supplementaries)
+		Waystones 21.1.47 (waystones)
+[12:21:35] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[12:21:35] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, ., --nogui]
+[12:21:35] [main/WARN] [mixin/]: Reference map 'kuma_api.refmap.json' for kuma_api.mixins.json could not be read. If this is a development environment you can ignore this message
+[12:21:35] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.predicates.mixin.json could not be read. If this is a development environment you can ignore this message
+[12:21:35] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.fastmap.mixin.json could not be read. If this is a development environment you can ignore this message
+[12:21:35] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.mrl.mixin.json could not be read. If this is a development environment you can ignore this message
+[12:21:35] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.dedupmultipart.mixin.json could not be read. If this is a development environment you can ignore this message
+[12:21:35] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.blockstatecache.mixin.json could not be read. If this is a development environment you can ignore this message
+[12:21:35] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.dedupbakedquad.mixin.json could not be read. If this is a development environment you can ignore this message
+[12:21:35] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.threaddetec.mixin.json could not be read. If this is a development environment you can ignore this message
+[12:21:35] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.modelsides.mixin.json could not be read. If this is a development environment you can ignore this message
+[12:21:35] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.datacomponents.mixin.json could not be read. If this is a development environment you can ignore this message
+[12:21:35] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.accessors.mixin.json could not be read. If this is a development environment you can ignore this message
+[12:21:35] [main/WARN] [mixin/]: Reference map 'balm.refmap.json' for balm.mixins.json could not be read. If this is a development environment you can ignore this message
+[Lithium] Mod 'supplementaries' attempted to override option 'mixin' with an invalid value, ignoring[Lithium] Mod 'supplementaries' attempted to override option 'mixins' with an invalid value, ignoring[Lithium] Mod 'supplementaries' attempted to override option 'block' with an invalid value, ignoring[12:21:35] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching.suffocation' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.suffocation=false'.
+[12:21:35] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching.block_support' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.block_support=false'.
+[12:21:35] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching.block_touching' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.block_touching=false'.
+[12:21:35] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching=false'.
+[12:21:35] [main/INFO] [Lithium/]: Loaded configuration file for Lithium: 148 options available, 0 override(s) found
+[12:21:35] [main/WARN] [mixin/]: Reference map 'ponder.refmap.json' for ponder-common.mixins.json could not be read. If this is a development environment you can ignore this message
+[12:21:35] [main/WARN] [mixin/]: Reference map 'waystones.refmap.json' for waystones.mixins.json could not be read. If this is a development environment you can ignore this message
+[12:21:36] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$ScheduledForRemoval)
+[12:21:36] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[12:21:41] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[12:21:41] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[12:21:41] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[12:21:41] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[12:21:41] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[12:21:41] [modloading-worker-0/INFO] [CodecUI/]: Codec construction mixins inactive (Codec, MapCodec, RecordCodecBuilder) - expected on NeoForge; using reflective schema inference (numeric ranges recovered, optional-field defaults not).
+[12:21:41] [modloading-worker-0/INFO] [Moonlight/]: Detected config change in moonlight-common.toml, from neoforge config event
+[12:21:41] [modloading-worker-0/INFO] [Moonlight/]: Sending changed configs to client
+[12:21:41] [modloading-worker-0/INFO] [Moonlight/]: Detected config change in snowyspirit-common.toml, from neoforge config event
+[12:21:41] [modloading-worker-0/INFO] [Moonlight/]: Sending changed configs to client
+[12:21:41] [modloading-worker-0/INFO] [Moonlight/]: Detected config change in moonlight-test.toml, from neoforge config event
+[12:21:41] [modloading-worker-0/INFO] [co.si.cr.Create/]: Create 6.0.10 initializing! Commit hash: ac0c444d9828da3453ae8cc65338e8de063286fb
+[12:21:42] [modloading-worker-0/INFO] [Moonlight/]: Detected config change in supplementaries-common.toml, from neoforge config event
+[12:21:42] [modloading-worker-0/INFO] [Moonlight/]: Sending changed configs to client
+[12:21:42] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[12:21:42] [modloading-worker-0/INFO] [ne.bl.mo.ba.ne.co.NeoForgeBalmConfig/]: Registering config for waystones:common (COMMON) with 37 properties.
+[12:21:42] [modloading-worker-0/WARN] [Supplementaries/]: Dye color white produced diffuse color -1 (white), this should never happen
+[12:21:42] [modloading-worker-0/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/particle/TextureSheetParticle for invalid dist DEDICATED_SERVER
+[12:21:44] [modloading-sync-worker/INFO] [Moonlight/]: Initialized block sets in 9ms
+[12:21:45] [modloading-sync-worker/INFO] [Moonlight/]: Detected config change in moonlight-common.toml, from neoforge config event
+[12:21:45] [modloading-sync-worker/INFO] [Moonlight/]: Sending changed configs to client
+[12:21:45] [modloading-sync-worker/INFO] [Moonlight/]: Detected config change in snowyspirit-common.toml, from neoforge config event
+[12:21:45] [modloading-sync-worker/INFO] [Moonlight/]: Sending changed configs to client
+[12:21:45] [modloading-sync-worker/INFO] [Moonlight/]: Detected config change in moonlight-test.toml, from neoforge config event
+[12:21:45] [modloading-sync-worker/INFO] [Moonlight/]: Detected config change in supplementaries-common.toml, from neoforge config event
+[12:21:45] [modloading-sync-worker/INFO] [Moonlight/]: Sending changed configs to client
+[12:21:45] [modloading-worker-0/WARN] [voicechat/]: [voicechat/Voicechat] Running in debug mode - Don't leave this enabled in production!
+[12:21:45] [modloading-worker-0/INFO] [voicechat/]: [voicechat/Voicechat] Compatibility version 20
+[12:21:45] [modloading-worker-0/INFO] [voicechat/]: [voicechat/PluginManager] Loading plugins
+[12:21:45] [modloading-worker-0/INFO] [voicechat/]: [voicechat/PluginManager] Loaded 0 plugin(s)
+[12:21:45] [modloading-worker-0/INFO] [voicechat/]: [voicechat/PluginManager] Initializing plugins
+[12:21:45] [modloading-worker-0/INFO] [voicechat/]: [voicechat/PluginManager] Initialized 0 plugin(s)
+[12:21:45] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [voicechat] Starting version check at https://update.maxhenkel.de/neoforge/voicechat
+[12:21:45] [modloading-sync-worker/INFO] [Moonlight/]: Initialized color sets in 20ms
+[12:21:45] [modloading-sync-worker/INFO] [Supplementaries/]: Finished mod setup in: [2, 0, 0, 0, 0, 0] ms
+[12:21:45] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[12:21:45] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/snowsmp-test/snowsmp-test/build/moddev/artifacts/neoforge-21.1.268.jar%23137!/assets/.mcassetsroot' uses unexpected schema
+[12:21:45] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/snowsmp-test/snowsmp-test/build/moddev/artifacts/neoforge-21.1.268.jar%23137!/data/.mcassetsroot' uses unexpected schema
+[12:21:45] [main/INFO] [co.si.cr.Create/]: Created 157 recipes which will be injected into the game
+[12:21:45] [main/INFO] [co.si.cr.Create/]: Created 0 tags which will be injected into the game
+[12:21:45] [main/INFO] [minecraft/MinecraftServer]: Found new data pack file/snowsmp, loading it automatically
+[12:21:45] [main/INFO] [minecraft/MinecraftServer]: Found new data pack snowyspirit:generated_pack, loading it automatically
+[12:21:45] [main/INFO] [minecraft/MinecraftServer]: Found new data pack supplementaries:generated_pack, loading it automatically
+[12:21:45] [main/INFO] [minecraft/MinecraftServer]: Found new data pack create:dynamic_data, loading it automatically
+[12:21:45] [main/INFO] [Moonlight/]: Resource cache state for SERVER_DATA: needs regeneration
+[12:21:45] [main/INFO] [Moonlight/]: Cleared cache pack resources at /home/runner/work/snowsmp-test/snowsmp-test/run-server/dynamic-data-pack-cache/supplementaries-generated_pack in 560.4 μs
+[12:21:45] [main/INFO] [Moonlight/]: Starting runtime resource generation for pack type SERVER_DATA with generators [snowyspirit:generated_pack, supplementaries:generated_pack]
+[12:21:45] [main/INFO] [Moonlight/]: Regenerating Dynamic SERVER_DATA Resources Provider [snowyspirit:generated_pack], requested by strategy REGEN_ON_EVERY_RELOAD
+[12:21:45] [main/INFO] [Moonlight/]: Generated runtime SERVER_DATA for pack snowyspirit:generated_pack in 23.24 ms
+[12:21:45] [main/INFO] [Moonlight/]: Regenerating Dynamic SERVER_DATA Resources Provider [supplementaries:generated_pack], requested by strategy CACHED_FOLDER
+[12:21:45] [pool-5-thread-2/INFO] [Supplementaries/]: Generated 10 sign post recipes
+[12:21:45] [main/INFO] [Moonlight/]: Generated runtime SERVER_DATA for pack supplementaries:generated_pack in 11.55 ms
+[12:21:45] [main/INFO] [Moonlight/]: Populated search tree for pack at /home/runner/work/snowsmp-test/snowsmp-test/run-server/dynamic-data-pack-cache/supplementaries-generated_pack in 932.5 μs
+[12:21:45] [main/INFO] [Moonlight/]: Finished runtime resources generation for 2 packs in a total of 40.69 ms 
+[12:21:45] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[12:21:45] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [voicechat] Found status: OUTDATED Current: 1.21.1-2.6.22 Target: 1.21.1-2.6.27
+[12:21:45] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [create] Starting version check at https://api.modrinth.com/updates/create/forge_updates.json?neoforge=only
+[12:21:46] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [create] Found status: OUTDATED Current: 6.0.10 Target: 6.0.10+mc1.21.1
+[12:21:46] [main/INFO] [minecraft/RecipeManager]: Loaded 3621 recipes
+[12:21:46] [main/INFO] [minecraft/AdvancementTree]: Loaded 3202 advancements
+[12:21:46] [main/INFO] [Moonlight/]: Applied 17 data villager trades
+[12:21:46] [main/INFO] [Moonlight/]: Failed to load custom color set definition {"id":"quark:rune","colors":{"default":"quark:blank_rune"},"replace":false}. Ignoring
+[12:21:46] [main/INFO] [Moonlight/]: Failed to load custom color set definition {"id":"quark:shard","colors":{"default":"quark:clear_shard"},"replace":false}. Ignoring
+[12:21:46] [main/INFO] [Supplementaries/]: Loaded 36 flute songs
+[12:21:47] [main/INFO] [Supplementaries/]: Registering custom dispenser behaviors
+[12:21:47] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[12:21:47] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[12:21:47] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[12:21:47] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[12:21:47] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25565
+[12:21:47] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[12:21:47] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[12:21:47] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[12:21:47] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[12:21:47] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[12:21:47] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[12:21:48] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[12:21:48] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[12:21:48] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 332 ms
+[12:21:48] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.822s)! For help, type "help"
+[12:21:48] [Server thread/INFO] [minecraft/DedicatedServer]: Starting remote control listener
+[12:21:48] [Server thread/INFO] [minecraft/GenericThread]: Thread RCON Listener started
+[12:21:48] [Server thread/INFO] [minecraft/RconThread]: RCON running on 127.0.0.1:25575
+[12:21:48] [Server thread/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: []
+[12:21:48] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[12:21:48] [Server thread/WARN] [voicechat/]: [voicechat/ServerVoiceEvents] Running in offline mode - Voice chat encryption is not secure!
+[12:21:48] [Server thread/DEBUG] [voicechat/]: [voicechat/PluginManager] Using default voicechat socket implementation
+[12:21:48] [VoiceChatServerThread/INFO] [voicechat/]: [voicechat/Server] Voice chat server started at port 24454
+[12:21:52] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:21:52] [RCON Client /127.0.0.1 #2/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:21:52] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:21:52] [RCON Client /127.0.0.1 #3/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:21:57] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:21:57] [RCON Client /127.0.0.1 #4/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:22:02] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:22:02] [RCON Client /127.0.0.1 #5/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:22:07] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:22:07] [RCON Client /127.0.0.1 #6/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:22:12] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:22:12] [RCON Client /127.0.0.1 #7/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:22:17] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:22:17] [RCON Client /127.0.0.1 #8/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:22:22] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:22:22] [RCON Client /127.0.0.1 #9/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+Lithium Cached BlockState Flags are disabled!
+[12:22:24] [Server thread/INFO] [minecraft/PlayerList]: SnowBot[/127.0.0.1:50500] logged in with entity id 2 at (2.5, 71.0, 12.5)
+[12:22:24] [Server thread/INFO] [minecraft/MinecraftServer]: SnowBot joined the game
+[12:22:24] [Server thread/DEBUG] [voicechat/]: [voicechat/PlayerStateManager] Setting default state of SnowBot: {disabled=false, disconnected=true, uuid=1dbbde27-a8da-3b6a-ab18-9c8c0d25dc03, name=SnowBot, group=null}
+[12:22:25] [Server thread/INFO] [voicechat/]: [voicechat/ServerVoiceEvents] Received secret request of SnowBot (20)
+[12:22:25] [Server thread/DEBUG] [voicechat/]: [voicechat/PlayerStateManager] Sending initial states to SnowBot
+[12:22:25] [Server thread/DEBUG] [voicechat/]: [voicechat/ServerGroupManager] Synchronizing 0 groups with SnowBot
+[12:22:25] [Server thread/DEBUG] [voicechat/]: [voicechat/ServerCategoryManager] Synchronizing 0 volume categories with SnowBot
+[12:22:25] [Server thread/INFO] [voicechat/]: [voicechat/ServerVoiceEvents] Sent secret to SnowBot
+[12:22:26] [Server thread/DEBUG] [voicechat/]: [voicechat/PlayerStateManager] Got state of SnowBot: {disabled=true, disconnected=true, uuid=1dbbde27-a8da-3b6a-ab18-9c8c0d25dc03, name=SnowBot, group=null}
+[12:22:26] [VoiceChatPacketProcessingThread/INFO] [voicechat/]: [voicechat/ProcessThread] Successfully authenticated player 1dbbde27-a8da-3b6a-ab18-9c8c0d25dc03
+[12:22:27] [VoiceChatPacketProcessingThread/INFO] [voicechat/]: [voicechat/ProcessThread] Successfully validated connection of player 1dbbde27-a8da-3b6a-ab18-9c8c0d25dc03
+[12:22:27] [VoiceChatPacketProcessingThread/DEBUG] [voicechat/]: [voicechat/PlayerStateManager] Set state of SnowBot to connected: {disabled=true, disconnected=false, uuid=1dbbde27-a8da-3b6a-ab18-9c8c0d25dc03, name=SnowBot, group=null}
+[12:22:27] [VoiceChatPacketProcessingThread/INFO] [voicechat/]: [voicechat/ProcessThread] Player SnowBot (1dbbde27-a8da-3b6a-ab18-9c8c0d25dc03) successfully connected to voice chat
+[12:22:27] [Server thread/DEBUG] [voicechat/]: [voicechat/PlayerStateManager] Got state of SnowBot: {disabled=true, disconnected=false, uuid=1dbbde27-a8da-3b6a-ab18-9c8c0d25dc03, name=SnowBot, group=null}
+[12:22:27] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:22:27] [RCON Client /127.0.0.1 #10/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:23:27] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to clear]
+[12:23:27] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:23:27] [RCON Client /127.0.0.1 #11/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doDaylightCycle is now set to: false]
+[12:23:27] [RCON Client /127.0.0.1 #12/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:23:27] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Gamerule doWeatherCycle is now set to: false]
+[12:23:27] [RCON Client /127.0.0.1 #13/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:23:27] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set SnowBot's game mode to Spectator Mode]
+[12:23:27] [RCON Client /127.0.0.1 #14/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:23:27] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 1500]
+[12:23:27] [RCON Client /127.0.0.1 #15/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:23:28] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:23:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to clear]
+[12:23:28] [RCON Client /127.0.0.1 #16/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:23:28] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:23:28] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported SnowBot to 62.500000, 112.000000, 82.500000]
+[12:23:28] [RCON Client /127.0.0.1 #17/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:23:56] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:23:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 1500]
+[12:23:56] [RCON Client /127.0.0.1 #18/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:23:56] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:23:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to clear]
+[12:23:56] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:23:56] [RCON Client /127.0.0.1 #19/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:23:56] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported SnowBot to 15.500000, 73.000000, 17.500000]
+[12:23:56] [RCON Client /127.0.0.1 #20/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:23:56] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: SnowBot moved too quickly! -47.0,-39.0,-65.0
+[12:24:25] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:24:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 1500]
+[12:24:25] [RCON Client /127.0.0.1 #21/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:24:25] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:24:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to clear]
+[12:24:25] [RCON Client /127.0.0.1 #22/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:24:25] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:24:25] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported SnowBot to 0.500000, 75.000000, -15.500000]
+[12:24:25] [RCON Client /127.0.0.1 #23/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:24:54] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:24:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 1500]
+[12:24:54] [RCON Client /127.0.0.1 #24/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:24:54] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:24:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to clear]
+[12:24:54] [RCON Client /127.0.0.1 #25/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:24:54] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:24:54] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported SnowBot to -1.500000, 74.000000, -35.500000]
+[12:24:54] [RCON Client /127.0.0.1 #26/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:25:22] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:25:22] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 1500]
+[12:25:22] [RCON Client /127.0.0.1 #27/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:25:22] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:25:22] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to clear]
+[12:25:22] [RCON Client /127.0.0.1 #28/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:25:22] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:25:23] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported SnowBot to 14.500000, 80.000000, -51.500000]
+[12:25:23] [RCON Client /127.0.0.1 #29/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:25:51] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:25:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 1500]
+[12:25:51] [RCON Client /127.0.0.1 #30/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:25:51] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:25:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to clear]
+[12:25:51] [RCON Client /127.0.0.1 #31/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:25:51] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:25:51] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported SnowBot to 36.500000, 75.000000, 2.500000]
+[12:25:51] [RCON Client /127.0.0.1 #32/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:26:20] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:26:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 18000]
+[12:26:20] [RCON Client /127.0.0.1 #33/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:26:20] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:26:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to clear]
+[12:26:20] [RCON Client /127.0.0.1 #34/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:26:20] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:26:20] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported SnowBot to -54.500000, 100.000000, 70.500000]
+[12:26:20] [RCON Client /127.0.0.1 #35/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:26:49] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:26:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 18000]
+[12:26:49] [RCON Client /127.0.0.1 #36/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:26:49] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:26:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to clear]
+[12:26:49] [RCON Client /127.0.0.1 #37/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:26:49] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:26:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported SnowBot to 2.500000, 74.000000, 70.500000]
+[12:26:49] [RCON Client /127.0.0.1 #38/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:26:49] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: SnowBot moved too quickly! 57.0,-26.0,0.0
+[12:27:18] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:27:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 3000]
+[12:27:18] [RCON Client /127.0.0.1 #39/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:27:18] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:27:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to rain]
+[12:27:18] [RCON Client /127.0.0.1 #40/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:27:18] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:27:18] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported SnowBot to -23.500000, 80.000000, 30.500000]
+[12:27:18] [RCON Client /127.0.0.1 #41/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:27:47] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:27:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 1500]
+[12:27:47] [RCON Client /127.0.0.1 #42/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:27:47] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:27:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to clear]
+[12:27:47] [RCON Client /127.0.0.1 #43/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:27:47] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:27:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported SnowBot to 32.500000, 92.000000, 222.500000]
+[12:27:47] [RCON Client /127.0.0.1 #44/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:28:16] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:28:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 18000]
+[12:28:16] [RCON Client /127.0.0.1 #45/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:28:16] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:28:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to clear]
+[12:28:16] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:28:16] [RCON Client /127.0.0.1 #46/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:28:16] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported SnowBot to 14.500000, 73.000000, 176.500000]
+[12:28:16] [RCON Client /127.0.0.1 #47/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:28:45] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:28:45] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 1500]
+[12:28:45] [RCON Client /127.0.0.1 #48/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:28:45] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:28:45] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to clear]
+[12:28:45] [RCON Client /127.0.0.1 #49/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:28:45] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:28:45] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported SnowBot to -124.500000, 104.000000, 245.500000]
+[12:28:45] [RCON Client /127.0.0.1 #50/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:29:13] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:29:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 1500]
+[12:29:13] [RCON Client /127.0.0.1 #51/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:29:13] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:29:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to clear]
+[12:29:13] [RCON Client /127.0.0.1 #52/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:29:13] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:29:13] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported SnowBot to -169.500000, 73.000000, 214.500000]
+[12:29:13] [RCON Client /127.0.0.1 #53/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:29:42] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:29:42] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 1500]
+[12:29:42] [RCON Client /127.0.0.1 #54/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:29:42] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:29:42] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to clear]
+[12:29:42] [RCON Client /127.0.0.1 #55/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:29:42] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:29:42] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported SnowBot to 14.500000, 77.000000, 236.500000]
+[12:29:42] [RCON Client /127.0.0.1 #56/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:30:11] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:30:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 1500]
+[12:30:11] [RCON Client /127.0.0.1 #57/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:30:11] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:30:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to clear]
+[12:30:11] [RCON Client /127.0.0.1 #58/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:30:11] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:30:11] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported SnowBot to 50.500000, 98.000000, -204.500000]
+[12:30:11] [RCON Client /127.0.0.1 #59/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:30:40] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:30:40] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 1500]
+[12:30:40] [RCON Client /127.0.0.1 #60/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:30:40] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:30:40] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to clear]
+[12:30:40] [RCON Client /127.0.0.1 #61/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:30:40] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:30:40] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported SnowBot to 232.500000, 92.000000, -129.500000]
+[12:30:40] [RCON Client /127.0.0.1 #62/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:31:09] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:31:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 1500]
+[12:31:09] [RCON Client /127.0.0.1 #63/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:31:09] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:31:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to clear]
+[12:31:09] [RCON Client /127.0.0.1 #64/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:31:09] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:31:09] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported SnowBot to 60.500000, 105.000000, -159.500000]
+[12:31:09] [RCON Client /127.0.0.1 #65/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:31:37] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:31:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 12600]
+[12:31:37] [RCON Client /127.0.0.1 #66/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:31:37] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:31:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to clear]
+[12:31:37] [RCON Client /127.0.0.1 #67/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:31:37] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:31:37] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported SnowBot to 92.500000, 80.000000, 40.500000]
+[12:31:37] [RCON Client /127.0.0.1 #68/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:32:07] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:32:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 12600]
+[12:32:07] [RCON Client /127.0.0.1 #69/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:32:07] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:32:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to clear]
+[12:32:07] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:32:07] [RCON Client /127.0.0.1 #70/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:32:07] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported SnowBot to 190.500000, 160.000000, 190.500000]
+[12:32:07] [RCON Client /127.0.0.1 #71/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:32:36] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:32:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the time to 18000]
+[12:32:36] [RCON Client /127.0.0.1 #72/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:32:36] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:32:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Set the weather to clear]
+[12:32:36] [RCON Client /127.0.0.1 #73/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:32:36] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:32:36] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Teleported SnowBot to -179.500000, 150.000000, -149.500000]
+[12:32:36] [RCON Client /127.0.0.1 #74/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:33:05] [RCON Listener #1/INFO] [minecraft/GenericThread]: Thread RCON Client /127.0.0.1 started
+[12:33:05] [Server thread/INFO] [minecraft/MinecraftServer]: [Rcon: Stopping the server]
+[12:33:05] [RCON Client /127.0.0.1 #75/INFO] [minecraft/RconClient]: Thread RCON Client /127.0.0.1 shutting down
+[12:33:05] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[12:33:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[12:33:05] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: SnowBot lost connection: Server closed
+[12:33:05] [Server thread/INFO] [minecraft/MinecraftServer]: SnowBot left the game
+[12:33:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[12:33:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[12:33:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[12:33:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[12:33:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[12:33:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12:33:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12:33:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[12:33:05] [Server thread/INFO] [minecraft/GenericThread]: Thread RCON Listener stopped
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796300475886.json
+
+BUILD SUCCESSFUL in 11m 53s
+7 actionable tasks: 7 executed
