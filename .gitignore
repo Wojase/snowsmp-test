@@ -1,0 +1,6 @@
+.gradle/
+SnowSMP.mrpack
+build/
+run-client/
+run-server/
+screens-local/
