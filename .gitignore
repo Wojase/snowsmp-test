@@ -7,3 +7,4 @@ screens-local/
 local.log
 local.err
 __pycache__/
+podglad/

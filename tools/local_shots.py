@@ -16,6 +16,8 @@ ap.add_argument("--wariant", default="alpy")
 ap.add_argument("--tylko", default="")
 ap.add_argument("--bez-swiata", action="store_true")
 ap.add_argument("--czekaj", type=int, default=12)
+ap.add_argument("--kadr", action="append", default=[], help="nazwa:x,y,z:tx,ty,tz[:pora]")
+ap.add_argument("--mody", action="store_true", help="pobierz mody od nowa")
 args = ap.parse_args()
 
 
@@ -89,13 +91,16 @@ def wait(check, what, proc, limit=900):
 
 def mods():
     import urllib.request, zipfile
-    if glob.glob("run-server/mods/*.jar"):
+    if glob.glob("run-server/mods/*.jar") and not args.mody:
         return
+    for d in ("run-server/mods", "run-client/mods"):
+        for j in glob.glob(d + "/*.jar"):
+            os.remove(j)
     subprocess.run([sys.executable, "tools/mrpack.py"], check=True)
     index = json.loads(zipfile.ZipFile("SnowSMP.mrpack").read("modrinth.index.json"))
     for f in index["files"]:
         name = f["path"].split("/")[-1]
-        if name.lower().startswith(("sodium", "iris", "xaero")):
+        if f.get("env", {}).get("server") == "unsupported":
             continue
         urllib.request.urlretrieve(f["downloads"][0].replace(" ", "%20"), "run-server/mods/" + name)
         shutil.copy("run-server/mods/" + name, "run-client/mods/" + name)
@@ -128,6 +133,13 @@ def main():
     poi = json.load(open("run-server/world/poi.json"))
     import screens_list
     shots = list(screens_list.SHOTS) + [tuple(u) for u in poi.get("ujecia", [])]
+    for k in args.kadr:
+        parts = k.split(":")
+        cam = [float(c) for c in parts[1].split(",")]
+        tgt = [float(c) for c in parts[2].split(",")]
+        shots.append((parts[0], cam, tgt, parts[3] if len(parts) > 3 else "dzien"))
+    if args.tylko:
+        args.tylko += "," + ",".join(k.split(":")[0] for k in args.kadr) if args.kadr else ""
     if args.tylko:
         shots = [s for s in shots if any(s[0].startswith(p) for p in args.tylko.split(","))]
     env = dict(os.environ, JAVA_HOME=JAVA21)

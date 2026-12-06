@@ -29,7 +29,7 @@ TEX = {
 }
 
 
-def T(tex, x, y, z, salt=0):
+def TX(tex, x, y, z, salt=0):
     opts = TEX.get(tex)
     if not opts:
         return tex
@@ -43,7 +43,7 @@ def T(tex, x, y, z, salt=0):
 
 
 def tset(w, x, y, z, tex, salt=0):
-    w.set(x, y, z, B(T(tex, x, y, z, salt)))
+    w.set(x, y, z, B(TX(tex, x, y, z, salt)))
 
 
 def stset(s, u, y, v, tex, salt=0):
@@ -61,7 +61,7 @@ THEMES = {
                    stair="polished_diorite_stairs", slab="polished_diorite_slab", wallb="diorite_wall", walk="snow",
                    court="snow", roof="ice", band="blue_ice", roof_stair="quartz_stairs", roof_stair2="prismarine_brick_stairs",
                    stripes=None, finial=("packed_ice", "blue_ice", "sea_lantern"),
-                   drip="packed_ice", banner=("light_blue", "white"), floor="packed_ice", moat=True),
+                   drip=None, banner=("light_blue", "white"), floor="packed_ice", moat=True),
 }
 
 
@@ -128,7 +128,7 @@ def round_tower(w, cx, cz, gy, r, H, th, roof=True, base_y=None, rng=None):
             for rr in (r, r - 1):
                 x, z = cx + round(rr * math.cos(t)), cz + round(rr * math.sin(t))
                 top_level = y > gy + H - 9
-                w.fill(x, y, z, x, y + 1, z, B("glass_pane") if top_level and rr == r else AIR)
+                w.fill(x, y, z, x, y + 1, z, B("glass") if top_level and rr == r else AIR)
         if r >= 3:
             w.set(cx, y + 2, cz, B("lantern", **HANG))
     if roof:
@@ -238,7 +238,7 @@ def castle(w, name, m, rng, keep):
             if d <= R + 1:
                 for y in range(gy - 8, gy):
                     tset(w, x, y, z, th["base"])
-                w.set(x, gy, z, P(T(th["court"], x, gy, z)))
+                w.set(x, gy, z, P(TX(th["court"], x, gy, z)))
             elif th["moat"] and d <= R + 7:
                 for y in range(gy - 8, gy - 1):
                     tset(w, x, y, z, th["base"])
@@ -338,7 +338,7 @@ def castle(w, name, m, rng, keep):
     for v in range(R + 9, R + 20):
         for u in range(-2, 3):
             x, z = s.pos(u, v)
-            w.set(x, gy, z, P(T(th["court"], x, gy, z)))
+            w.set(x, gy, z, P(TX(th["court"], x, gy, z)))
         if v % 4 == 0:
             for k in (-4, 4):
                 x, z = s.pos(k, v)
@@ -409,7 +409,7 @@ def retex(w, x1, z1, x2, z2, y1, y2, mapping):
         ys, zs, xs = np.nonzero(sub == bid)
         for yy, zz, xx in zip(ys, zs, xs):
             x, y, z = x1 + int(xx), y1 + int(yy), z1 + int(zz)
-            sub[yy, zz, xx] = B(T(tex, x, y, z))
+            sub[yy, zz, xx] = B(TX(tex, x, y, z))
 
 
 PALACE = dict(wall="quartz", base="stone_light", trim="smooth_quartz", trim2="gold_block", stair="quartz_stairs",
@@ -723,3 +723,109 @@ def nature(w, h, v, rng):
                 for dz in range(-2, 3):
                     if ground(h, x + dx, z + dz) <= SEA + 1:
                         w.set(x + dx, SEA + 2, z + dz, P("spruce_planks"))
+
+# ------------------------------------------------------------------ drogi: kreta siec sciezek (A* po terenie)
+import heapq
+
+
+def trail_costs(h, used):
+    g = 2
+    hs = h[::g, ::g].astype(np.float32)
+    gy_, gx_ = np.gradient(hs)
+    slope = np.hypot(gx_, gy_)
+    cost = 1.0 + slope ** 2 * 3.0 + (noise(np.random.default_rng(94), 30)[::g, ::g] + 0.5) * 1.2
+    water = hs <= SEA
+    cost[water] = 60.0
+    if RIVER is not None:
+        cost[RIVER[::g, ::g]] = 12.0
+    zz, xx = np.mgrid[-HALF:HALF:g, -HALF:HALF:g]
+    for a, b, r in KEEP:
+        cost[np.hypot(xx - a, zz - b) < r - 6] += 25
+    for a, b, _, r in SITES.values():
+        cost[np.hypot(xx - a, zz - b) < r - 8] += 25
+    cost[used] *= 0.35
+    return cost
+
+
+def astar(cost, start, goal):
+    n = cost.shape[0]
+    sx, sz = start
+    gx, gz = goal
+    dist = {(sx, sz): 0.0}
+    prev = {}
+    pq = [(0.0, sx, sz)]
+    steps = ((1, 0, 1.0), (-1, 0, 1.0), (0, 1, 1.0), (0, -1, 1.0), (1, 1, 1.414), (1, -1, 1.414), (-1, 1, 1.414), (-1, -1, 1.414))
+    while pq:
+        f, x, z = heapq.heappop(pq)
+        if (x, z) == (gx, gz):
+            break
+        d0 = dist[(x, z)]
+        for dx, dz, L in steps:
+            nx, nz = x + dx, z + dz
+            if not (0 <= nx < n and 0 <= nz < n):
+                continue
+            nd = d0 + L * (cost[nz, nx] + cost[z, x]) * 0.5
+            if nd < dist.get((nx, nz), 1e18):
+                dist[(nx, nz)] = nd
+                prev[(nx, nz)] = (x, z)
+                heapq.heappush(pq, (nd + 0.9 * math.hypot(gx - nx, gz - nz), nx, nz))
+    path, cur = [], (gx, gz)
+    while cur in prev:
+        path.append(cur)
+        cur = prev[cur]
+    path.append((sx, sz))
+    return path[::-1]
+
+
+def paths_to_places(w, h, rng):
+    g = 2
+    used = np.zeros((N // g, N // g), bool)
+    paw = POI["pawilony"]
+    hubs = [(0, -86), (0, 70), (-70, 0), (70, 0)]
+    routes = [((0, -86), tuple(paw[0])), ((0, 70), (0, 157)), ((-70, 0), tuple(paw[2])), ((70, 0), tuple(paw[3])),
+              ((-30, 196), (-134, 200)), ((26, 202), tuple(paw[1])), ((45, -45), (176, -142)), ((70, 0), (100, 58))]
+    for name, (x, z, y, r) in SITES.items():
+        dd = math.hypot(x, z)
+        tx, tz = int(x - x / dd * (r - 4)), int(z - z / dd * (r - 4))
+        cands = hubs + [tuple(p) for p in paw] + [(0, 190), (200, -140)]
+        start = min(cands, key=lambda p: math.hypot(p[0] - tx, p[1] - tz))
+        routes.append((start, (tx, tz)))
+    ly = POI.get("lochy", {}).get("yeti")
+    if ly:
+        routes.append((tuple(paw[0]), (ly[0] + 50, ly[1])))
+    lamp_every = 0
+    for (x1, z1), (x2, z2) in routes:
+        cost = trail_costs(h, used)
+        a = ((x1 + HALF) // g, (z1 + HALF) // g)
+        b = ((x2 + HALF) // g, (z2 + HALF) // g)
+        cells = astar(cost, a, b)
+        pts = []
+        for cx_, cz_ in cells:
+            used[cz_, cx_] = True
+            pts.append((cx_ * g - HALF, cz_ * g - HALF))
+        for i, (x, z) in enumerate(pts):
+            near_village = math.hypot(x, z) < 160
+            width = 1 if not near_village and rng.random() < 0.6 else 2
+            for dx in range(-width + 1, width + 1):
+                for dz in range(-width + 1, width + 1):
+                    px, pz = x + dx, z + dz
+                    yy = ground(h, px, pz)
+                    if yy <= SEA:
+                        continue
+                    top = w.get(px, yy, pz)
+                    if top in (B("snow_block"), B("dirt"), B("stone"), B("andesite"), B("tuff"), B("calcite"), B("diorite")) \
+                            and w.get(px, yy + 1, pz) == AIR:
+                        r_ = rng.random()
+                        if r_ < 0.45:
+                            w.set(px, yy, pz, P("dirt_path"))
+                        elif r_ < 0.65:
+                            w.set(px, yy, pz, P("coarse_dirt"))
+                        elif r_ < 0.75:
+                            w.set(px, yy, pz, P("packed_mud"))
+                        elif r_ < 0.85:
+                            w.set(px, yy, pz, B("coarse_dirt"))
+            if near_village and i % 12 == 6:
+                lx, lz = x + 3, z
+                ly_ = ground(h, lx, lz)
+                if ly_ > SEA and w.get(lx, ly_ + 1, lz) == AIR:
+                    lamppost(w, lx, ly_, lz, 3)

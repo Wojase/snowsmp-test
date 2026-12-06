@@ -1,0 +1,16 @@
+[
+ {"match":"_core$","material":"emissive","color":"#ff4a1c"},
+ {"match":"^coal","material":"stone","color":"#2a2a31"},
+ {"match":"^carrot","material":"matte","color":"#ee7b22","grain":0.4},
+ {"match":"^scarf","material":"cloth","color":"#c3242f","pattern":[{"type":"stripes","color":"#f1ece2","size":3,"band":1}]},
+ {"match":"^hat_band","material":"cloth","color":"#a91d2a"},
+ {"match":"^hat_patch","material":"cloth","color":"#5a4a7a","stitch":1},
+ {"match":"^hat_snow|^snow_crumb_brim","material":"matte","color":"#f4f8ff"},
+ {"match":"^hat","material":"cloth","color":"#26232d"},
+ {"match":"^holly_leaf","material":"foliage","color":"#2f7d3a"},
+ {"match":"^holly_berry","material":"plastic","color":"#d81f2a"},
+ {"match":"^icicle","material":"crystal","color":"#bfe7ff"},
+ {"match":"stick|twig","material":"wood","color":"#5d3c22"},
+ {"match":"^snowball","material":"matte","color":"#f8fbff"},
+ {"match":"ball|snow","material":"matte","color":"#e9f0f8","shadow_hue":215}
+]

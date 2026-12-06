@@ -18,6 +18,9 @@ POI = {}
 
 
 def B(name, **props):
+    for k, v in props.items():
+        if not isinstance(v, (str, int)) or isinstance(v, bool):
+            raise TypeError(f"Zla wartosc stanu {name}[{k}={v!r}]")
     key = (name, tuple(sorted((k, str(v)) for k, v in props.items())))
     if key not in IDS:
         IDS[key] = len(PALETTE)
@@ -1727,6 +1730,7 @@ def connect(w):
     if not ids:
         return
     ys, zs, xs = np.nonzero(np.isin(w.a, ids))
+    updates = []
     for y, z, x in zip(ys, zs, xs):
         b = int(w.a[y, z, x])
         name, _ = PALETTE[b]
@@ -1742,7 +1746,9 @@ def connect(w):
         if k == "wall":
             props["up"] = T
         props["waterlogged"] = F
-        w.a[y, z, x] = B(name.split(":")[1], **props)
+        updates.append((y, z, x, B(name.split(":")[1], **props)))
+    for y, z, x, nb in updates:
+        w.a[y, z, x] = nb
 
 
 def snow_cover(w, rng):

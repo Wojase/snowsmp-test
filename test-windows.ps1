@@ -33,32 +33,12 @@ if (-not (Test-Path "libraries\net\neoforged\neoforge\$NF")) {
     if ($LASTEXITCODE -ne 0) { throw 'Instalator NeoForge sie wywalil.' }
 }
 
-# Mody z Modrinth (razem z wymaganymi zaleznosciami)
-$script:done = @{}
+# Mody: ta sama lista co paczka graczy (tools/mrpack.py), bez modow tylko klienckich
+Push-Location $Root
+python tools\mrpack.py
+python tools\install_mods.py SnowSMP.mrpack "$Dir\mods" server
+Pop-Location
 $script:missing = @()
-function Get-Mod($id) {
-    if ($script:done[$id]) { return }
-    $script:done[$id] = $true
-    $url = "https://api.modrinth.com/v2/project/$id/version?game_versions=" +
-        [uri]::EscapeDataString("[`"$MC`"]") + '&loaders=' + [uri]::EscapeDataString('["neoforge"]')
-    try { $list = Invoke-RestMethod $url -UserAgent $UA } catch { $script:missing += $id; return }
-    $all = @($list | ForEach-Object { $_ } | Sort-Object date_published -Descending)
-    if ($all.Count -eq 0) { $script:missing += $id; return }
-    $ver = $all | Where-Object { $_.version_type -eq 'release' } | Select-Object -First 1
-    if (-not $ver) { $ver = $all[0] }
-    $file = $ver.files | Where-Object { $_.primary } | Select-Object -First 1
-    if (-not $file) { $file = $ver.files[0] }
-    $out = Join-Path "$Dir\mods" $file.filename
-    Invoke-WebRequest -UseBasicParsing $file.url -OutFile $out -UserAgent $UA
-    if ((Get-FileHash -LiteralPath $out -Algorithm SHA512).Hash -ne $file.hashes.sha512) { throw "Zla suma kontrolna: $($file.filename)" }
-    Write-Host "OK  $($file.filename)"
-    foreach ($d in $ver.dependencies) {
-        if ($d.dependency_type -eq 'required' -and $d.project_id) { Get-Mod $d.project_id }
-    }
-}
-Get-ChildItem "$Dir\mods\*.jar" | Where-Object { $_.Name -notlike 'snowsmp*' } | Remove-Item
-'simple-voice-chat','create','farmers-delight','supplementaries','snowy-spirit','waystones',
-'sophisticated-backpacks','lithium','ferrite-core','chunky' | ForEach-Object { Get-Mod $_ }
 
 Set-Content user_jvm_args.txt '-Xms4G -Xmx4G' -Encoding Ascii
 if (-not (Test-Path server.properties)) {
