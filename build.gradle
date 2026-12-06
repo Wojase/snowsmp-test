@@ -22,7 +22,11 @@ tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
 repositories {
     maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+    maven { url = 'https://maven.createmod.net' }
 }
 dependencies {
     implementation 'software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.6'
+    // Create (metro): tylko do kompilacji, w grze z paczki modow
+    compileOnly('com.simibubi.create:create-1.21.1:6.0.10-281:slim') { transitive = false }
+    compileOnly('net.createmod.ponder:ponder-neoforge:1.0.82+mc1.21.1') { transitive = false }
 }

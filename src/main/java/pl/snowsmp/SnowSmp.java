@@ -80,6 +80,9 @@ public class SnowSmp {
         NeoForge.EVENT_BUS.register(new Tab());
         NeoForge.EVENT_BUS.register(new Bosses());
         NeoForge.EVENT_BUS.register(new Altars());
+        if (net.neoforged.fml.ModList.get().isLoaded("create")) {
+            NeoForge.EVENT_BUS.register(new pl.snowsmp.metro.Metro());
+        }
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {

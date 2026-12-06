@@ -320,7 +320,10 @@ def castle(w, name, m, rng, keep):
         for y in (4, 10, 15):
             s.fill(k, y, R + 3, k, y + 1, R + 3, "glass_pane")
         s.set(k, Hw + 2, R + 4, th["banner"][0] + "_wall_banner", facing="south")
-    s.fill(-3, Hw + 1, R - 3, 3, Hw + 5, R + 3, th["wall"])
+    for u in range(-3, 4):
+        for y in range(Hw + 1, Hw + 6):
+            for v in range(R - 3, R + 4):
+                stset(s, u, y, v, th["wall"])
     for u in range(-4, 5):
         stset(s, u, Hw + 6, R + 3, th["wall"])
         if u % 2 == 0:
@@ -904,3 +907,64 @@ def altars(w):
 def nature(w, h, v, rng):
     _nature_altars_old(w, h, v, rng)
     altars(w)
+
+# ------------------------------------------------------------------ metro pod Create: bez torow vanilla, luki w rogach
+METRO_R = 12
+
+
+def metro_rails(w):
+    """Tory Create kladzie mod (/snowmetro buduj); tu tylko poszerzamy rogi tunelu pod luki o promieniu METRO_R."""
+    X, Z = 270, 250
+    rho = METRO_R - 0.5
+    soft = {AIR, B("water"), B("ice"), B("gravel"), B("dirt"), B("snow_block"), B("sand"), B("snow")}
+    for cx, cz in ((X, -Z), (X, Z), (-X, Z), (-X, -Z)):
+        hx, vz = -int(np.sign(cx)), -int(np.sign(cz))
+        ox, oz = cx + 0.5 + hx * rho, cz + 0.5 + vz * rho
+        pts = [(ox - hx * rho * math.cos(f), oz - vz * rho * math.sin(f))
+               for f in np.linspace(0, math.pi / 2, 60)]
+        cells = {}
+        for px, pz in pts:
+            for dx in range(-6, 7):
+                for dz in range(-6, 7):
+                    x, z = int(math.floor(px)) + dx, int(math.floor(pz)) + dz
+                    d = math.hypot(x + 0.5 - px, z + 0.5 - pz)
+                    cells[(x, z)] = min(cells.get((x, z), 99), d)
+        for (x, z), d in cells.items():                       # obudowa
+            if 3.5 < d <= 4.6:
+                for y in range(MY - 1, MY + 7):
+                    b = w.get(x, y, z)
+                    if b in soft and b != AIR:
+                        w.set(x, y, z, B("deepslate_tiles"))
+            if d <= 4.6:
+                for y in (MY - 2, MY + 7):
+                    if w.get(x, y, z) in soft:
+                        w.set(x, y, z, B("deepslate"))
+        for i, ((x, z), d) in enumerate(sorted(cells.items())):  # wnetrze
+            if d <= 3.5:
+                w.fill(x, MY, z, x, MY + 5, z, AIR)
+                w.set(x, MY - 1, z, B("polished_deepslate" if d <= 0.8 else "deepslate_tiles"))
+                w.set(x, MY + 6, z, B("tuff_bricks"))
+        for k, (px, pz) in enumerate(pts[5::12]):
+            w.set(int(math.floor(px)), MY + 6, int(math.floor(pz)), B("sea_lantern"))
+
+_datapack_metro_old = datapack
+
+
+def datapack(out):
+    _datapack_metro_old(out)
+    # kolejnosc stacji zgodnie z ruchem wskazowek zegara (kierunek jazdy pociagu)
+    order = sorted(METRO, key=lambda m: (math.atan2(m[1], m[0]) + math.pi / 2) % (2 * math.pi))
+    json.dump({"y": MY, "x": 270, "z": 250, "r": METRO_R,
+               "stacje": [[sx, sz, name] for sx, sz, name, _ in order]},
+              open(out + "/snowsmp_metro.json", "w"), ensure_ascii=False)
+
+_save_checked_old = save
+
+
+def save(w, h, lake, out):
+    used = set(np.unique(w.a).tolist())
+    bad = sorted({PALETTE[i][0] for i in used if PALETTE[i][0][len("minecraft:"):] in TEX
+                  and PALETTE[i][0][len("minecraft:"):] not in ("stone", "snow", "ice")})  # te sa tez prawdziwymi blokami
+    if bad:
+        raise ValueError("Aliasy tekstur zapisane jako bloki (uzyj tset/TX): " + ", ".join(bad))
+    _save_checked_old(w, h, lake, out)
