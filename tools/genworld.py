@@ -1952,6 +1952,7 @@ def main(name, out):
     preview(w, out + "/podglad.png")
     POI["wysokosc"] = {f"{x},{z}": ground(h, x, z) for x in range(-500, 500, 4) for z in range(-500, 500, 4)}
     json.dump(POI, open(out + "/poi.json", "w"))
+    json.dump(POI.get("lochy", {}), open(out + "/snowsmp_lochy.json", "w"))
     print("gotowe:", name, "blokow w palecie:", len(PALETTE))
 
 

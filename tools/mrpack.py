@@ -4,7 +4,7 @@ import json, re, sys, urllib.parse, urllib.request, zipfile
 MC = "1.21.1"
 MODS = [
     # podstawa
-    "simple-voice-chat", "create", "farmers-delight", "supplementaries", "snowy-spirit", "waystones",
+    "simple-voice-chat", "geckolib", "create", "farmers-delight", "supplementaries", "snowy-spirit", "waystones",
     "sophisticated-backpacks", "lithium", "ferrite-core", "chunky", "sodium", "iris", "xaeros-minimap",
     # jedzenie i swieta
     "handson-delight", "festive-delight", "brewin-and-chewin", "snow-real-magic",

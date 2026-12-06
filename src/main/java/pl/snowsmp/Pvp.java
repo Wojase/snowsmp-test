@@ -25,7 +25,7 @@ public class Pvp {
         return (d == DayOfWeek.FRIDAY || d == DayOfWeek.SATURDAY) && t.getHour() == 20;
     }
 
-    private boolean active() {
+    public boolean active() {
         return forced != null ? forced : scheduled(ZonedDateTime.now(ZONE));
     }
 

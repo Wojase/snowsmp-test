@@ -3,11 +3,16 @@ loaderVersion="[4,)"
 license="MIT"
 [[mods]]
 modId="snowsmp"
-version="0.1.0"
+version="0.2.0"
 displayName="SnowSMP"
 description="Groby i zasady PvP dla SnowSMP"
 [[dependencies.snowsmp]]
 modId="neoforge"
 type="required"
 versionRange="[21.1,)"
+side="BOTH"
+[[dependencies.snowsmp]]
+modId="geckolib"
+type="required"
+versionRange="[4.9,)"
 side="BOTH"
