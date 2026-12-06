@@ -175,6 +175,7 @@ public class RebelSnowman extends Monster implements GeoEntity, RangedAttackMob 
     @Override
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
         super.dropCustomDeathLoot(level, source, recentlyHit);
+        Loot.drop(this, level);
         spawnAtLocation(new ItemStack(Items.DIAMOND, 3 + getRandom().nextInt(3)));
         spawnAtLocation(new ItemStack(Items.GOLD_INGOT, 6));
         spawnAtLocation(new ItemStack(Items.SNOW_BLOCK, 32));

@@ -247,6 +247,7 @@ public abstract class SnowBoss extends Monster implements GeoEntity {
     @Override
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
         super.dropCustomDeathLoot(level, source, recentlyHit);
+        Loot.drop(this, level);
         spawnAtLocation(new ItemStack(Items.DIAMOND, 4 + getRandom().nextInt(4)));
         spawnAtLocation(new ItemStack(Items.EMERALD, 8));
         spawnAtLocation(new ItemStack(Items.GOLD_INGOT, 8));

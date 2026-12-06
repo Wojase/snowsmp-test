@@ -829,3 +829,78 @@ def paths_to_places(w, h, rng):
                 ly_ = ground(h, lx, lz)
                 if ly_ > SEA and w.get(lx, ly_ + 1, lz) == AIR:
                     lamppost(w, lx, ly_, lz, 3)
+
+# ------------------------------------------------------------------ oltarze bossow (lodestone przy kazdej arenie)
+_nature_altars_old = nature
+
+
+def _full(b):
+    name, props = PALETTE[b]
+    return not props and name not in ("minecraft:air", "minecraft:water", "minecraft:cave_air", "minecraft:lava")
+
+
+def altars(w):
+    LODE, WATER = B("lodestone"), B("water")
+    for boss, (ax, az, ay) in POI.get("lochy", {}).items():
+        have = any(w.get(ax + dx, ay + dy, az + dz) == LODE
+                   for dx in range(-8, 9) for dz in range(-8, 9) for dy in range(-2, 9))
+        if have:
+            continue
+        # BFS po podlodze z centrum areny: oltarz musi stac w tej samej sali (bez przechodzenia przez sciany)
+        def walk(x, y, z):
+            return (w.get(x, y, z) in (AIR, WATER) and w.get(x, y + 1, z) in (AIR, WATER)
+                    and _full(w.get(x, y - 1, z)))
+        start = None
+        seeds = sorted(((dx * dx + dz * dz, abs(dy)), (ax + dx, ay + dy, az + dz))
+                       for dx in range(-6, 7) for dz in range(-6, 7) for dy in (0, 1, -1, 2))
+        for _, c in seeds:
+            if walk(*c):
+                start = c
+                break
+        if not start:
+            print("UWAGA: arena bez podlogi:", boss)
+            continue
+        prev, queue, cand = {start: None}, [start], []
+        while queue:
+            c = queue.pop(0)
+            x, y, z = c
+            d = math.hypot(x - ax, z - az)
+            if 4 <= d <= 7:
+                cand.append((abs(d - 5.5), c))
+            for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                for dy in (0, 1, -1):
+                    n = (x + dx, y + dy, z + dz)
+                    if n not in prev and abs(n[0] - ax) <= 8 and abs(n[2] - az) <= 8 and abs(n[1] - ay) <= 3 and walk(*n):
+                        prev[n] = c
+                        queue.append(n)
+                        break
+        if not cand:
+            print("UWAGA: brak miejsca na oltarz:", boss)
+            continue
+        best = min(cand)[1]
+        stand = prev[best]
+        if prev.get(stand):
+            stand = prev[stand]
+        POI.setdefault("oltarze", {})[boss] = {"oltarz": list(best), "stoj": list(stand)}
+        x, y, z = best
+        wet = w.get(x, y, z) == WATER
+        w.set(x, y, z, LODE)
+        w.set(x, y + 1, z, B("soul_lantern", hanging=F, waterlogged=T if wet else F))
+        dx, dz = x - ax, z - az
+        n = math.hypot(dx, dz) or 1
+        sx, sz = x + round(dx / n), z + round(dz / n)
+        if (sx, sz) != (x, z) and w.get(sx, y, sz) in (AIR, WATER) and _full(w.get(sx, y - 1, sz)):
+            swet = w.get(sx, y, sz) == WATER
+            rot = round(math.degrees(math.atan2(-(ax - sx), (az - sz))) / 22.5) % 16
+            w.set(sx, y, sz, B("dark_oak_sign", rotation=rot, waterlogged=T if swet else F))
+            msgs = [json.dumps({"text": t, "bold": i == 1}) for i, t in enumerate(["", "OŁTARZ", "Kliknij lodestone,", "by wezwać bossa"])]
+            empty = [json.dumps({"text": ""})] * 4
+            w.be[(sx, y, sz)] = {"front_text": {"messages": msgs, "color": "white", "has_glowing_text": Byte(1)},
+                                 "back_text": {"messages": empty, "color": "black", "has_glowing_text": Byte(0)},
+                                 "is_waxed": Byte(1)}
+        print("oltarz:", boss, best)
+
+
+def nature(w, h, v, rng):
+    _nature_altars_old(w, h, v, rng)
+    altars(w)

@@ -53,21 +53,25 @@ public class Bosses {
         }
     }
 
+    public static Mob create(String boss, ServerLevel level) {
+        return switch (boss) {
+            case "balwan" -> SnowSmp.REBEL_SNOWMAN.get().create(level);
+            case "yeti" -> SnowSmp.YETI.get().create(level);
+            case "krampus" -> SnowSmp.KRAMPUS.get().create(level);
+            case "wiedzma" -> SnowSmp.ICE_WITCH.get().create(level);
+            case "piernik" -> SnowSmp.GINGER_KING.get().create(level);
+            case "kraken" -> SnowSmp.KRAKEN.get().create(level);
+            case "palac" -> SnowSmp.NUTCRACKER.get().create(level);
+            default -> null;
+        };
+    }
+
     private static int spawn(CommandSourceStack src, String boss) {
-        Mob mob;
         ServerLevel level = src.getServer().overworld();
-        switch (boss) {
-            case "balwan" -> mob = SnowSmp.REBEL_SNOWMAN.get().create(level);
-            case "yeti" -> mob = SnowSmp.YETI.get().create(level);
-            case "krampus" -> mob = SnowSmp.KRAMPUS.get().create(level);
-            case "wiedzma" -> mob = SnowSmp.ICE_WITCH.get().create(level);
-            case "piernik" -> mob = SnowSmp.GINGER_KING.get().create(level);
-            case "kraken" -> mob = SnowSmp.KRAKEN.get().create(level);
-            case "palac" -> mob = SnowSmp.NUTCRACKER.get().create(level);
-            default -> {
-                src.sendFailure(Component.literal("Boss '" + boss + "' jeszcze nie jest gotowy."));
-                return 0;
-            }
+        Mob mob = create(boss, level);
+        if (mob == null) {
+            src.sendFailure(Component.literal("Boss '" + boss + "' jeszcze nie jest gotowy."));
+            return 0;
         }
         try {
             JsonArray p = arenas(src).getAsJsonArray(boss);

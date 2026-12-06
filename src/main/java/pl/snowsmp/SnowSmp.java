@@ -79,6 +79,7 @@ public class SnowSmp {
         NeoForge.EVENT_BUS.register(PVP);
         NeoForge.EVENT_BUS.register(new Tab());
         NeoForge.EVENT_BUS.register(new Bosses());
+        NeoForge.EVENT_BUS.register(new Altars());
     }
 
     private static void attributes(EntityAttributeCreationEvent event) {
