@@ -11,6 +11,7 @@ NEOFORGE="21.1.268"
 DIR="${DIR:-/opt/snowsmp}"
 HEAP="${HEAP:-5G}"
 NICKI="${NICKI:-}"
+ONLINE="${ONLINE:-false}"   # false = konta bez Microsoftu, logowanie przez /register i /login
 PLAYIT="${PLAYIT:-1}"
 SYSTEMD="${SYSTEMD:-1}"
 export DEBIAN_FRONTEND=noninteractive
@@ -35,6 +36,9 @@ curl -fsSL -o SnowSMP.mrpack "$REL/SnowSMP.mrpack"
 curl -fsSL -o /tmp/install_mods.py "$RAW/tools/install_mods.py"
 python3 /tmp/install_mods.py SnowSMP.mrpack mods server
 curl -fsSL -o mods/snowsmp.jar "$REL/snowsmp.jar"
+# tylko na serwerze (gracze nic nie instaluja): logowanie /register /login i skiny w trybie offline
+curl -fsSL -o mods/SimpleLogin-NeoForge.jar "https://cdn.modrinth.com/data/Gh3tnMca/versions/WFMZK8jK/SimpleLogin-Universal-NeoForge-1.17.0.jar"
+curl -fsSL -o mods/skinrestorer-neoforge.jar "https://cdn.modrinth.com/data/ghrZDhGW/versions/VW4OYPBP/skinrestorer-2.11.1%2B1.21-neoforge.jar"
 
 echo "==> Mapa 'alpy'"
 if [[ ! -d world/region ]]; then
@@ -52,9 +56,9 @@ motd=§b❄ SnowSMP ❄ §fWesółych Świąt!
 max-players=12
 difficulty=normal
 pvp=true
-online-mode=true
-white-list=true
-enforce-whitelist=true
+online-mode=$ONLINE
+white-list=false
+enforce-whitelist=false
 view-distance=8
 simulation-distance=6
 spawn-protection=0
