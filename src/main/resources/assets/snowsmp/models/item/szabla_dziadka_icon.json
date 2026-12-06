@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/handheld",
+ "textures": {
+  "layer0": "snowsmp:item/szabla_dziadka_icon"
+ }
+}

@@ -20,13 +20,18 @@ public class Pvp {
     private boolean warned;
 
     /** Piatek i sobota 20:00-21:00. */
-    private static boolean scheduled(ZonedDateTime t) {
+    static boolean scheduled(ZonedDateTime t) {
         DayOfWeek d = t.getDayOfWeek();
         return (d == DayOfWeek.FRIDAY || d == DayOfWeek.SATURDAY) && t.getHour() == 20;
     }
 
     public boolean active() {
         return forced != null ? forced : scheduled(ZonedDateTime.now(ZONE));
+    }
+
+    /** Czy a moze zranic v (bronie obszarowe, pociski). */
+    public boolean allowed(net.minecraft.world.entity.player.Player a, net.minecraft.world.entity.player.Player v) {
+        return active() || (a instanceof ServerPlayer sa && v instanceof ServerPlayer sv && inArena(sa) && inArena(sv));
     }
 
     private static boolean inArena(ServerPlayer p) {

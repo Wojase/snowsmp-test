@@ -17,6 +17,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(SnowSmp.REBEL_SNOWMAN.get(), RebelSnowmanRenderer::new);
         event.registerEntityRenderer(SnowSmp.MINI_SNOWMAN.get(), c -> new pl.snowsmp.boss.SnowBossRenderer<>(c, "maly_balwan", 0.4f));
         event.registerEntityRenderer(SnowSmp.BOSS_SNOWBALL.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(SnowSmp.ICE_SHARD.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(SnowSmp.YETI.get(), c -> new pl.snowsmp.boss.SnowBossRenderer<>(c, "yeti", 1.6f));
         event.registerEntityRenderer(SnowSmp.KRAMPUS.get(), c -> new pl.snowsmp.boss.SnowBossRenderer<>(c, "krampus", 1.0f));
         event.registerEntityRenderer(SnowSmp.ICE_WITCH.get(), c -> new pl.snowsmp.boss.SnowBossRenderer<>(c, "lodowa_wiedzma", 0.8f));

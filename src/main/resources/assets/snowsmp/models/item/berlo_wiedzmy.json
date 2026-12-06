@@ -1,0 +1,11 @@
+{
+ "loader": "neoforge:separate_transforms",
+ "base": {
+  "parent": "snowsmp:item/berlo_wiedzmy_3d"
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "snowsmp:item/berlo_wiedzmy_icon"
+  }
+ }
+}

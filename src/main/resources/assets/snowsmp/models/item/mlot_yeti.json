@@ -1,0 +1,11 @@
+{
+ "loader": "neoforge:separate_transforms",
+ "base": {
+  "parent": "snowsmp:item/mlot_yeti_3d"
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "snowsmp:item/mlot_yeti_icon"
+  }
+ }
+}

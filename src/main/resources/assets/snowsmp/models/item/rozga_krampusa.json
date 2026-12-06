@@ -1,0 +1,11 @@
+{
+ "loader": "neoforge:separate_transforms",
+ "base": {
+  "parent": "snowsmp:item/rozga_krampusa_3d"
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "snowsmp:item/rozga_krampusa_icon"
+  }
+ }
+}

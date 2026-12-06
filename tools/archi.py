@@ -944,6 +944,14 @@ def metro_rails(w):
                 w.fill(x, MY, z, x, MY + 5, z, AIR)
                 w.set(x, MY - 1, z, B("polished_deepslate" if d <= 0.8 else "deepslate_tiles"))
                 w.set(x, MY + 6, z, B("tuff_bricks"))
+        # zamurowanie starego kanciastego rogu po zewnetrznej stronie luku
+        x0, x1 = sorted((cx, cx + hx * METRO_R)); z0, z1 = sorted((cz, cz + vz * METRO_R))
+        for x in range(x0 - 4, x1 + 5):
+            for z in range(z0 - 4, z1 + 5):
+                if math.hypot(x + 0.5 - ox, z + 0.5 - oz) > rho + 3.5:
+                    for y in range(MY, MY + 6):
+                        if w.get(x, y, z) == AIR:
+                            w.set(x, y, z, B("deepslate_tiles"))
         for k, (px, pz) in enumerate(pts[5::12]):
             w.set(int(math.floor(px)), MY + 6, int(math.floor(pz)), B("sea_lantern"))
 
@@ -954,9 +962,10 @@ def datapack(out):
     _datapack_metro_old(out)
     # kolejnosc stacji zgodnie z ruchem wskazowek zegara (kierunek jazdy pociagu)
     order = sorted(METRO, key=lambda m: (math.atan2(m[1], m[0]) + math.pi / 2) % (2 * math.pi))
+    PAW = {m[2]: p for m, p in zip(METRO, POI.get("pawilony", []))}
     json.dump({"y": MY, "x": 270, "z": 250, "r": METRO_R,
-               "stacje": [[sx, sz, name] for sx, sz, name, _ in order]},
-              open(out + "/snowsmp_metro.json", "w"), ensure_ascii=False)
+               "stacje": [[sx, sz, name, PAW.get(name, [sx, sz])] for sx, sz, name, _ in order]},
+              open(out + "/snowsmp_metro.json", "w", encoding="utf-8"), ensure_ascii=False)
 
 _save_checked_old = save
 
@@ -968,3 +977,47 @@ def save(w, h, lake, out):
     if bad:
         raise ValueError("Aliasy tekstur zapisane jako bloki (uzyj tset/TX): " + ", ".join(bad))
     _save_checked_old(w, h, lake, out)
+
+# ------------------------------------------------------------------ strefy chronione (mod: naprawa / blokada)
+STREFY_NAZWY = {"wiedzma": "Wieża Lodowej Wiedźmy", "krampus": "Krypta Krampusa", "piernik": "Piernikowy Zamek",
+                "balwan": "Śnieżna Forteca", "palac": "Pałac Dziadka do Orzechów", "yeti": "Jaskinia Yeti",
+                "kraken": "Kopuła Krakena"}
+_datapack_strefy_old = datapack
+
+
+def datapack(out):
+    _datapack_strefy_old(out)
+    strefy = []
+    for name, (cx, cz, gy, r) in SITES.items():
+        if name in STREFY_NAZWY:
+            strefy.append({"id": name, "nazwa": STREFY_NAZWY[name], "x": cx, "z": cz, "r": r + 14,
+                           "ymin": gy - 25, "ymax": gy + 75, "tryb": "napraw"})
+    lochy = POI.get("lochy", {})
+    if "yeti" in lochy:
+        x, z, y = lochy["yeti"]
+        strefy.append({"id": "yeti", "nazwa": STREFY_NAZWY["yeti"], "x": x, "z": z, "r": 34,
+                       "ymin": y - 15, "ymax": y + 30, "tryb": "napraw"})
+    if "kraken" in lochy:
+        x, z, y = lochy["kraken"]
+        strefy.append({"id": "kraken", "nazwa": STREFY_NAZWY["kraken"], "x": x, "z": z, "r": 30,
+                       "ymin": y - 12, "ymax": SEA + 12, "tryb": "napraw"})
+    for sx, sz, sname, _ in METRO:
+        strefy.append({"id": "metro_" + sname.lower(), "nazwa": "Metro: stacja " + sname, "x": sx, "z": sz, "r": 25,
+                       "ymin": MY - 3, "ymax": MY + 12, "tryb": "blokada"})
+    json.dump({"strefy": strefy, "metro": {"x": 270, "z": 250, "y": MY, "szer": 5}},
+              open(out + "/snowsmp_strefy.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+# ------------------------------------------------------------------ tablice z rozkladem na stacjach
+_metro_station_old = metro_station
+
+
+def metro_station(w, h, sx, sz, name, color):
+    _metro_station_old(w, h, sx, sz, name, color)
+    order = sorted(METRO, key=lambda m: (math.atan2(m[1], m[0]) + math.pi / 2) % (2 * math.pi))
+    names = [m[2] for m in order]
+    nxt = names[(names.index(name) + 1) % len(names)]
+    s = S(w, sx, 0, sz, R_OF[facing_to(*metro_pin(sx, sz))])
+    for sg in (-1, 1):
+        for u in (-9, 9):
+            S_sign(s, u, MY + 3, sg * 7, "north" if sg > 0 else "south",
+                   ["Rozkład jazdy", "→ " + nxt, "co ok. 1,5 min", "postój 15 s"])

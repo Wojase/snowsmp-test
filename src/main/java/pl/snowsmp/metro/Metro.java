@@ -23,8 +23,10 @@ import java.io.Reader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.createmod.catnip.data.Couple;
@@ -41,9 +43,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -58,27 +64,35 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Metro SnowSMP na torach Create: petla wokol wyspy, 4 stacje, jeden pociag z rozkladem.
- * Buduje sie samo przy pierwszym starcie swiata (albo /snowmetro buduj). Geometria z world/snowsmp_metro.json.
+ * Metro SnowSMP na torach Create: petla wokol wyspy, 4 stacje, 2 pociagi w tym samym kierunku,
+ * semafory na wyjazdach ze stacji (pociagi sie nie dogonia). Buduje sie samo przy pierwszym starcie swiata
+ * albo /snowmetro buduj. Geometria z world/snowsmp_metro.json. /metro - informacja dla graczy.
  */
 public class Metro {
     private static final Logger LOG = LoggerFactory.getLogger("SnowSMP/Metro");
     private static final UUID OWNER = UUID.fromString("5a0e5a0e-0000-4000-8000-00000000a1e7");
-    public static final String TRAIN_NAME = "Ekspres SnowSMP";
+    /** nazwa pociagu -> indeks stacji startowej. */
+    public static final String[] TRAINS = {"Ekspres Mikołaj", "Ekspres Renifer"};
+    private static final int[] TRAIN_START = {0, 2};
+    private static final String OLD_NAME = "Ekspres SnowSMP";
+    private static final int VERSION = 2;
     private static final int LEN = 13;
+    private static final int WAIT_S = 15;
 
-    private record Stop(String name, BlockPos target, BlockPos block, Direction assembly) {}
+    private record Stop(String name, BlockPos target, BlockPos block, BlockPos signal, Direction assembly, Direction travel, int[] entrance) {}
 
     private int phase = -1;
     private int timer;
     private int waits;
     private int my, hx, hz, r;
     private final List<Stop> stops = new ArrayList<>();
+    private final List<Integer> assembling = new ArrayList<>();
     private final Set<ChunkPos> forced = new HashSet<>();
+    private final Map<UUID, String> lastAt = new HashMap<>();
     private CommandSourceStack reporter;
 
     public static class Data extends SavedData {
-        boolean built;
+        int version;
 
         static Data get(ServerLevel level) {
             return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Data::new, Data::load, null), "snowsmp_metro");
@@ -86,13 +100,14 @@ public class Metro {
 
         static Data load(CompoundTag tag, HolderLookup.Provider reg) {
             Data d = new Data();
-            d.built = tag.getBoolean("built");
+            d.version = tag.contains("version") ? tag.getInt("version") : (tag.getBoolean("built") ? 1 : 0);
             return d;
         }
 
         @Override
         public CompoundTag save(CompoundTag tag, HolderLookup.Provider reg) {
-            tag.putBoolean("built", built);
+            tag.putInt("version", version);
+            tag.putBoolean("built", version > 0);
             return tag;
         }
     }
@@ -101,7 +116,7 @@ public class Metro {
     @SubscribeEvent
     public void onStarted(ServerStartedEvent event) {
         ServerLevel level = event.getServer().overworld();
-        if (!Data.get(level).built && config(event.getServer()) != null) {
+        if (loadConfig(event.getServer()) && Data.get(level).version < VERSION) {
             start(event.getServer(), null);
         }
     }
@@ -117,16 +132,44 @@ public class Metro {
                     }
                     return start(c.getSource().getServer(), c.getSource()) ? 1 : 0;
                 }))
-                .then(Commands.literal("stan").executes(c -> status(c.getSource()))));
+                .then(Commands.literal("reset").executes(c -> {
+                    if (phase >= 0) {
+                        c.getSource().sendFailure(Component.literal("Budowa juz trwa (faza " + phase + ")."));
+                        return 0;
+                    }
+                    int n = 0;
+                    for (Train t : new ArrayList<>(Create.RAILWAYS.trains.values())) {
+                        String nm = t.name == null ? "" : t.name.getString();
+                        if (nm.equals(OLD_NAME) || java.util.Arrays.asList(TRAINS).contains(nm)) {
+                            for (var car : t.carriages) {
+                                var e = car.anyAvailableEntity();
+                                if (e != null) {
+                                    e.discard();
+                                }
+                            }
+                            t.invalid = true;
+                            n++;
+                        }
+                    }
+                    int removed = n;
+                    c.getSource().sendSuccess(() -> Component.literal("Usunieto pociagi: " + removed + ". Naprawiam tory i skladam od nowa..."), true);
+                    if (!start(c.getSource().getServer(), c.getSource())) {
+                        return 0;
+                    }
+                    timer = 60;
+                    return 1;
+                }))
+                .then(Commands.literal("stan").executes(c -> status(c.getSource(), true))));
+        event.getDispatcher().register(Commands.literal("metro").executes(c -> status(c.getSource(), false)));
     }
 
     @SubscribeEvent
     public void onTick(ServerTickEvent.Post event) {
-        if (phase < 0) {
-            return;
-        }
         ServerLevel level = event.getServer().overworld();
-        if (--timer > 0) {
+        if (event.getServer().getTickCount() % 10 == 0) {
+            announce(level);
+        }
+        if (phase < 0 || --timer > 0) {
             return;
         }
         try {
@@ -138,25 +181,17 @@ public class Metro {
         }
     }
 
-    // ------------------------------------------------------------------ budowa
-    private static JsonObject config(MinecraftServer server) {
+    // ------------------------------------------------------------------ konfiguracja
+    private boolean loadConfig(MinecraftServer server) {
         Path file = server.getWorldPath(LevelResource.ROOT).resolve("snowsmp_metro.json");
         if (!Files.exists(file)) {
-            return null;
+            return false;
         }
+        JsonObject cfg;
         try (Reader rd = Files.newBufferedReader(file)) {
-            return JsonParser.parseReader(rd).getAsJsonObject();
+            cfg = JsonParser.parseReader(rd).getAsJsonObject();
         } catch (Exception e) {
             LOG.error("Zly snowsmp_metro.json", e);
-            return null;
-        }
-    }
-
-    private boolean start(MinecraftServer server, CommandSourceStack src) {
-        JsonObject cfg = config(server);
-        reporter = src;
-        if (cfg == null) {
-            say("Brak world/snowsmp_metro.json - swiat nie jest z generatora SnowSMP.");
             return false;
         }
         my = cfg.get("y").getAsInt();
@@ -172,12 +207,24 @@ public class Metro {
                     : (x > 0 ? Direction.SOUTH : Direction.NORTH);
             BlockPos target = new BlockPos(x, my, z);
             BlockPos block = target.relative(travel.getClockWise(), 2);
-            stops.add(new Stop(a.get(2).getAsString(), target, block, travel.getOpposite()));
+            BlockPos signal = target.relative(travel, 4).relative(travel.getCounterClockWise(), 2);
+            int[] entrance = a.size() > 3 ? new int[]{a.get(3).getAsJsonArray().get(0).getAsInt(), a.get(3).getAsJsonArray().get(1).getAsInt()} : new int[]{x, z};
+            stops.add(new Stop(a.get(2).getAsString(), target, block, signal, travel.getOpposite(), travel, entrance));
+        }
+        return !stops.isEmpty();
+    }
+
+    // ------------------------------------------------------------------ budowa
+    private boolean start(MinecraftServer server, CommandSourceStack src) {
+        reporter = src;
+        if (!loadConfig(server)) {
+            say("Brak world/snowsmp_metro.json - swiat nie jest z generatora SnowSMP.");
+            return false;
         }
         phase = 0;
         timer = 1;
         waits = 0;
-        say("Buduje metro: " + stops.size() + " stacje, petla " + (2 * hx) + "x" + (2 * hz) + ".");
+        say("Buduje metro: " + stops.size() + " stacje, " + TRAINS.length + " pociagi, petla " + (2 * hx) + "x" + (2 * hz) + ".");
         return true;
     }
 
@@ -191,7 +238,8 @@ public class Metro {
             }
             case 1 -> {
                 for (Stop s : stops) {
-                    placeStation(level, s);
+                    placeTargeting(level, "create:track_station", s.block(), s.target(), s.assembly());
+                    placeTargeting(level, "create:track_signal", s.signal(), s.target().relative(s.travel(), 4), s.assembly());
                 }
                 phase = 2;
                 timer = 40;
@@ -215,47 +263,74 @@ public class Metro {
                     timer = 20;
                     return;
                 }
-                if (findTrain() != null) {
-                    say("Pociag juz jezdzi - pomijam skladanie.");
-                    finish(level, true);
-                    return;
+                Train old = findTrain(OLD_NAME);
+                if (old != null) {
+                    old.name = Component.literal(TRAINS[0]);
                 }
-                buildTrain(level, stops.get(0));
-                StationBlockEntity be = (StationBlockEntity) level.getBlockEntity(stops.get(0).block());
-                be.enterAssemblyMode(null);
+                assembling.clear();
+                for (int i = 0; i < TRAINS.length; i++) {
+                    if (findTrain(TRAINS[i]) != null) {
+                        continue;
+                    }
+                    Stop s = stops.get(TRAIN_START[i] % stops.size());
+                    StationBlockEntity be = (StationBlockEntity) level.getBlockEntity(s.block());
+                    if (be.getStation().getPresentTrain() != null || trainNear(s.target())) {
+                        say("Stacja " + s.name() + " zajeta - " + TRAINS[i] + " nie zlozony, sprobuj /snowmetro buduj pozniej.");
+                        continue;
+                    }
+                    buildTrain(level, s);
+                    be.enterAssemblyMode(null);
+                    assembling.add(i);
+                }
                 phase = 3;
                 timer = 20;
             }
             case 3 -> {
-                StationBlockEntity be = (StationBlockEntity) level.getBlockEntity(stops.get(0).block());
-                be.assemble(OWNER);
-                GlobalStation st = be.getStation();
-                Train train = st == null ? null : st.getPresentTrain();
-                if (train == null) {
-                    throw new IllegalStateException("skladanie pociagu nie wyszlo (zobacz log Create)");
+                for (int i : assembling) {
+                    Stop s = stops.get(TRAIN_START[i] % stops.size());
+                    StationBlockEntity be = (StationBlockEntity) level.getBlockEntity(s.block());
+                    be.assemble(OWNER);
+                    GlobalStation st = be.getStation();
+                    Train train = st == null ? null : st.getPresentTrain();
+                    if (train == null) {
+                        throw new IllegalStateException("skladanie " + TRAINS[i] + " nie wyszlo (zobacz log Create)");
+                    }
+                    be.exitAssemblyMode();
+                    train.name = Component.literal(TRAINS[i]);
                 }
-                be.exitAssemblyMode();
-                train.name = Component.literal(TRAIN_NAME);
                 phase = 4;
                 timer = 20;
             }
             case 4 -> {
-                Train train = findTrain();
-                if (train == null) {
-                    throw new IllegalStateException("pociag zniknal po zlozeniu");
+                for (int i = 0; i < TRAINS.length; i++) {
+                    Train train = findTrain(TRAINS[i]);
+                    if (train != null) {
+                        train.runtime.setSchedule(schedule(TRAIN_START[i]), true);
+                    }
                 }
-                train.runtime.setSchedule(schedule(), true);
-                say("Metro gotowe: " + TRAIN_NAME + " jezdzi po " + stops.size() + " stacjach.");
+                say("Metro gotowe: " + countTrains() + " pociagi jezdza po " + stops.size() + " stacjach.");
                 finish(level, true);
             }
             default -> phase = -1;
         }
     }
 
+    private boolean trainNear(BlockPos p) {
+        for (Train t : Create.RAILWAYS.trains.values()) {
+            for (var c : t.carriages) {
+                var e = c.anyAvailableEntity();
+                if (e != null && e.blockPosition().distSqr(p) < 20 * 20) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private void finish(ServerLevel level, boolean ok) {
         if (ok) {
             Data d = Data.get(level);
-            d.built = true;
+            d.version = VERSION;
             d.setDirty();
         }
         forceLoop(level, false);
@@ -288,15 +363,21 @@ public class Metro {
                 .setValue(TrackBlock.SHAPE, shape).setValue(TrackBlock.HAS_BE, turn);
     }
 
+    private void setIfDifferent(ServerLevel level, BlockPos p, BlockState s) {
+        if (!level.getBlockState(p).equals(s)) {
+            level.setBlock(p, s, 3);
+        }
+    }
+
     private void layTracks(ServerLevel level) {
         for (int x = -hx + r; x <= hx - r; x++) {
             for (int z : new int[]{-hz, hz}) {
-                level.setBlock(new BlockPos(x, my, z), track(TrackShape.XO, Math.abs(x) == hx - r), 3);
+                setIfDifferent(level, new BlockPos(x, my, z), track(TrackShape.XO, Math.abs(x) == hx - r));
             }
         }
         for (int z = -hz + r; z <= hz - r; z++) {
             for (int x : new int[]{-hx, hx}) {
-                level.setBlock(new BlockPos(x, my, z), track(TrackShape.ZO, Math.abs(z) == hz - r), 3);
+                setIfDifferent(level, new BlockPos(x, my, z), track(TrackShape.ZO, Math.abs(z) == hz - r));
             }
         }
         Vec3 up = new Vec3(0, 1, 0);
@@ -311,8 +392,10 @@ public class Metro {
                 BezierConnection bc = new BezierConnection(Couple.create(p1, p2), Couple.create(s1, s2), Couple.create(a1, a2),
                         Couple.create(up, up), true, false, TrackMaterial.ANDESITE);
                 if (level.getBlockEntity(p1) instanceof TrackBlockEntity t1 && level.getBlockEntity(p2) instanceof TrackBlockEntity t2) {
-                    t1.addConnection(bc);
-                    t2.addConnection(bc.secondary());
+                    if (!t1.getConnections().containsKey(p2)) {
+                        t1.addConnection(bc);
+                        t2.addConnection(bc.secondary());
+                    }
                 } else {
                     throw new IllegalStateException("brak koncowek luku przy " + p1 + " / " + p2);
                 }
@@ -320,12 +403,16 @@ public class Metro {
         }
     }
 
-    private void placeStation(ServerLevel level, Stop s) {
-        level.setBlock(s.block(), block("create:track_station").defaultBlockState(), 3);
-        StationBlockEntity be = (StationBlockEntity) level.getBlockEntity(s.block());
+    /** Stacja albo semafor: blok obok toru, cel ustawiony przez NBT zachowania TrackTargeting. */
+    private void placeTargeting(ServerLevel level, String id, BlockPos pos, BlockPos target, Direction dir) {
+        Block b = block(id);
+        if (!level.getBlockState(pos).is(b)) {
+            level.setBlock(pos, b.defaultBlockState(), 3);
+        }
+        BlockEntity be = level.getBlockEntity(pos);
         CompoundTag tag = be.saveWithoutMetadata(level.registryAccess());
-        tag.put("TargetTrack", NbtUtils.writeBlockPos(s.target().subtract(s.block())));
-        tag.putBoolean("TargetDirection", s.assembly().getAxisDirection() == Direction.AxisDirection.POSITIVE);
+        tag.put("TargetTrack", NbtUtils.writeBlockPos(target.subtract(pos)));
+        tag.putBoolean("TargetDirection", dir.getAxisDirection() == Direction.AxisDirection.POSITIVE);
         be.loadWithComponents(tag, level.registryAccess());
         be.setChanged();
     }
@@ -388,14 +475,15 @@ public class Metro {
         level.addFreshEntity(new SuperGlueEntity(level, box));
     }
 
-    private Schedule schedule() {
+    private Schedule schedule(int startIdx) {
         Schedule sch = new Schedule();
         sch.cyclic = true;
-        for (Stop s : stops) {
+        for (int k = 0; k < stops.size(); k++) {
+            Stop s = stops.get((startIdx + k) % stops.size());
             DestinationInstruction go = new DestinationInstruction();
             go.getData().putString("Text", s.name());
             ScheduledDelay wait = new ScheduledDelay();
-            wait.getData().putInt("Value", 15);
+            wait.getData().putInt("Value", WAIT_S);
             List<ScheduleWaitCondition> one = new ArrayList<>();
             one.add(wait);
             List<List<ScheduleWaitCondition>> cond = new ArrayList<>();
@@ -405,32 +493,96 @@ public class Metro {
         return sch;
     }
 
-    private static Train findTrain() {
+    private static Train findTrain(String name) {
         for (Train t : Create.RAILWAYS.trains.values()) {
-            if (t.name != null && TRAIN_NAME.equals(t.name.getString())) {
+            if (t.name != null && name.equals(t.name.getString())) {
                 return t;
             }
         }
         return null;
     }
 
-    private int status(CommandSourceStack src) {
-        if (phase >= 0) {
+    private static int countTrains() {
+        int n = 0;
+        for (String s : TRAINS) {
+            if (findTrain(s) != null) {
+                n++;
+            }
+        }
+        return n;
+    }
+
+    private String nextAfter(String station) {
+        for (int i = 0; i < stops.size(); i++) {
+            if (stops.get(i).name().equals(station)) {
+                return stops.get((i + 1) % stops.size()).name();
+            }
+        }
+        return "?";
+    }
+
+    // ------------------------------------------------------------------ informacja dla graczy
+    private void announce(ServerLevel level) {
+        if (stops.isEmpty()) {
+            return;
+        }
+        for (String name : TRAINS) {
+            Train t = findTrain(name);
+            if (t == null) {
+                continue;
+            }
+            GlobalStation at = t.getCurrentStation();
+            String now = at == null ? null : at.name;
+            String was = lastAt.put(t.id, now);
+            if (now == null || now.equals(was)) {
+                continue;
+            }
+            for (Stop s : stops) {
+                if (!s.name().equals(now)) {
+                    continue;
+                }
+                Component msg = Component.literal("🚇 " + name + " na stacji " + now).withStyle(ChatFormatting.AQUA)
+                        .append(Component.literal(" - następna: " + nextAfter(now) + ", odjazd za " + WAIT_S + " s").withStyle(ChatFormatting.GRAY));
+                for (ServerPlayer p : level.players()) {
+                    if (p.blockPosition().distSqr(s.target()) < 40 * 40) {
+                        p.displayClientMessage(msg, true);
+                    }
+                }
+                level.playSound(null, s.target().above(3), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 1.5f, 1.2f);
+            }
+        }
+    }
+
+    private int status(CommandSourceStack src, boolean admin) {
+        if (admin && phase >= 0) {
             src.sendSuccess(() -> Component.literal("Budowa w toku, faza " + phase), false);
         }
+        src.sendSuccess(() -> Component.literal("❄ Metro SnowSMP ❄").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD), false);
         int n = 0;
         for (Train t : Create.RAILWAYS.trains.values()) {
             n++;
             GlobalStation at = t.getCurrentStation();
             GlobalStation dest = t.navigation.destination;
-            String line = t.name.getString() + ": " + String.format("%.2f", t.speed) + " b/t"
-                    + (at != null ? ", stoi na: " + at.name : "") + (dest != null ? ", jedzie do: " + dest.name : "")
-                    + (t.derailed ? ", WYKOLEJONY" : "");
-            src.sendSuccess(() -> Component.literal(line).withStyle(ChatFormatting.AQUA), false);
+            String where = at != null ? "stoi na stacji " + at.name + " (dalej: " + nextAfter(at.name) + ")"
+                    : dest != null ? "jedzie do: " + dest.name : "czeka";
+            String line = " 🚆 " + t.name.getString() + ": " + where
+                    + (admin ? String.format(" [%.2f b/t%s]", t.speed, t.derailed ? ", WYKOLEJONY" : "") : "");
+            src.sendSuccess(() -> Component.literal(line).withStyle(ChatFormatting.WHITE), false);
         }
         if (n == 0) {
-            src.sendSuccess(() -> Component.literal("Brak pociagow."), false);
+            src.sendSuccess(() -> Component.literal(" Brak pociągów.").withStyle(ChatFormatting.GRAY), false);
         }
+        StringBuilder sb = new StringBuilder(" Stacje (wejścia): ");
+        for (int i = 0; i < stops.size(); i++) {
+            Stop s = stops.get(i);
+            sb.append(s.name()).append(" ").append(s.entrance()[0]).append(" ").append(s.entrance()[1]);
+            if (i < stops.size() - 1) {
+                sb.append(" → ");
+            }
+        }
+        String st = sb.toString();
+        src.sendSuccess(() -> Component.literal(st).withStyle(ChatFormatting.GRAY), false);
+        src.sendSuccess(() -> Component.literal(" Pętla dookoła wyspy, pociąg co ok. 1,5 min, postój " + WAIT_S + " s.").withStyle(ChatFormatting.DARK_GRAY), false);
         return 1;
     }
 

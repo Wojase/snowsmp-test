@@ -23,4 +23,14 @@ for old in os.listdir(target):
     if old.endswith(".jar") and old not in wanted and not old.startswith("snowsmp"):
         os.remove(os.path.join(target, old))
         print("usunieto stary:", old)
+
+# Create + dodatki (Railways, Bits 'n' Bobs) czasem gubia rejestracje przy rownoleglym ladowaniu modow
+# ("Found unused register callbacks"). Ladowanie w jednym watku usuwa ten wyscig.
+cfg_dir = os.path.join(os.path.dirname(os.path.abspath(target)), "config")
+os.makedirs(cfg_dir, exist_ok=True)
+fml = os.path.join(cfg_dir, "fml.toml")
+lines = open(fml, encoding="utf-8").read().splitlines() if os.path.exists(fml) else []
+lines = [l for l in lines if not l.strip().startswith("maxThreads")] + ["maxThreads = 1"]
+open(fml, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+print("config/fml.toml: maxThreads = 1")
 print(f"Gotowe: {len(wanted)} modow ({side})")

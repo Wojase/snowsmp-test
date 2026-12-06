@@ -9,4 +9,4 @@ local.err
 __pycache__/
 podglad/
 blockbench-mcp/
-models/
+/models/

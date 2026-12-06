@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/handheld",
+ "textures": {
+  "layer0": "snowsmp:item/piernikowy_miecz_icon"
+ }
+}

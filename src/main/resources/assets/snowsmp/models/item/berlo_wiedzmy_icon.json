@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/handheld",
+ "textures": {
+  "layer0": "snowsmp:item/berlo_wiedzmy_icon"
+ }
+}
