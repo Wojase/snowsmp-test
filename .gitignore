@@ -8,3 +8,5 @@ local.log
 local.err
 __pycache__/
 podglad/
+blockbench-mcp/
+models/
