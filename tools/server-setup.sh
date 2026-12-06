@@ -17,7 +17,7 @@ export DEBIAN_FRONTEND=noninteractive
 
 echo "==> Pakiety (Java 21, Python)"
 apt-get update -qq
-apt-get install -y -qq openjdk-21-jre-headless curl ca-certificates python3 tar gzip >/dev/null
+apt-get install -y -qq openjdk-21-jre-headless curl ca-certificates python3 tar gzip sudo gnupg >/dev/null
 
 id mc >/dev/null 2>&1 || useradd -r -m -d "$DIR" -s /bin/bash mc
 mkdir -p "$DIR/mods"
