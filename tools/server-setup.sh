@@ -143,12 +143,12 @@ fi
 if [[ "$SYSTEMD" == 1 ]]; then
   echo "==> Czekam az serwer wstanie (pierwszy start 2-4 min, potem samo buduje sie metro)..."
   for i in $(seq 1 120); do
-    if mc-cmd list >/dev/null 2>&1; then break; fi
+    if /usr/local/bin/mc-cmd list >/dev/null 2>&1; then break; fi
     sleep 5
   done
-  if mc-cmd list >/dev/null 2>&1; then
-    for n in $NICKI; do mc-cmd whitelist add "$n"; done
-    echo "    Serwer dziala: $(mc-cmd list)"
+  if /usr/local/bin/mc-cmd list >/dev/null 2>&1; then
+    for n in $NICKI; do /usr/local/bin/mc-cmd whitelist add "$n"; done
+    echo "    Serwer dziala: $(/usr/local/bin/mc-cmd list)"
   else
     echo "    Serwer jeszcze nie odpowiada - podglad logu: journalctl -u snowsmp -f"
   fi

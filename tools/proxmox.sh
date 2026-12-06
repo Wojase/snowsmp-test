@@ -47,6 +47,6 @@ cat <<INFO
  -> otworz link, zaloguj sie, potem na playit.gg dodaj tunel
     "Minecraft Java" na adres 127.0.0.1:25565. Adres tunelu dajesz kolegom.
  Wejscie do kontenera:  pct enter $CTID
- Komendy serwera:       pct exec $CTID -- mc-cmd whitelist add Nick
+ Komendy serwera:       pct exec $CTID -- /usr/local/bin/mc-cmd whitelist add Nick
 =====================================================================
 INFO
