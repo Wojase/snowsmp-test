@@ -2,5 +2,10 @@
   "entity.snowsmp.zbuntowany_balwan": "Rebel Snowman",
   "entity.snowsmp.maly_balwan": "Little Snowman",
   "entity.snowsmp.boss_snowball": "Boss Snowball",
-  "item.snowsmp.zbuntowany_balwan_spawn_egg": "Rebel Snowman Spawn Egg"
+  "item.snowsmp.zbuntowany_balwan_spawn_egg": "Rebel Snowman Spawn Egg",
+  "entity.snowsmp.yeti": "Yeti",
+  "entity.snowsmp.krampus": "Krampus",
+  "entity.snowsmp.lodowa_wiedzma": "Ice Witch",
+  "entity.snowsmp.piernikowy_krol": "Gingerbread King",
+  "entity.snowsmp.kraken": "Kraken"
 }

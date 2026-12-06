@@ -2,5 +2,10 @@
   "entity.snowsmp.zbuntowany_balwan": "Zbuntowany Bałwan",
   "entity.snowsmp.maly_balwan": "Mały Bałwan",
   "entity.snowsmp.boss_snowball": "Śnieżka bossa",
-  "item.snowsmp.zbuntowany_balwan_spawn_egg": "Jajo przywołania: Zbuntowany Bałwan"
+  "item.snowsmp.zbuntowany_balwan_spawn_egg": "Jajo przywołania: Zbuntowany Bałwan",
+  "entity.snowsmp.yeti": "Yeti",
+  "entity.snowsmp.krampus": "Krampus",
+  "entity.snowsmp.lodowa_wiedzma": "Lodowa Wiedźma",
+  "entity.snowsmp.piernikowy_krol": "Piernikowy Król",
+  "entity.snowsmp.kraken": "Kraken"
 }

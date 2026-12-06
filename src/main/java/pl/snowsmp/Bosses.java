@@ -26,7 +26,7 @@ public class Bosses {
                 .then(Commands.literal("spawn")
                         .then(Commands.argument("boss", StringArgumentType.word())
                                 .suggests((c, b) -> {
-                                    b.suggest("balwan");
+                                    for (String n : new String[]{"balwan", "yeti", "krampus", "wiedzma", "piernik", "kraken"}) b.suggest(n);
                                     return b.buildFuture();
                                 })
                                 .executes(c -> spawn(c.getSource(), StringArgumentType.getString(c, "boss"))))));
@@ -58,6 +58,11 @@ public class Bosses {
         ServerLevel level = src.getServer().overworld();
         switch (boss) {
             case "balwan" -> mob = SnowSmp.REBEL_SNOWMAN.get().create(level);
+            case "yeti" -> mob = SnowSmp.YETI.get().create(level);
+            case "krampus" -> mob = SnowSmp.KRAMPUS.get().create(level);
+            case "wiedzma" -> mob = SnowSmp.ICE_WITCH.get().create(level);
+            case "piernik" -> mob = SnowSmp.GINGER_KING.get().create(level);
+            case "kraken" -> mob = SnowSmp.KRAKEN.get().create(level);
             default -> {
                 src.sendFailure(Component.literal("Boss '" + boss + "' jeszcze nie jest gotowy."));
                 return 0;

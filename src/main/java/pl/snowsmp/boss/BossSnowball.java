@@ -38,7 +38,7 @@ public class BossSnowball extends ThrowableItemProjectile {
     protected void onHitEntity(EntityHitResult result) {
         super.onHitEntity(result);
         Entity target = result.getEntity();
-        if (target == getOwner() || target instanceof RebelSnowman || target instanceof MiniSnowman) {
+        if (target == getOwner() || target instanceof RebelSnowman || target instanceof MiniSnowman || target instanceof SnowBoss) {
             return;
         }
         target.hurt(damageSources().thrown(this, getOwner()), damage);
