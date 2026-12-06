@@ -6,7 +6,7 @@ import pl.snowsmp.SnowSmp;
 import software.bernie.geckolib.model.DefaultedEntityGeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
-public class SnowBossRenderer<T extends SnowBoss> extends GeoEntityRenderer<T> {
+public class SnowBossRenderer<T extends net.minecraft.world.entity.Entity & software.bernie.geckolib.animatable.GeoEntity> extends GeoEntityRenderer<T> {
     public SnowBossRenderer(EntityRendererProvider.Context context, String model, float shadow) {
         super(context, new DefaultedEntityGeoModel<>(ResourceLocation.fromNamespaceAndPath(SnowSmp.MODID, model)));
         this.shadowRadius = shadow;

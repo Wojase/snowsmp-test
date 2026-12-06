@@ -33,7 +33,7 @@ public class SnowSmp {
                     .sized(1.6f, 2.7f).clientTrackingRange(10).build("zbuntowany_balwan"));
     public static final DeferredHolder<EntityType<?>, EntityType<MiniSnowman>> MINI_SNOWMAN = ENTITIES.register(
             "maly_balwan", () -> EntityType.Builder.<MiniSnowman>of(MiniSnowman::new, MobCategory.MONSTER)
-                    .sized(0.7f, 1.9f).clientTrackingRange(8).build("maly_balwan"));
+                    .sized(0.6f, 1.3f).clientTrackingRange(8).build("maly_balwan"));
     public static final DeferredHolder<EntityType<?>, EntityType<BossSnowball>> BOSS_SNOWBALL = ENTITIES.register(
             "boss_snowball", () -> EntityType.Builder.<BossSnowball>of(BossSnowball::new, MobCategory.MISC)
                     .sized(0.25f, 0.25f).clientTrackingRange(4).updateInterval(10).build("boss_snowball"));
@@ -49,6 +49,16 @@ public class SnowSmp {
             String name, EntityType.EntityFactory<T> factory, float w, float h) {
         return ENTITIES.register(name, () -> EntityType.Builder.of(factory, MobCategory.MONSTER)
                 .sized(w, h).clientTrackingRange(10).fireImmune().build(name));
+    }
+
+    public static final DeferredHolder<EntityType<?>, EntityType<pl.snowsmp.boss.Nutcracker>> NUTCRACKER = boss("dziadek_do_orzechow", pl.snowsmp.boss.Nutcracker::new, 1.3f, 3.3f);
+    public static final DeferredHolder<EntityType<?>, EntityType<pl.snowsmp.boss.SnowMinion>> PIERNICZEK = minion("pierniczek", 0.6f, 1.1f);
+    public static final DeferredHolder<EntityType<?>, EntityType<pl.snowsmp.boss.SnowMinion>> ELF_GOBLIN = minion("elf_goblin", 0.6f, 1.6f);
+    public static final DeferredHolder<EntityType<?>, EntityType<pl.snowsmp.boss.SnowMinion>> LODOWY_DUCH = minion("lodowy_duch", 0.6f, 1.4f);
+
+    private static DeferredHolder<EntityType<?>, EntityType<pl.snowsmp.boss.SnowMinion>> minion(String name, float w, float h) {
+        return ENTITIES.register(name, () -> EntityType.Builder.<pl.snowsmp.boss.SnowMinion>of(pl.snowsmp.boss.SnowMinion::new, MobCategory.MONSTER)
+                .sized(w, h).clientTrackingRange(8).build(name));
     }
 
     public static final DeferredItem<Item> REBEL_EGG = ITEMS.register("zbuntowany_balwan_spawn_egg",
@@ -79,6 +89,10 @@ public class SnowSmp {
         event.put(ICE_WITCH.get(), pl.snowsmp.boss.IceWitch.createAttributes().build());
         event.put(GINGER_KING.get(), pl.snowsmp.boss.GingerKing.createAttributes().build());
         event.put(KRAKEN.get(), pl.snowsmp.boss.Kraken.createAttributes().build());
+        event.put(NUTCRACKER.get(), pl.snowsmp.boss.Nutcracker.createAttributes().build());
+        event.put(PIERNICZEK.get(), pl.snowsmp.boss.SnowMinion.attrs(20, 4, 0.30).build());
+        event.put(ELF_GOBLIN.get(), pl.snowsmp.boss.SnowMinion.attrs(18, 5, 0.33).build());
+        event.put(LODOWY_DUCH.get(), pl.snowsmp.boss.SnowMinion.attrs(22, 4, 0.30).build());
     }
 
     private static void creativeTabs(BuildCreativeModeTabContentsEvent event) {

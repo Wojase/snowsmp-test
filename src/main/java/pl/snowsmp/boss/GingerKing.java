@@ -29,11 +29,7 @@ public class GingerKing extends SnowBoss {
         list.add(new Ability("attack", 35, 16, 8, 4.0, t -> slam(4.0, 11f, 1.0)));
         list.add(new Ability("summon_army", 420, 40, 25, 30.0, t -> {
             sound(SoundEvents.EVOKER_PREPARE_SUMMON, 0.8f);
-            summon(() -> EntityType.ZOMBIE.create(level()), phaseTwo() ? 6 : 4, m -> {
-                ((Zombie) m).setBaby(true);
-                m.setCustomName(Component.literal("Pierniczek"));
-                m.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.CARVED_PUMPKIN));
-            });
+            summon(() -> pl.snowsmp.SnowSmp.PIERNICZEK.get().create(level()), phaseTwo() ? 6 : 4, m -> {});
         }));
     }
 }

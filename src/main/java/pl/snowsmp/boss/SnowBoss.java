@@ -82,6 +82,14 @@ public abstract class SnowBoss extends Monster implements GeoEntity {
         return true;
     }
 
+    protected String walkAnim() {
+        return "walk";
+    }
+
+    protected boolean canUse(Ability ability) {
+        return true;
+    }
+
     protected static AttributeSupplier.Builder base(double health, double speed, double damage, double armor) {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, health)
@@ -143,7 +151,7 @@ public abstract class SnowBoss extends Monster implements GeoEntity {
         }
         for (int i = 0; i < abilities.size(); i++) {
             Ability a = abilities.get(i);
-            if (cooldowns[i] <= 0 && distanceTo(target) <= a.range() && hasLineOfSight(target)) {
+            if (cooldowns[i] <= 0 && canUse(a) && distanceTo(target) <= a.range() && hasLineOfSight(target)) {
                 current = a;
                 currentTicks = 0;
                 cooldowns[i] = a.cooldown();
@@ -289,7 +297,7 @@ public abstract class SnowBoss extends Monster implements GeoEntity {
             if (!action.isEmpty()) {
                 return state.setAndContinue(anim(action, false, false));
             }
-            return state.setAndContinue(state.isMoving() && hasWalk() ? anim("walk", true, false) : anim("idle", true, false));
+            return state.setAndContinue(state.isMoving() && hasWalk() ? anim(walkAnim(), true, false) : anim("idle", true, false));
         }));
     }
 

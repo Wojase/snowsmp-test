@@ -13,7 +13,33 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
 /** Maly balwan: wrogi pomocnik bossa, rzuca sniezkami w graczy. */
-public class MiniSnowman extends SnowGolem {
+public class MiniSnowman extends SnowGolem implements software.bernie.geckolib.animatable.GeoEntity {
+    private final software.bernie.geckolib.animatable.instance.AnimatableInstanceCache cache =
+            software.bernie.geckolib.util.GeckoLibUtil.createInstanceCache(this);
+    private static final String A = "animation.maly_balwan.";
+    private static final software.bernie.geckolib.animation.RawAnimation IDLE = software.bernie.geckolib.animation.RawAnimation.begin().thenLoop(A + "idle");
+    private static final software.bernie.geckolib.animation.RawAnimation WALK = software.bernie.geckolib.animation.RawAnimation.begin().thenLoop(A + "walk");
+    private static final software.bernie.geckolib.animation.RawAnimation ATTACK = software.bernie.geckolib.animation.RawAnimation.begin().thenPlay(A + "attack");
+    private static final software.bernie.geckolib.animation.RawAnimation DEATH = software.bernie.geckolib.animation.RawAnimation.begin().thenPlayAndHold(A + "death");
+
+    @Override
+    public void registerControllers(software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new software.bernie.geckolib.animation.AnimationController<>(this, "main", 3, state -> {
+            if (isDeadOrDying()) {
+                return state.setAndContinue(DEATH);
+            }
+            if (swinging) {
+                return state.setAndContinue(ATTACK);
+            }
+            return state.setAndContinue(state.isMoving() ? WALK : IDLE);
+        }));
+    }
+
+    @Override
+    public software.bernie.geckolib.animatable.instance.AnimatableInstanceCache getAnimatableInstanceCache() {
+        return cache;
+    }
+
     public MiniSnowman(EntityType<? extends SnowGolem> type, Level level) {
         super(type, level);
         setPumpkin(false);
@@ -37,5 +63,6 @@ public class MiniSnowman extends SnowGolem {
         ball.shoot(dx, dy + Math.sqrt(dx * dx + dz * dz) * 0.2, dz, 1.6f, 8.0f);
         playSound(SoundEvents.SNOW_GOLEM_SHOOT, 1.0f, 0.4f / (getRandom().nextFloat() * 0.4f + 0.8f));
         level().addFreshEntity(ball);
+        swing(net.minecraft.world.InteractionHand.MAIN_HAND);
     }
 }

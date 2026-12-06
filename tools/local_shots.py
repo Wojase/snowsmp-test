@@ -17,6 +17,7 @@ ap.add_argument("--tylko", default="")
 ap.add_argument("--bez-swiata", action="store_true")
 ap.add_argument("--czekaj", type=int, default=12)
 ap.add_argument("--kadr", action="append", default=[], help="nazwa:x,y,z:tx,ty,tz[:pora]")
+ap.add_argument("--cmd", action="append", default=[], help="komenda serwera przed zdjeciami")
 ap.add_argument("--mody", action="store_true", help="pobierz mody od nowa")
 args = ap.parse_args()
 
@@ -153,6 +154,8 @@ def main():
         wait(lambda: "SnowBot" in rcon("list"), "klient", client)
         for c in ("gamerule doDaylightCycle false", "gamerule doWeatherCycle false", "gamemode spectator SnowBot"):
             rcon(c)
+        for c in args.cmd:
+            print("cmd:", c, "->", rcon(c).strip()[:120], flush=True)
         time.sleep(8)
         key(0x70)                                         # F1: bez HUD
         shotdir = "run-client/screenshots"

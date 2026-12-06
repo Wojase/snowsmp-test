@@ -32,8 +32,7 @@ public class IceWitch extends SnowBoss {
         }));
         list.add(new Ability("summon_clones", 400, 30, 20, 30.0, t -> {
             sound(SoundEvents.EVOKER_PREPARE_SUMMON, 1.4f);
-            summon(() -> EntityType.STRAY.create(level()), phaseTwo() ? 4 : 2,
-                    m -> m.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.BOW)));
+            summon(() -> pl.snowsmp.SnowSmp.LODOWY_DUCH.get().create(level()), phaseTwo() ? 4 : 2, m -> {});
         }));
         list.add(new Ability("cast", 60, 20, 10, 26.0, t -> volley(t, phaseTwo() ? 7 : 5, 4f, 0.12)));
     }

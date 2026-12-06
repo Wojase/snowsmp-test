@@ -26,7 +26,7 @@ public class Bosses {
                 .then(Commands.literal("spawn")
                         .then(Commands.argument("boss", StringArgumentType.word())
                                 .suggests((c, b) -> {
-                                    for (String n : new String[]{"balwan", "yeti", "krampus", "wiedzma", "piernik", "kraken"}) b.suggest(n);
+                                    for (String n : new String[]{"balwan", "yeti", "krampus", "wiedzma", "piernik", "kraken", "palac"}) b.suggest(n);
                                     return b.buildFuture();
                                 })
                                 .executes(c -> spawn(c.getSource(), StringArgumentType.getString(c, "boss"))))));
@@ -63,6 +63,7 @@ public class Bosses {
             case "wiedzma" -> mob = SnowSmp.ICE_WITCH.get().create(level);
             case "piernik" -> mob = SnowSmp.GINGER_KING.get().create(level);
             case "kraken" -> mob = SnowSmp.KRAKEN.get().create(level);
+            case "palac" -> mob = SnowSmp.NUTCRACKER.get().create(level);
             default -> {
                 src.sendFailure(Component.literal("Boss '" + boss + "' jeszcze nie jest gotowy."));
                 return 0;
