@@ -532,6 +532,7 @@ public class Metro {
                 continue;
             }
             GlobalStation at = t.getCurrentStation();
+            watchdog(level, t, at);
             String now = at == null ? null : at.name;
             String was = lastAt.put(t.id, now);
             if (now == null || now.equals(was)) {
@@ -551,6 +552,36 @@ public class Metro {
                 level.playSound(null, s.target().above(3), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 1.5f, 1.2f);
             }
         }
+    }
+
+    private final Map<UUID, String> lastSig = new HashMap<>();
+    private final Map<UUID, Long> lastChange = new HashMap<>();
+    private static final long STUCK_TICKS = 20L * 120;
+
+    /** Pociag, ktory 2 min nie zmienil stanu (postoj trwa 15 s), dostaje rozklad od nowa od nastepnej stacji. */
+    private void watchdog(ServerLevel level, Train t, GlobalStation at) {
+        long now = level.getGameTime();
+        GlobalStation dest = t.navigation.destination;
+        String sig = t.runtime.state + "|" + t.runtime.currentEntry + "|" + (at == null ? "-" : at.name) + "|" + (dest == null ? "-" : dest.name);
+        if (Math.abs(t.speed) > 0.01 || !sig.equals(lastSig.put(t.id, sig)) || !lastChange.containsKey(t.id)) {
+            lastChange.put(t.id, now);
+            return;
+        }
+        if (t.derailed || now - lastChange.get(t.id) < STUCK_TICKS) {
+            return;
+        }
+        int start = 0;
+        for (int i = 0; i < stops.size(); i++) {
+            if (at != null && stops.get(i).name().equals(at.name)) {
+                start = (i + 1) % stops.size();
+            } else if (at == null && dest != null && stops.get(i).name().equals(dest.name)) {
+                start = i;
+            }
+        }
+        t.runtime.setSchedule(schedule(start), true);
+        lastChange.put(t.id, now);
+        LOG.warn("Metro: pociag {} stal {} s bez zmian ({}), rozklad odswiezony od stacji {}",
+                t.name.getString(), STUCK_TICKS / 20, sig, stops.get(start).name());
     }
 
     private int status(CommandSourceStack src, boolean admin) {
