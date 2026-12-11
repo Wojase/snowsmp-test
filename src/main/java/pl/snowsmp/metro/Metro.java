@@ -566,7 +566,9 @@ public class Metro {
             String where = at != null ? "stoi na stacji " + at.name + " (dalej: " + nextAfter(at.name) + ")"
                     : dest != null ? "jedzie do: " + dest.name : "czeka";
             String line = " 🚆 " + t.name.getString() + ": " + where
-                    + (admin ? String.format(" [%.2f b/t%s]", t.speed, t.derailed ? ", WYKOLEJONY" : "") : "");
+                    + (admin ? String.format(" [%.2f b/t%s%s%s%s%s, stan %s]", t.speed, t.derailed ? ", WYKOLEJONY" : "",
+                            t.runtime.paused ? ", PAUZA" : "", t.runtime.getSchedule() == null ? ", BEZ ROZKLADU" : ", wpis " + t.runtime.currentEntry,
+                            t.hasForwardConductor() ? "" : ", BRAK KONDUKTORA", t.navigation.waitingForSignal != null ? ", czeka na semafor" : "", t.runtime.state) : "");
             src.sendSuccess(() -> Component.literal(line).withStyle(ChatFormatting.WHITE), false);
         }
         if (n == 0) {

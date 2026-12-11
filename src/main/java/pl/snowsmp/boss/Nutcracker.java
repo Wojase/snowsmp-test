@@ -24,6 +24,18 @@ public class Nutcracker extends SnowBoss {
     }
 
     @Override
+    public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putBoolean("SnowRaged", raged);
+    }
+
+    @Override
+    public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        raged = tag.getBoolean("SnowRaged");
+    }
+
+    @Override
     protected String walkAnim() {
         return "march";
     }

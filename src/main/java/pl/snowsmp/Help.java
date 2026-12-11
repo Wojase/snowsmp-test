@@ -143,7 +143,8 @@ public class Help {
         l.add(cmd("/wydarzenia", "najbliższe PvP, Wigilia, gotowe ołtarze"));
         l.add(Component.literal("Jak to działa:").withStyle(ChatFormatting.WHITE));
         l.add(info("⚔", "Bossowie", "w lochu kliknij prawym ołtarz (lodestone z lampionem). Każdy boss ma swoją broń 3D, Yeti też Buty Yeti na szybkość. Ołtarz odpoczywa 20 min."));
-        l.add(info("☠", "Śmierć", "przepada ~15% rzeczy, reszta czeka w grobie. Grób nie znika, a waypoint prowadzi do niego."));
+        l.add(info("☠", "Śmierć", "przepada ok. 15% stacków (narzędzia i zbroja nigdy), reszta czeka w grobie (lodestone). Współrzędne grobu dostajesz na czacie, grób nie znika, otwierasz go PPM."));
+        l.add(info("🔑", "Konto", "pierwsze wejście: /register hasło hasło, potem /login hasło. Zmiana hasła: /changepass."));
         l.add(info("🛡", "Lochy", "możesz w nich kopać, ale po 5 min wszystko samo wraca. Postawione tam bloki znikną."));
         l.add(info("🗡", "PvP", "tylko na arenie (-170, 200) albo w czasie eventu: piątek i sobota 20:00-21:00."));
         l.add(info("🚇", "Metro", "4 stacje: Szczyt, Jezioro, Jarmark, Las. Wejścia to pawilony z literą M."));
@@ -169,7 +170,7 @@ public class Help {
         l.add(cmd("/snowstrefa lista", "strefy chronione i ile bloków czeka na naprawę"));
         l.add(cmd("/snowstrefa napraw", "napraw wszystkie lochy od razu"));
         l.add(cmd("/snowstrefa pauza", "wyłącz ochronę na czas przebudowy (kreatywny i tak omija)"));
-        l.add(cmd("/chunky start", "wygeneruj z góry całą mapę (mniej lagów)"));
+        l.add(cmd("/neoforge tps", "wydajność serwera (20 TPS = idealnie)"));
         l.add(Component.literal(" Tryb kreatywny omija ochronę stref.").withStyle(ChatFormatting.DARK_GRAY));
         send(src, l);
         return 1;

@@ -111,6 +111,21 @@ sed -i "s#/opt/snowsmp#$DIR#" /usr/local/bin/mc-cmd
 chmod +x /usr/local/bin/mc-cmd
 chown -R mc:mc "$DIR"
 
+# codzienna kopia swiata (06:00 czasu PL = 05:00 UTC), trzymane 7 ostatnich: /opt/snowsmp/backups
+apt-get install -y -qq cron >/dev/null
+cat > /usr/local/bin/snowsmp-backup <<B
+#!/bin/bash
+set -e
+D=$DIR; K=\$D/backups; mkdir -p \$K
+/usr/local/bin/mc-cmd save-off >/dev/null 2>&1 || true
+/usr/local/bin/mc-cmd "save-all flush" >/dev/null 2>&1 || true
+sleep 5
+tar czf \$K/world-\$(date +%F-%H%M).tar.gz -C \$D world config/SimpleLogin
+/usr/local/bin/mc-cmd save-on >/dev/null 2>&1 || true
+ls -1t \$K/world-*.tar.gz | tail -n +8 | xargs -r rm -f
+B
+chmod +x /usr/local/bin/snowsmp-backup
+echo "0 5 * * * root /usr/local/bin/snowsmp-backup" > /etc/cron.d/snowsmp-backup
 if [[ "$SYSTEMD" == 1 ]]; then
   echo "==> Usluga systemd 'snowsmp' (start z systemem, restart po awarii)"
   cat > /etc/systemd/system/snowsmp.service <<S

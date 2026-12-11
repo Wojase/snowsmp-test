@@ -348,11 +348,16 @@ public class Zones {
         long now = level.getGameTime();
         int done = 0;
         List<ServerPlayer> players = level.players();
+        var graves = GraveData.get(level).graves;
         Iterator<Map.Entry<BlockPos, Entry>> it = d.pending.entrySet().iterator();
         while (it.hasNext() && (force || done < PER_TICK)) {
             Map.Entry<BlockPos, Entry> me = it.next();
             BlockPos pos = me.getKey();
             Entry e = me.getValue();
+            if (graves.containsKey(pos.asLong())) {          // grob gracza ma pierwszenstwo przed naprawa
+                it.remove();
+                continue;
+            }
             if (!force) {
                 if (now - e.changed < DELAY || !level.isLoaded(pos)) {
                     continue;
